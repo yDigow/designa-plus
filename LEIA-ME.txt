@@ -1,0 +1,20 @@
+DESIGNA+ — PACOTE PWA
+
+Conteúdo:
+- index.html: versão de referência do sistema, com suporte à instalação PWA.
+- manifest.webmanifest: identificação e configurações do aplicativo.
+- sw.js: cache básico do aplicativo para permitir reabertura offline após o primeiro acesso.
+- icons/: ícones para Android e iPhone.
+
+IMPORTANTE — PUBLICAÇÃO
+Para instalar como aplicativo, os arquivos precisam ser publicados juntos em um endereço HTTPS. Abrir o index.html diretamente pelo gerenciador de arquivos não permite instalar o PWA.
+
+Depois de publicar:
+- Android (Chrome/Edge): abrir o endereço e usar “Instalar app” ou “Adicionar à tela inicial”.
+- iPhone (Safari): abrir o endereço, tocar em Compartilhar e escolher “Adicionar à Tela de Início”.
+
+DADOS INDIVIDUAIS
+O sistema mantém os dados no armazenamento local do navegador/aplicativo. Assim, cada pessoa usando seu próprio aparelho terá seus próprios participantes, permissões, escalas e tema. Não existe sincronização entre aparelhos. Backup continua sendo manual.
+
+OBSERVAÇÃO
+A primeira abertura precisa de internet para baixar o aplicativo. Depois que o cache for instalado, a interface principal poderá abrir offline. A geração/compartilhamento de PDF pode depender de bibliotecas externas que o sistema carrega quando necessário, então esses recursos podem exigir conexão se as bibliotecas ainda não tiverem sido carregadas.

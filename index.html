@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#edf1f6" id="themeColorMeta">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Designa+">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("designaMatrix_theme")==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}</script>
+<title>Designa+ | Designações Mecânicas</title>
+<style>
+:root{
+  --ink:#343d48; --muted:#697583; --line:#89939e; --head:#596a7b;
+  --wed-head:#3e5161; --sat-head:#46564f;
+  --blue:#cfdbe6; --green:#d2e2d7; --peach:#e5d3c5;
+  --paper:#fff; --row:#f3f6f8; --accent:#52677b; --danger:#a34d4d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.app{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+.topbar{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:18px;min-height:42px}
+h1{font-size:26px;letter-spacing:.5px;margin:0;font-weight:700;text-align:center}
+.menu{position:absolute;right:0;top:1px;border:1px solid #d5dbe1;background:#fff;border-radius:9px;width:42px;height:40px;font-size:22px;color:#35404b;cursor:pointer}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;align-items:center}
+.tab{border:1px solid #ccd4dc;background:#fff;color:#45515e;padding:10px 15px;border-radius:9px;font-weight:700;cursor:pointer;min-height:42px;white-space:nowrap;transition:background .15s,border-color .15s}
+.tab.active{background:var(--head);color:white;border-color:var(--head)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9bb4ca;outline-offset:2px}
+.people-toolbar{display:flex;gap:10px;align-items:center;margin:14px 0}
+.add-person-form{border:1px solid #dce2e7;border-radius:11px;background:#fbfcfd;padding:14px;margin:0 0 16px}
+.add-person-form .field{margin-bottom:12px}
+.add-person-actions{display:flex;gap:8px;flex-wrap:wrap}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-wrap input{width:100%;min-height:46px;padding:11px 42px 11px 13px;border:1px solid #c5ced7;border-radius:11px;background:#fff;box-shadow:0 1px 3px #27384a0b;transition:border-color .15s,box-shadow .15s}
+.search-wrap input:focus{border-color:#91a5b8;box-shadow:0 0 0 3px #9bb4ca25;outline:none}
+.clear-search{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:#edf1f4;color:#5b6875;font-size:18px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
+.clear-search.visible{display:inline-flex}
+.people-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;padding:10px 16px;border:1px solid #cfe0d3;border-radius:10px;background:#f0f7f1;color:#42684b;font-size:13px;font-weight:700;box-shadow:0 5px 18px #24384b1c;opacity:0;pointer-events:none;transition:opacity .18s}
+.people-toast.visible{opacity:1}
+.people-count{font-size:12px;color:var(--muted);font-weight:700;margin:2px 0 12px}
+.people-count strong{color:var(--ink)}
+.registration-permissions{border:1px solid #dce2e7;border-radius:10px;padding:12px;margin:0 0 12px}
+.registration-permissions legend{font-size:12px;color:var(--muted);font-weight:700;padding:0 5px}
+.permission-options{display:flex;flex-wrap:wrap;gap:8px 12px}
+.permission-options label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#53606d;min-height:34px}
+.permission-options input{width:16px;height:16px;accent-color:#536a80}
+.permission-tags{display:flex;flex-wrap:wrap;gap:6px}
+.permission-tag{display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;border-radius:999px;padding:5px 9px;font-size:11px;line-height:1.2;font-weight:700;letter-spacing:.1px;white-space:nowrap;box-shadow:inset 0 1px 0 #ffffff80}
+.permission-tag.av{background:#f8dede;border-color:#edcaca;color:#914d4d}
+.permission-tag.mic{background:#e0f0e2;border-color:#cce5d0;color:#477451}
+.permission-tag.aux{background:#fff1cf;border-color:#f0dfad;color:#896b32}
+.permission-none{font-size:12px;color:#8a6670;background:#f8eff0;border:1px dashed #e7cfd3;border-radius:999px;padding:5px 9px}
+.edit-permissions{border:1px solid #dce2e7;border-radius:10px;padding:12px;margin-top:14px}
+.edit-permissions legend{font-size:12px;font-weight:700;color:var(--muted);padding:0 5px}
+.back-top{position:fixed;right:18px;bottom:18px;z-index:20;width:44px;height:44px;border:1px solid #cbd5de;border-radius:50%;background:#536a80;color:#fff;font-size:20px;font-weight:700;box-shadow:0 4px 14px #24384b30;cursor:pointer;display:none}
+.back-top.visible{display:inline-flex;align-items:center;justify-content:center}
+.tabs{position:sticky;top:0;z-index:10;background:#f4f6f8;padding:4px 0}
+.people-toolbar .field{flex:1;min-width:0}
+.people-search{margin:0 0 12px}
+.people-search input{width:100%}
+.people-empty{padding:18px;text-align:center;color:var(--muted);background:#f7f9fa;border:1px dashed #cbd3db;border-radius:10px;font-size:13px;line-height:1.5}
+.person{transition:border-color .15s}
+.person:focus-within{border-color:#9aabba}
+.permissions input{width:17px;height:17px;accent-color:#536a80}
+.person-actions button{min-width:68px}
+.person-actions .secondary{background:#f0f3f6;border:1px solid #dce2e7;color:#536170}
+.person-actions .danger{background:#fbf1f1;border-color:#efdada;color:#9b5555}
+.panel{background:white;border:1px solid #dce2e7;border-radius:13px;padding:16px;margin-bottom:18px;box-shadow:0 2px 8px #27384a0a}
+.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.date-fields{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.action-buttons{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px}
+label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+select,input[type=text]{border:1px solid #cbd3db;border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink);font:inherit;min-height:40px}
+button{font:inherit}
+.primary,.secondary,.danger{border:0;border-radius:8px;padding:11px 15px;font-weight:700;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.primary{background:#536a80;color:#fff}.secondary{background:#e9eef2;color:#3f4d5b;border:1px solid #d3dbe2}.danger{background:#f7eaea;color:var(--danger);border:1px solid #ebcccc}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hint{color:var(--muted);font-size:13px;line-height:1.45;margin:12px 0 0}
+.empty{padding:24px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cbd3db;border-radius:12px}
+.week{border-radius:13px;padding:13px;margin:0 0 28px;border:0;break-inside:avoid;page-break-inside:avoid}
+.week.blue{background:var(--blue)}.week.green{background:var(--green)}.week.peach{background:var(--peach)}
+.week h2{font-size:15px;margin:2px 2px 12px;letter-spacing:.45px;text-transform:uppercase;color:#2b343e;text-align:center}
+.meetings{display:flex;flex-direction:column;gap:12px}
+.meeting{background:#fff;border:1px solid #8b959f;border-radius:0;overflow:hidden;min-width:0;break-inside:avoid;page-break-inside:avoid}
+.meeting.wed{border-color:var(--wed-head)}
+.meeting.sat{border-color:var(--sat-head)}
+.meeting.wed td{border-color:var(--wed-head)}
+.meeting.sat td{border-color:var(--sat-head)}
+.meetings .meeting:nth-child(1) .meeting-title{background:var(--wed-head)}
+.meetings .meeting:nth-child(2) .meeting-title{background:var(--sat-head)}
+.meeting-title{color:white;text-align:center;font-size:14px;font-weight:700;letter-spacing:.4px;padding:8px 6px}
+.meeting-date{color:#fff;font-weight:700;opacity:1;margin-left:4px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+td{border:1px solid #9aa3ac;padding:0;vertical-align:middle;height:36px}
+td.role{width:43%;padding:5px 7px;font-weight:700;font-size:13px;letter-spacing:.15px;text-align:center;vertical-align:middle}
+td.assignment-cell{height:36px;padding:0;vertical-align:middle}
+tbody tr:nth-child(odd){background:#fff}tbody tr:nth-child(even){background:#f0f3f6}
+.names{display:grid;grid-template-columns:1fr 1fr;width:100%;height:36px;min-width:0;align-items:stretch}
+.names.single{display:grid;grid-template-columns:1fr;width:100%;height:36px;align-items:stretch}
+.names select{
+  width:100%;
+  height:100%;
+  min-height:36px;
+  min-width:0;
+  border:0;
+  border-radius:0;
+  padding:0 4px;
+  margin:0;
+  background:transparent;
+  color:var(--ink);
+  font-size:13px;
+  font-weight:700;
+  line-height:36px;
+  text-align:center;
+  text-align-last:center;
+  -moz-text-align-last:center;
+}
+.names select+select{border-left:1px solid #aab2ba}
+.status{font-size:12px;color:var(--muted);margin:10px 0 0}
+.section-title{font-size:18px;margin:0 0 5px}
+.people-list{display:grid;gap:9px}
+.person{border:1px solid #dce2e7;border-radius:10px;padding:12px;display:grid;grid-template-columns:minmax(150px,1fr) 2fr auto;gap:12px;align-items:center}
+.person-name{font-weight:700;font-size:14px;min-width:0;overflow-wrap:anywhere;color:#303b46;line-height:1.35}
+.permissions{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.person-actions{display:flex;gap:6px}
+.small{padding:7px 9px;min-height:32px;font-size:12px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.setting-card{border:1px solid #dce2e7;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.setting-card h3{font-size:15px;margin:0;color:var(--ink)}
+.setting-card p{font-size:12px;line-height:1.45;color:var(--muted);margin:0;flex:1}
+.setting-card button{align-self:flex-start}
+.setting-card.danger-card{border-color:#ebcccc}
+@media(max-width:680px){
+  .topbar{min-height:70px;padding:0 48px}
+  .topbar h1{font-size:21px;white-space:normal;width:auto;max-width:100%}
+  .brand-kicker{font-size:9px;letter-spacing:1.7px}
+  .brand-subtitle{font-size:10px}
+  .settings-grid{grid-template-columns:1fr}
+  .setting-card button{width:100%}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:2px 1px 6px;margin-left:-1px;margin-right:-1px;scrollbar-width:thin}
+  .tab{flex:0 0 auto;min-height:44px;padding:10px 15px}
+  .back-top{right:13px;bottom:13px;width:42px;height:42px}
+  .people-toolbar{display:flex;align-items:stretch}
+  .people-toolbar button{width:100%;min-height:46px}
+  .add-person-form{padding:12px}
+  .add-person-actions button{flex:1}
+  .people-toast{width:calc(100% - 28px);text-align:center;bottom:14px}
+  .person{grid-template-columns:minmax(0,1fr);gap:10px;padding:13px}
+  .person-name{overflow-wrap:anywhere}
+  .permissions{grid-column:auto;grid-row:auto;gap:6px}
+  .person-actions{grid-column:auto;grid-row:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .person-actions button{min-height:40px}
+}
+.hidden{display:none!important}
+@media print{.back-top{display:none!important}}
+dialog{border:0;border-radius:13px;box-shadow:0 12px 50px #17253455;max-width:420px;width:calc(100% - 30px);padding:20px}
+dialog::backdrop{background:#17253477}
+dialog h3{margin:0 0 8px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+
+@media(max-width:680px){
+  .app{padding:13px 10px 30px}
+  .topbar{margin-bottom:13px;padding:0 48px}
+  h1{font-size:26px;white-space:nowrap;width:max-content;max-width:none}
+  .panel{padding:13px}
+  .controls{flex-direction:column;align-items:stretch;gap:12px}
+  .date-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+  .date-fields .field{min-width:0;width:100%}
+  .date-fields select{width:100%}
+  .action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+  .action-buttons button{width:100%;padding:11px 10px;font-size:12.5px}
+  .week{margin-bottom:36px}
+  .meetings{flex-direction:column;gap:12px}
+  .person{grid-template-columns:1fr auto}
+  .permissions{grid-column:1/-1;grid-row:2}
+  .person-actions{grid-column:2;grid-row:1}
+}
+
+@media print{
+  @page{size:A4 portrait;margin:6mm 8mm}
+  body{background:#fff;color:#222;font-family:Arial,Helvetica,sans-serif}
+  .app{max-width:none;width:100%;padding:0;margin:0}
+  .topbar,.tabs,.controls-panel,.status,.no-print,#participantsView{display:none!important}
+  #scaleView{display:block!important;width:100%}
+  .print-header{display:block!important;text-align:center;margin:0 auto 6mm;width:max-content;max-width:none;color:#222}
+  .print-header h1{font-size:17pt!important;line-height:normal;white-space:nowrap;width:max-content;max-width:none;margin:0 0 2mm;font-weight:700}
+  @media(max-width:680px){.print-header h1{font-size:20pt!important}}
+  .print-header p{font-size:11pt;margin:0;font-weight:700;text-transform:uppercase}
+  .panel{border:0;box-shadow:none;padding:0;margin:0}
+  #scaleOutput{display:block;width:100%}
+  .week{
+    width:118mm;
+    padding:11px 12px 12px;
+    margin:0 auto 36px;
+    border-radius:8px;
+    border:0;
+    break-inside:avoid;
+    page-break-inside:avoid;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .week.page-break-after-3{
+    break-after:page;
+    page-break-after:always;
+    margin-bottom:0;
+  }
+  .week:last-child{
+    break-after:auto!important;
+    page-break-after:auto!important;
+  }
+  #printHeaderPeriod{display:none!important}
+  .week h2{
+    font-size:12.5px;
+    font-weight:700;
+    text-align:center;
+    margin:0 0 7px;
+    letter-spacing:.35px;
+    color:#2b343e;
+  }
+  .meetings{display:flex;flex-direction:column;gap:8px}
+  .meeting{
+    background:transparent;
+    border:1px solid var(--line);
+    border-radius:0;
+    overflow:visible;
+    break-inside:avoid;
+    page-break-inside:avoid;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .meeting-title{
+    color:#fff;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.35px;
+    padding:4.5px 6px;
+    border-bottom:0!important;
+    display:block;
+    margin:0;
+    text-align:center;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  table{font-size:11px;border-collapse:collapse;width:100%;margin:0}
+  td,td.assignment-cell{border:1px solid var(--line);padding:0;height:28px;vertical-align:middle}
+  .meeting.wed{border-color:var(--wed-head)}
+  .meeting.sat{border-color:var(--sat-head)}
+  .meeting.wed td{border-color:var(--wed-head)!important}
+  .meeting.sat td{border-color:var(--sat-head)!important}
+  td.role{width:39%;padding:4px 6px;font-size:11px;font-weight:700;letter-spacing:.15px;color:#2b343e;vertical-align:middle;text-align:center}
+  tbody tr:nth-child(odd){background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tbody tr:nth-child(even){background:#f0f3f6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .names,.names.single{height:28px}
+  .names select{
+    appearance:none;
+    -webkit-appearance:none;
+    color:#222;
+    font-size:11px;
+    font-weight:700;
+    height:28px;
+    min-height:28px;
+    line-height:28px;
+    padding:0 3px;
+    vertical-align:middle;
+    text-align:center;
+    text-align-last:center;
+    -moz-text-align-last:center;
+  }
+  .names select+select{border-left:1px solid var(--line)!important}
+}
+
+/* DESIGN VISUAL MATRIX — ajustes exclusivos da interface em tela.
+   Não estiliza .week/.meeting: os PDFs e a impressão permanecem preservados. */
+@media screen{
+  .topbar{min-height:76px;align-items:center}
+  .brand-lockup{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .brand-kicker{font-size:10px;font-weight:800;letter-spacing:2.1px;color:#71839a}
+  .topbar h1{font-size:25px;line-height:1.15;color:#293b52;letter-spacing:.15px}
+  .brand-subtitle{margin:0;color:#7b899a;font-size:11px;letter-spacing:.15px}
+  .people-toast{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:13px;padding:11px 18px;border-color:#c8ddcf;background:#f1f8f2;color:#365f43;box-shadow:0 8px 26px #1e304622;backdrop-filter:blur(8px)}
+  .people-toast::before{content:"✓";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;border-radius:50%;background:#d9ecde;color:#376a46;font-size:13px;font-weight:800}
+  dialog{animation:dialog-enter .16s ease-out}
+  @keyframes dialog-enter{from{opacity:0;transform:translateY(5px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .dialog-actions button{min-width:92px}
+  :root{
+    --ink:#29384a; --muted:#68788b; --line:#d5deea; --head:#405875;
+    --accent:#405875; --danger:#a34d58;
+  }
+  body{background:#edf1f6;color:var(--ink)}
+  .app{max-width:1040px}
+  .topbar{margin-bottom:20px}
+  .menu{border:1px solid #d6deea;background:#fff;color:#405875;border-radius:12px;box-shadow:0 2px 8px #263b5510;transition:background .18s,border-color .18s,transform .18s}
+  .menu:hover{background:#f3f6fa;border-color:#b9c8da}
+  .tabs{background:#edf1f6;padding:7px;border:1px solid #dce3ed;border-radius:15px;gap:7px;box-shadow:0 2px 8px #263b5508}
+  .tab{background:transparent;border:1px solid transparent;color:#596b80;border-radius:10px;padding:10px 17px;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
+  .tab:hover:not(.active){background:#e3eaf2;border-color:#d4deea;color:#344b67}
+  .tab.active{background:#405875;border-color:#405875;color:#fff;box-shadow:0 3px 9px #30496530}
+  .panel{background:#fff;border:1px solid #dbe3ed;border-radius:17px;padding:19px;box-shadow:0 5px 18px #263b550c}
+  .controls-panel{background:linear-gradient(135deg,#fff 0%,#f8fafd 100%)}
+  .section-title{color:#2e425b;letter-spacing:.1px}
+  label{color:#63758a;letter-spacing:.45px}
+  select,input[type=text],.search-wrap input{border:1px solid #cbd6e3;border-radius:10px;background:#fff;color:#2d3d51;transition:border-color .18s,box-shadow .18s}
+  select:hover,input[type=text]:hover{border-color:#aebfd2}
+  select:focus,input[type=text]:focus{border-color:#8099b5;box-shadow:0 0 0 3px #7895b51f;outline:none}
+  .primary,.secondary,.danger{border-radius:10px;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
+  .primary{background:#405875;color:#fff;box-shadow:0 2px 6px #30496520}
+  .primary:hover:not(:disabled){background:#344b67;box-shadow:0 4px 10px #3049652b;transform:translateY(-1px)}
+  .secondary{background:#edf2f7;border:1px solid #d7e0ea;color:#435a75}
+  .secondary:hover:not(:disabled){background:#e3eaf2;border-color:#c5d2e0}
+  .danger{background:#fbefef;border:1px solid #efd6d8;color:#99505a}
+  .danger:hover:not(:disabled){background:#f6e3e5;border-color:#e6c2c6}
+  .setting-card,.person,.add-person-form{background:#fbfcfe;border-color:#dce4ee;border-radius:13px;box-shadow:0 2px 8px #263b5508}
+  .setting-card{padding:16px;transition:border-color .18s,box-shadow .18s,transform .18s}
+  .setting-card:hover{border-color:#c5d2e1;box-shadow:0 5px 14px #263b5510;transform:translateY(-1px)}
+  .setting-card h3,.person-name{color:#30445e}
+  .setting-card.danger-card{background:#fffafa;border-color:#ecd8da}
+  .person{transition:border-color .18s,box-shadow .18s}
+  .person:hover{border-color:#c5d2e1;box-shadow:0 3px 10px #263b550b}
+  .people-empty,.empty{background:#f8fafd;border-color:#d3deea;border-radius:13px}
+  .add-person-form{background:#f8fafd}
+  .registration-permissions,.edit-permissions{border-color:#d8e2ed;border-radius:12px}
+  .hint,.note,.status{color:#6b7b8e}
+  .back-top{background:#405875;border-color:#405875;box-shadow:0 4px 14px #263b5530}
+  .back-top:hover{background:#344b67}
+  dialog{border-radius:16px;border:1px solid #dce4ee;box-shadow:0 16px 55px #1e304655}
+}
+/* Tema escuro: restrito à interface em tela; cards de escala e PDFs permanecem intactos. */
+@media screen{
+  html[data-theme="dark"] body{background:#151c26;color:#e5eaf0}
+  html[data-theme="dark"] .topbar h1{color:#edf2f7}
+  html[data-theme="dark"] .brand-kicker{color:#91a4bb}
+  html[data-theme="dark"] .brand-subtitle{color:#9cabbc}
+  html[data-theme="dark"] .people-toast{background:#263f34;border-color:#456d58;color:#d3f0dc;box-shadow:0 8px 26px #00000045}
+  html[data-theme="dark"] .people-toast::before{background:#355b45;color:#d3f0dc}
+  html[data-theme="dark"] .menu{background:#263344;border-color:#46566a;color:#edf2f7}
+  html[data-theme="dark"] .tabs{background:#202b39;border-color:#39495d;box-shadow:0 2px 8px #00000020}
+  html[data-theme="dark"] .tab{background:transparent;border-color:transparent;color:#b9c5d3}
+  html[data-theme="dark"] .tab:hover:not(.active){background:#303e52;border-color:#46566a;color:#edf2f7}
+  html[data-theme="dark"] .tab.active{background:#7189a6;border-color:#7189a6;color:#101925}
+  html[data-theme="dark"] .panel{background:#202b39;border-color:#39495d;box-shadow:0 5px 18px #00000025}
+  html[data-theme="dark"] .controls-panel{background:linear-gradient(135deg,#202b39 0%,#263344 100%)}
+  html[data-theme="dark"] .section-title,html[data-theme="dark"] .setting-card h3{color:#edf2f7}
+  html[data-theme="dark"] label,html[data-theme="dark"] .note,html[data-theme="dark"] .hint,html[data-theme="dark"] .status,html[data-theme="dark"] .people-count{color:#aebccc}
+  html[data-theme="dark"] .people-count strong{color:#edf2f7}
+  html[data-theme="dark"] .setting-card,html[data-theme="dark"] .person,html[data-theme="dark"] .add-person-form,html[data-theme="dark"] .registration-permissions,html[data-theme="dark"] .edit-permissions{background:#263344;border-color:#46566a;box-shadow:none}
+  html[data-theme="dark"] .setting-card p{color:#b9c5d3}
+  html[data-theme="dark"] .setting-card.danger-card{background:#30272e;border-color:#70454e}
+  html[data-theme="dark"] .person-name{color:#edf2f7}
+  html[data-theme="dark"] .field select,html[data-theme="dark"] input[type="text"],html[data-theme="dark"] .search-wrap input{background:#182230;border-color:#4a5b70;color:#edf2f7}
+  html[data-theme="dark"] .search-wrap input::placeholder,html[data-theme="dark"] input::placeholder{color:#8999ad}
+  html[data-theme="dark"] .clear-search{background:#39495d;color:#edf2f7}
+  html[data-theme="dark"] .primary{background:#7189a6;color:#101925;box-shadow:none}
+  html[data-theme="dark"] .primary:hover:not(:disabled){background:#8299b5}
+  html[data-theme="dark"] .secondary,html[data-theme="dark"] .person-actions .secondary{background:#354458;border-color:#4b5d73;color:#e5eaf0}
+  html[data-theme="dark"] .secondary:hover:not(:disabled){background:#40536b;border-color:#60748d}
+  html[data-theme="dark"] .danger,html[data-theme="dark"] .person-actions .danger{background:#482f36;border-color:#70454e;color:#ffd9dc}
+  html[data-theme="dark"] .people-empty,html[data-theme="dark"] .empty{background:#263344;border-color:#46566a;color:#b9c5d3}
+  html[data-theme="dark"] .people-toast{background:#263f34;border-color:#456d58;color:#d3f0dc}
+  html[data-theme="dark"] dialog{background:#202b39;color:#e5eaf0;border-color:#46566a}
+  html[data-theme="dark"] dialog p{color:#c0cad6}
+  html[data-theme="dark"] .theme-choice[aria-pressed="true"]{outline-color:#91a9c7}
+  /* Correções de contraste e indicação visual do tema ativo, somente na interface em tela. */
+  .theme-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .theme-choice[aria-pressed="true"]{background:#405875;border:1px solid #405875;color:#fff;box-shadow:0 2px 7px #263b5525}
+  html[data-theme="dark"] .theme-choice[aria-pressed="true"]{background:#91a9c7;border-color:#a9bdd5;color:#142033;box-shadow:none;outline:2px solid #91a9c7;outline-offset:1px}
+  html[data-theme="dark"] .theme-choice:not([aria-pressed="true"]){background:#354458;border-color:#4b5d73;color:#e5eaf0}
+  /* Cards de designações: paleta própria no painel escuro. Só em tela. */
+  html[data-theme="dark"] .week.blue{background:#263b52;border:1px solid #3d5875}
+  html[data-theme="dark"] .week.green{background:#29443f;border:1px solid #42665d}
+  html[data-theme="dark"] .week.peach{background:#4a3940;border:1px solid #70515b}
+  html[data-theme="dark"] .week h2{color:#edf2f7}
+  html[data-theme="dark"] .week .meeting{background:#202b39;border-color:#60748a}
+  html[data-theme="dark"] .week .meeting.wed,
+  html[data-theme="dark"] .week .meeting.wed td{border-color:#718ba8}
+  html[data-theme="dark"] .week .meeting.sat,
+  html[data-theme="dark"] .week .meeting.sat td{border-color:#72988a}
+  html[data-theme="dark"] .week .meeting-title{color:#f5f8fc}
+  html[data-theme="dark"] .week tbody tr:nth-child(odd){background:#263547}
+  html[data-theme="dark"] .week tbody tr:nth-child(even){background:#2d3d50}
+  html[data-theme="dark"] .week td.role{color:#e7edf5}
+  html[data-theme="dark"] .week .names select{color:#f0f4f8;background:transparent;color-scheme:dark}
+  html[data-theme="dark"] .week .names select option{background:#263547;color:#f0f4f8}
+  html[data-theme="dark"] .week .names select+select{border-left-color:#60748a}
+}
+@media print{
+  html[data-theme="dark"] body{background:#fff!important;color:#222!important;color-scheme:light}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-kicker">DESIGNA+</div>
+      <h1>Designações Mecânicas</h1>
+      <p class="brand-subtitle">Organização mensal de designações</p>
+    </div>
+    <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
+  </header>
+
+  <nav class="tabs no-print" role="tablist" aria-label="Seções do Designa+">
+    <button class="tab active" type="button" role="tab" aria-selected="true" aria-controls="scaleView" data-view="scaleView">Escala</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="participantsView" data-view="participantsView">Participantes</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="settingsView" data-view="settingsView">Configurações</button>
+  </nav>
+
+  <main id="scaleView">
+    <div class="print-header" id="printHeader" style="display:none"><h1 id="printHeaderTitle"></h1><p id="printHeaderPeriod"></p></div>
+    <section class="panel controls-panel no-print">
+      <div class="controls">
+        <div class="date-fields">
+          <div class="field">
+            <label for="monthSelect">MÊS</label>
+            <select id="monthSelect"></select>
+          </div>
+          <div class="field">
+            <label for="yearSelect">ANO</label>
+            <select id="yearSelect"></select>
+          </div>
+        </div>
+        <div class="action-buttons">
+          <button class="primary" id="generateBtn">GERAR DESIGNAÇÕES</button>
+          <button class="danger" id="clearBtn" disabled>LIMPAR DESIGNAÇÕES</button>
+          <button class="secondary" id="printBtn">IMPRIMIR</button>
+          <button class="secondary" id="shareBtn">COMPARTILHAR PDF</button>
+        </div>
+      </div>
+      <p class="hint">As semanas são organizadas de segunda-feira a domingo. Para manter a semana completa, a primeira ou a última pode incluir dias do mês vizinho.</p>
+    </section>
+    <section id="scaleOutput">
+      <div class="empty">Escolha o mês e toque em <b>Gerar designações</b> para montar a escala.</div>
+    </section>
+  </main>
+
+  <main id="participantsView" class="hidden">
+    <section class="panel">
+      <h2 class="section-title">Participantes</h2>
+      <p class="note">Cadastre cada pessoa e selecione as atividades para as quais ela está autorizada. As informações ficam salvas neste dispositivo.</p>
+      <div class="people-toolbar">
+        <button class="primary" id="toggleAddPersonBtn" type="button" aria-expanded="false" aria-controls="addPersonForm">+ ADICIONAR PARTICIPANTE</button>
+      </div>
+      <div class="add-person-form hidden" id="addPersonForm">
+        <div class="field">
+          <label for="newPerson">NOME DO PARTICIPANTE</label>
+          <input id="newPerson" type="text" placeholder="Digite o nome" autocomplete="off">
+        </div>
+        <fieldset class="registration-permissions">
+          <legend>Permissões para designação</legend>
+          <div class="permission-options">
+            <label><input type="checkbox" name="newRole" value="av"> Áudio e Vídeo</label>
+            <label><input type="checkbox" name="newRole" value="mic"> Microfones Volantes</label>
+            <label><input type="checkbox" name="newRole" value="aux"> Auxiliar de Palco</label>
+          </div>
+        </fieldset>
+        <div class="add-person-actions">
+          <button class="secondary" id="cancelAddPersonBtn" type="button">Cancelar</button>
+          <button class="primary" id="addPersonBtn" type="button">Salvar participante</button>
+        </div>
+      </div>
+      <p class="people-count" id="peopleCount" aria-live="polite"></p>
+      <div class="field people-search">
+        <label for="peopleSearch">LOCALIZAR PARTICIPANTE</label>
+        <div class="search-wrap">
+          <input id="peopleSearch" type="text" placeholder="Buscar pelo nome..." autocomplete="off" aria-label="Buscar participante pelo nome">
+          <button class="clear-search" id="clearPeopleSearch" type="button" aria-label="Limpar busca" title="Limpar busca">×</button>
+        </div>
+      </div>
+      <div id="peopleList" class="people-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <main id="settingsView" class="hidden">
+    <section class="panel">
+      <h2 class="section-title">Configurações</h2>
+      <p class="note">Faça uma cópia de segurança para levar seus participantes, permissões, configurações e escalas para outro aparelho.</p>
+      <div class="settings-grid">
+        <article class="setting-card">
+          <h3>Aparência</h3>
+          <p>Escolha entre o modo claro e o modo escuro. Sua preferência fica salva neste dispositivo.</p>
+          <div class="theme-options" role="group" aria-label="Escolher aparência">
+            <button class="secondary theme-choice" id="lightThemeBtn" type="button" aria-pressed="true">☀ Modo claro</button>
+            <button class="secondary theme-choice" id="darkThemeBtn" type="button" aria-pressed="false">☾ Modo escuro</button>
+          </div>
+        </article>
+        <article class="setting-card">
+          <h3>Exportar backup</h3>
+          <p>Gera um arquivo de backup com todos os participantes, permissões e escalas salvas neste dispositivo.</p>
+          <button class="primary" id="exportBackupBtn">EXPORTAR BACKUP</button>
+        </article>
+        <article class="setting-card">
+          <h3>Importar backup</h3>
+          <p>Recupera os dados de um backup. Os dados atuais serão substituídos pelo conteúdo do arquivo.</p>
+          <button class="secondary" id="importBackupBtn">IMPORTAR BACKUP</button>
+          <input id="backupFileInput" type="file" accept=".json,application/json" class="hidden">
+        </article>
+        <article class="setting-card">
+          <h3>Informações do sistema</h3>
+          <p>Versão instalada: <strong id="appVersion">1.0.0</strong></p>
+          <p>Último backup: <strong id="lastBackupDate">Ainda não realizado</strong></p>
+        </article>
+        <article class="setting-card danger-card">
+          <h3>Apagar todos os dados</h3>
+          <p>Apaga todos os participantes, permissões e escalas salvas neste dispositivo. Essa ação não pode ser desfeita sem um backup.</p>
+          <button class="danger" id="deleteAllDataBtn">APAGAR TODOS OS DADOS</button>
+        </article>
+      </div>
+      <p class="hint">Dica: exporte um backup antes de trocar de aparelho ou apagar os dados.</p>
+      <p class="status" id="settingsStatus" aria-live="polite"></p>
+    </section>
+  </main>
+</div>
+<button class="back-top no-print" id="backTopBtn" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+<div class="people-toast" id="peopleToast" role="status" aria-live="polite"></div>
+
+<dialog id="confirmDialog">
+  <h3>Substituir designações?</h3>
+  <p>Este mês já possui uma escala. Deseja substituí-la por uma nova?</p>
+  <div class="dialog-actions">
+    <button class="secondary" id="cancelGenerate">Cancelar</button>
+    <button class="primary" id="confirmGenerate">Substituir</button>
+  </div>
+</dialog>
+<dialog id="clearDialog">
+  <h3>Limpar designações?</h3>
+  <p id="clearDialogText">Tem certeza de que deseja apagar as designações deste mês?</p>
+  <div class="dialog-actions">
+    <button class="secondary" id="cancelClear">Cancelar</button>
+    <button class="danger" id="confirmClear">Limpar</button>
+  </div>
+</dialog>
+<dialog id="importBackupDialog">
+  <h3>Importar backup?</h3>
+  <p>Os participantes, permissões e escalas atuais serão substituídos pelos dados do backup selecionado. Deseja continuar?</p>
+  <div class="dialog-actions">
+    <button class="secondary" id="cancelImportBackup">Cancelar</button>
+    <button class="primary" id="confirmImportBackup">Importar</button>
+  </div>
+</dialog>
+<dialog id="deleteAllDataDialog">
+  <h3>Apagar todos os dados?</h3>
+  <p>Todos os participantes, permissões e escalas salvas neste dispositivo serão apagados. Essa ação não poderá ser desfeita sem um backup.</p>
+  <div class="dialog-actions">
+    <button class="secondary" id="cancelDeleteAllData">Cancelar</button>
+    <button class="danger" id="confirmDeleteAllData">Apagar tudo</button>
+  </div>
+</dialog>
+<dialog id="editDialog">
+  <h3>Editar participante</h3>
+  <div class="field">
+    <label for="editName">NOME</label>
+    <input id="editName" type="text">
+  </div>
+  <fieldset class="edit-permissions">
+    <legend>Permissões para designação</legend>
+    <div class="permission-options">
+      <label><input type="checkbox" id="editRoleAv"> Áudio e Vídeo</label>
+      <label><input type="checkbox" id="editRoleMic"> Microfones Volantes</label>
+      <label><input type="checkbox" id="editRoleAux"> Auxiliar de Palco</label>
+    </div>
+  </fieldset>
+  <div class="dialog-actions">
+    <button class="secondary" id="cancelEdit">Cancelar</button>
+    <button class="primary" id="saveEdit">Salvar</button>
+  </div>
+</dialog>
+<dialog id="deleteParticipantDialog">
+  <h3>Excluir participante?</h3>
+  <p id="deleteParticipantText">Deseja realmente excluir este participante?</p>
+  <div class="dialog-actions">
+    <button class="secondary" id="cancelDeleteParticipant">Cancelar</button>
+    <button class="danger" id="confirmDeleteParticipant">Excluir</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const KEY='designacoesMecanicas_v2_instalacao_limpa';
+  const APP_VERSION='1.0.0';
+  const $=id=>document.getElementById(id);
+  const THEME_KEY='designaMatrix_theme';
+  function applyTheme(theme,persist=true){
+    const selected=theme==='dark'?'dark':'light';
+    document.documentElement.dataset.theme=selected;
+    const meta=$('themeColorMeta');
+    if(meta)meta.setAttribute('content',selected==='dark'?'#151c26':'#edf1f6');
+    $('lightThemeBtn')?.setAttribute('aria-pressed',String(selected==='light'));
+    $('darkThemeBtn')?.setAttribute('aria-pressed',String(selected==='dark'));
+    if(persist){try{localStorage.setItem(THEME_KEY,selected);}catch(e){}}
+  }
+  let data=load(), editId=null, pendingKey=null, pendingDeleteId=null;
+
+  function load(){
+    try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.people)&&d.schedules&&typeof d.schedules==='object')return {...d,lastBackupAt:d.lastBackupAt||null};}catch(e){}
+    // Uma instalação nova começa vazia; os dados existentes neste aparelho são preservados.
+    return {people:[],schedules:{},lastBackupAt:null};
+  }
+  function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+  let pendingBackupData=null;
+
+  function setSettingsStatus(message){
+    $('settingsStatus').textContent=message;
+  }
+  $('lightThemeBtn').onclick=()=>applyTheme('light');
+  $('darkThemeBtn').onclick=()=>applyTheme('dark');
+  applyTheme(document.documentElement.dataset.theme||'light',false);
+  function renderSystemInfo(){
+    $('appVersion').textContent=APP_VERSION;
+    const value=data.lastBackupAt;
+    if(!value){$('lastBackupDate').textContent='Ainda não realizado';return;}
+    const date=new Date(value);
+    $('lastBackupDate').textContent=Number.isNaN(date.getTime())?'Data indisponível':date.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+  }
+  function normalizeName(value){return String(value).trim().normalize('NFC').toLocaleLowerCase('pt-BR');}
+  function exportBackup(){
+    data.lastBackupAt=new Date().toISOString();
+    save();
+    renderSystemInfo();
+    const backup={
+      app:'Designa+',
+      backupVersion:1,
+      exportedAt:data.lastBackupAt,
+      data:{
+        people:data.people,
+        schedules:data.schedules,
+        lastBackupAt:data.lastBackupAt
+      }
+    };
+    const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+    const stamp=new Date().toISOString().slice(0,10);
+    link.href=url;
+    link.download=`Designa+_Backup_${stamp}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    setSettingsStatus('Backup exportado. Guarde o arquivo em um local seguro.');
+  }
+  function validateBackup(value){
+    if(!value||typeof value!=='object'||value.app!=='Designa+'||value.backupVersion!==1||
+       !value.data||typeof value.data!=='object'||!Array.isArray(value.data.people)||
+       !value.data.schedules||typeof value.data.schedules!=='object'||Array.isArray(value.data.schedules)){
+      throw new Error('O arquivo não parece ser um backup válido do Designa+.');
+    }
+    const ids=new Set();
+    for(const person of value.data.people){
+      if(!person||typeof person.id!=='string'||!person.id.trim()||
+         typeof person.name!=='string'||!person.name.trim()||!Array.isArray(person.roles)||
+         person.roles.some(role=>!['av','mic','aux'].includes(role))||ids.has(person.id)){
+        throw new Error('O backup contém um participante com dados inválidos.');
+      }
+      ids.add(person.id);
+    }
+    for(const [scheduleKey,schedule] of Object.entries(value.data.schedules)){
+      if(!/^\d{4}-\d{2}$/.test(scheduleKey)||!schedule||typeof schedule!=='object'||
+         !Number.isInteger(schedule.year)||!Number.isInteger(schedule.month)||
+         schedule.month<0||schedule.month>11||!Array.isArray(schedule.weeks)){
+        throw new Error('O backup contém uma escala com estrutura inválida.');
+      }
+      for(const week of schedule.weeks){
+        if(!week||typeof week.start!=='string'||typeof week.end!=='string'||!Array.isArray(week.meetings)){
+          throw new Error('O backup contém uma semana com dados inválidos.');
+        }
+        for(const meeting of week.meetings){
+          if(!meeting||typeof meeting.date!=='string'||typeof meeting.av!=='string'||
+             !Array.isArray(meeting.mic)||meeting.mic.length!==2||
+             !meeting.mic.every(id=>typeof id==='string')||typeof meeting.aux!=='string'){
+            throw new Error('O backup contém uma reunião com dados inválidos.');
+          }
+        }
+      }
+    }
+    return {
+      people:value.data.people.map(p=>({id:p.id,name:p.name,roles:[...p.roles]})),
+      schedules:value.data.schedules,
+      lastBackupAt:value.exportedAt||value.data.lastBackupAt||null
+    };
+  }
+  async function readBackupFile(file){
+    if(!file)return;
+    try{
+      if(file.size>10*1024*1024)throw new Error('O arquivo é muito grande para ser um backup do Designa+.');
+      const parsed=JSON.parse(await file.text());
+      pendingBackupData=validateBackup(parsed);
+      $('importBackupDialog').showModal();
+    }catch(error){
+      pendingBackupData=null;
+      setSettingsStatus(error.message||'Não foi possível ler o arquivo de backup.');
+      alert(error.message||'Não foi possível ler o arquivo de backup.');
+    }finally{
+      $('backupFileInput').value='';
+    }
+  }
+  const months=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  function initDates(){
+    $('monthSelect').innerHTML=months.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+    const now=new Date();$('monthSelect').value=now.getMonth();
+    const y=now.getFullYear();$('yearSelect').innerHTML=Array.from({length:6},(_,i)=>y+i).map(v=>`<option>${v}</option>`).join('');$('yearSelect').value=y;
+  }
+  function key(){return `${$('yearSelect').value}-${String(Number($('monthSelect').value)+1).padStart(2,'0')}`;}
+  function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+  function fmt(d){return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;}
+  function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
+  function getWeeks(year,month){
+    const first=monday(new Date(year,month,1)), last=new Date(year,month+1,0), weeks=[];
+    for(let start=new Date(first);start<=last;start.setDate(start.getDate()+7)){
+      const s=new Date(start), e=new Date(start);e.setDate(e.getDate()+6);
+      const wed=new Date(s);wed.setDate(wed.getDate()+2);
+      const sat=new Date(s);sat.setDate(sat.getDate()+5);
+      weeks.push({start:s,end:e,meetings:[{day:'QUARTA-FEIRA',date:wed,code:'wed'},{day:'SÁBADO',date:sat,code:'sat'}]});
+    }
+    return weeks;
+  }
+  function eligible(role){return data.people.filter(p=>p.roles.includes(role));}
+  function choose(arr){return arr[Math.floor(Math.random()*arr.length)];}
+  function generate(year,month){
+    const weeks=getWeeks(year,month), counts={av:{},mic:{},aux:{}};
+    data.people.forEach(p=>['av','mic','aux'].forEach(r=>counts[r][p.id]=0));
+    let previous={av:[],mic:[],aux:[]};
+    const result={year,month,weeks:[]};
+    for(const w of weeks){
+      const used={av:[],mic:[],aux:[]}, outWeek={start:dateKey(w.start),end:dateKey(w.end),meetings:[]};
+      for(const meeting of w.meetings){
+        const avs=eligible('av'), mics=eligible('mic');
+        let options=[];
+        for(const av of avs){
+          if(used.av.includes(av.id))continue;
+          for(let i=0;i<mics.length;i++)for(let j=i+1;j<mics.length;j++){
+            const m1=mics[i],m2=mics[j];
+            if(m1.id===av.id||m2.id===av.id)continue;
+            if(used.mic.includes(m1.id)||used.mic.includes(m2.id))continue;
+            const possibleAux=[m1,m2].filter(p=>p.roles.includes('aux')&&!used.aux.includes(p.id));
+            if(!possibleAux.length)continue;
+            for(const aux of possibleAux){
+              const repeat=(previous.av.includes(av.id)?1:0)+(previous.mic.includes(m1.id)?1:0)+(previous.mic.includes(m2.id)?1:0)+(previous.aux.includes(aux.id)?1:0);
+              const score=counts.av[av.id]*1.2+counts.mic[m1.id]+counts.mic[m2.id]+counts.aux[aux.id]*1.15+repeat*100;
+              options.push({av,mics:[m1,m2],aux,score});
+            }
+          }
+        }
+        if(!options.length){
+          for(const av of avs){if(used.av.includes(av.id))continue;
+            for(let i=0;i<mics.length;i++)for(let j=i+1;j<mics.length;j++){
+              const m1=mics[i],m2=mics[j];
+              if(m1.id===av.id||m2.id===av.id)continue;
+              if(used.mic.includes(m1.id)||used.mic.includes(m2.id))continue;
+              for(const aux of [m1,m2].filter(p=>p.roles.includes('aux')&&!used.aux.includes(p.id))){
+                const score=counts.av[av.id]*1.2+counts.mic[m1.id]+counts.mic[m2.id]+counts.aux[aux.id]*1.15;
+                options.push({av,mics:[m1,m2],aux,score});
+              }
+            }
+          }
+        }
+        if(!options.length) throw new Error('Não foi possível montar a escala. Confira as autorizações dos participantes.');
+        options.sort((a,b)=>a.score-b.score);
+        const best=options[0].score, pool=options.filter(o=>o.score<=best+1.1);
+        const picked=choose(pool);
+        used.av.push(picked.av.id);used.mic.push(...picked.mics.map(p=>p.id));used.aux.push(picked.aux.id);
+        counts.av[picked.av.id]++;picked.mics.forEach(p=>counts.mic[p.id]++);counts.aux[picked.aux.id]++;
+        outWeek.meetings.push({date:dateKey(meeting.date),av:picked.av.id,mic:picked.mics.map(p=>p.id),aux:picked.aux.id});
+      }
+      previous={av:[...used.av],mic:[...used.mic],aux:[...used.aux]};
+      result.weeks.push(outWeek);
+    }
+    return result;
+  }
+  function optionsFor(role,selected){
+    return eligible(role).map(p=>`<option value="${p.id}" ${p.id===selected?'selected':''}>${escapeHtml(p.name)}</option>`).join('');
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function renderScale(){
+    const k=key(), s=data.schedules[k];
+    $('clearBtn').disabled=!s;
+    if(!s){$('scaleOutput').innerHTML='<div class="empty">Escolha o mês e clique em <b>Gerar designações</b> para montar a escala.</div>';return;}
+    const totalWeeks=s.weeks.length;
+    $('scaleOutput').innerHTML=s.weeks.map((w,wi)=>{
+      const start=new Date(w.start+'T12:00:00'),end=new Date(w.end+'T12:00:00');
+      const color=['blue','green','peach'][wi%3];
+      const breakClass=((wi+1)%3===0 && wi<totalWeeks-1)?' page-break-after-3':'';
+      const title=start.getMonth()===end.getMonth()&&start.getFullYear()===end.getFullYear()
+        ?`SEMANA DE ${start.getDate()}–${end.getDate()} DE ${months[end.getMonth()].toUpperCase()}`
+        :`SEMANA DE ${start.getDate()} DE ${months[start.getMonth()].toUpperCase()}–${end.getDate()} DE ${months[end.getMonth()].toUpperCase()}`;
+      return `<article class="week ${color}${breakClass}">
+        <h2>${title}</h2>
+        <div class="meetings">${w.meetings.map((m,mi)=>{
+          const d=new Date(m.date+'T12:00:00');
+          const day=mi===0?'REUNIÃO DE QUARTA-FEIRA':'REUNIÃO DE SÁBADO';
+          return `<section class="meeting ${mi===0?'wed':'sat'}">
+            <div class="meeting-title">${day}<span class="meeting-date"> · ${fmt(d)}</span></div>
+            <table><tbody>
+              <tr><td class="role">ÁUDIO E VÍDEO</td><td class="assignment-cell"><div class="names single"><select data-week="${wi}" data-meeting="${mi}" data-role="av">${optionsFor('av',m.av)}</select></div></td></tr>
+              <tr><td class="role">MICROFONES VOLANTES</td><td class="assignment-cell"><div class="names">
+                <select data-week="${wi}" data-meeting="${mi}" data-role="mic" data-index="0">${optionsFor('mic',m.mic[0])}</select>
+                <select data-week="${wi}" data-meeting="${mi}" data-role="mic" data-index="1">${optionsFor('mic',m.mic[1])}</select>
+              </div></td></tr>
+              <tr><td class="role">AUXILIAR DE PALCO</td><td class="assignment-cell"><div class="names single"><select data-week="${wi}" data-meeting="${mi}" data-role="aux">${optionsFor('aux',m.aux)}</select></div></td></tr>
+            </tbody></table>
+          </section>`;
+        }).join('')}</div>
+      </article>`;
+    }).join('');
+    $('scaleOutput').querySelectorAll('select').forEach(sel=>sel.addEventListener('change',onAssignmentChange));
+  }
+  function onAssignmentChange(e){
+    const s=data.schedules[key()],el=e.target, w=Number(el.dataset.week),m=Number(el.dataset.meeting),role=el.dataset.role;
+    const meeting=s.weeks[w].meetings[m],id=el.value;
+    if(role==='mic'){
+      const idx=Number(el.dataset.index),other=meeting.mic[1-idx];
+      if(id===other){alert('A mesma pessoa não pode ocupar os dois lugares de Microfones Volantes na reunião.');renderScale();return;}
+      if(id===meeting.av){alert('A pessoa escalada em Áudio e Vídeo não pode ocupar Microfones Volantes na mesma reunião.');renderScale();return;}
+      const proposed=[...meeting.mic];
+      proposed[idx]=id;
+      const valid=proposed.filter(pid=>data.people.find(p=>p.id===pid)?.roles.includes('aux'));
+      if(!valid.length){
+        alert('Pelo menos uma das duas pessoas de Microfones Volantes precisa estar autorizada para Auxiliar de Palco.');
+        renderScale();return;
+      }
+      meeting.mic=proposed;
+      if(!meeting.mic.includes(meeting.aux)) meeting.aux=valid[0];
+    }else if(role==='aux'){
+      if(!meeting.mic.includes(id)){alert('O Auxiliar de Palco precisa ser uma das pessoas escaladas para Microfones Volantes.');renderScale();return;}
+      meeting.aux=id;
+    }else{
+      if(meeting.mic.includes(id)){alert('A mesma pessoa não pode ficar em Áudio e Vídeo e nos Microfones Volantes na mesma reunião.');renderScale();return;}
+      meeting.av=id;
+    }
+    save();renderScale();
+  }
+  let peopleSearch='';
+  const roleLabels={av:'Áudio e Vídeo',mic:'Microfones Volantes',aux:'Auxiliar de Palco'};
+  let peopleToastTimer=null;
+  function showPeopleToast(message){
+    const toast=$('peopleToast');toast.textContent=message;toast.classList.add('visible');
+    clearTimeout(peopleToastTimer);peopleToastTimer=setTimeout(()=>toast.classList.remove('visible'),2400);
+  }
+  function setAddFormOpen(open){
+    $('addPersonForm').classList.toggle('hidden',!open);
+    $('toggleAddPersonBtn').classList.toggle('hidden',open);
+    $('toggleAddPersonBtn').setAttribute('aria-expanded',String(open));
+    if(open)$('newPerson').focus();
+  }
+  function resetAddForm(){
+    $('newPerson').value='';
+    document.querySelectorAll('input[name="newRole"]').forEach(input=>input.checked=false);
+  }
+  function renderPeople(){
+    const filteredPeople=data.people.filter(p=>p.name.toLocaleLowerCase('pt-BR').includes(peopleSearch.toLocaleLowerCase('pt-BR')));
+    const count=data.people.length;
+    $('peopleCount').innerHTML=`<strong>${count}</strong> ${count===1?'participante cadastrado':'participantes cadastrados'}`;
+    if(!count){
+      $('peopleList').innerHTML='<div class="people-empty">Nenhum participante cadastrado ainda. Toque em <b>Adicionar participante</b> para começar.</div>';
+      return;
+    }
+    if(!filteredPeople.length){
+      $('peopleList').innerHTML='<div class="people-empty">Nenhum participante encontrado. Confira o nome ou limpe a busca.</div>';
+      return;
+    }
+    $('peopleList').innerHTML=filteredPeople.map(p=>{
+      const tags=p.roles.map(role=>`<span class="permission-tag ${role}">${roleLabels[role]}</span>`).join('');
+      return `<div class="person">
+        <div class="person-name">${escapeHtml(p.name)}</div>
+        <div class="permissions">${tags||'<span class="permission-none">Sem permissões</span>'}</div>
+        <div class="person-actions">
+          <button class="secondary small" data-edit="${p.id}" type="button">Editar</button>
+          <button class="danger small" data-delete="${p.id}" type="button">Excluir</button>
+        </div>
+      </div>`;
+    }).join('');
+    $('peopleList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEdit(b.dataset.edit)));
+    $('peopleList').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>requestDeleteParticipant(b.dataset.delete)));
+  }
+  function openEdit(id){
+    const p=data.people.find(p=>p.id===id);if(!p)return;
+    editId=id;
+    $('editName').value=p.name;
+    $('editRoleAv').checked=p.roles.includes('av');
+    $('editRoleMic').checked=p.roles.includes('mic');
+    $('editRoleAux').checked=p.roles.includes('aux');
+    $('editDialog').showModal();
+  }
+  $('saveEdit').onclick=()=>{
+    const p=data.people.find(x=>x.id===editId),v=$('editName').value.trim();
+    if(!p)return;
+    if(!v){alert('Digite um nome para o participante.');return;}
+    if(data.people.some(x=>x.id!==editId&&normalizeName(x.name)===normalizeName(v))){alert('Já existe um participante com esse nome. Escolha outro nome para evitar duplicidade.');return;}
+    p.name=v;
+    p.roles=['av','mic','aux'].filter(role=>({av:$('editRoleAv').checked,mic:$('editRoleMic').checked,aux:$('editRoleAux').checked})[role]);
+    save();$('editDialog').close();renderPeople();renderScale();showPeopleToast('Participante atualizado com sucesso.');
+  };
+  $('cancelEdit').onclick=()=>$('editDialog').close();
+  function requestDeleteParticipant(id){
+    const p=data.people.find(x=>x.id===id);if(!p)return;
+    pendingDeleteId=id;
+    $('deleteParticipantText').textContent=`Deseja excluir ${p.name}? As escalas já geradas serão mantidas, mas o nome poderá aparecer como indisponível.`;
+    $('deleteParticipantDialog').showModal();
+  }
+  $('cancelDeleteParticipant').onclick=()=>{$('deleteParticipantDialog').close();pendingDeleteId=null;};
+  $('confirmDeleteParticipant').onclick=()=>{
+    if(!pendingDeleteId)return;
+    data.people=data.people.filter(x=>x.id!==pendingDeleteId);
+    pendingDeleteId=null;save();$('deleteParticipantDialog').close();renderPeople();renderScale();
+  };
+
+  function cloneWeekForPdfUnified(week){
+    const clone=week.cloneNode(true);
+    clone.classList.remove('page-break-after-3');
+    // 118 mm é a mesma largura definida em @media print.
+    const pdfWeekBg=week.classList.contains('blue')?'#cfdbe6':week.classList.contains('green')?'#d2e2d7':'#e5d3c5';
+    clone.style.cssText='width:118mm;max-width:118mm;padding:11px 12px 12px;margin:0 auto 36px;border:0;border-radius:8px;background:'+pdfWeekBg+';break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;';
+    clone.querySelector('h2').style.cssText='font-size:12.5px;font-weight:700;text-align:center;margin:0 0 7px;letter-spacing:.35px;color:#2b343e;text-transform:uppercase;line-height:normal;';
+    clone.querySelectorAll('.meeting').forEach(meeting=>{
+      const isWed=meeting.classList.contains('wed');
+      const border=isWed?'#3e5161':'#46564f';
+      meeting.style.cssText=`background:#fff;border:1px solid ${border};border-radius:0;overflow:visible;break-inside:avoid;page-break-inside:avoid;margin:0;width:100%;`;
+      const title=meeting.querySelector('.meeting-title');
+      if(title)title.style.cssText=`color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.35px;padding:4.5px 6px;border:0;display:block;margin:0;background:${border};text-align:center;line-height:normal;-webkit-print-color-adjust:exact;print-color-adjust:exact;`;
+      const table=meeting.querySelector('table');
+      if(table)table.style.cssText='font-size:11px;border-collapse:collapse;width:100%;margin:0;table-layout:fixed;';
+      meeting.querySelectorAll('tbody tr').forEach((tr,i)=>tr.style.background=i%2?'#f0f3f6':'#fff');
+      meeting.querySelectorAll('td').forEach(td=>{
+        td.style.borderColor=border;
+        td.style.borderWidth='1px';
+        td.style.borderStyle='solid';
+        td.style.fontSize='11px';
+        td.style.verticalAlign='middle';
+        td.style.height='28px';
+        if(td.classList.contains('role')){
+          td.style.width='39%';
+          td.style.padding='4px 6px';
+          td.style.textAlign='center';
+          td.style.fontWeight='700';
+          td.style.color='#2b343e';
+        }else{
+          td.style.padding='0';
+        }
+      });
+    });
+    const meetings=clone.querySelector('.meetings');
+    if(meetings)meetings.style.cssText='display:flex;flex-direction:column;gap:8px;width:100%;';
+
+    clone.querySelectorAll('select').forEach(sel=>{
+      const span=document.createElement('span');
+      span.textContent=sel.options[sel.selectedIndex]?.text||'—';
+      span.style.cssText='display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:700;line-height:28px;padding:0 4px;color:#222;width:100%;height:28px;min-width:0;overflow:hidden;white-space:nowrap;';
+      sel.replaceWith(span);
+    });
+
+    clone.querySelectorAll('.names').forEach(namesDiv=>{
+      const isSingle=namesDiv.classList.contains('single');
+      namesDiv.style.cssText=isSingle
+        ?'display:grid;grid-template-columns:1fr;width:100%;height:28px;align-items:stretch;'
+        :'display:grid;grid-template-columns:1fr 1fr;width:100%;height:28px;align-items:stretch;';
+      const spans=namesDiv.querySelectorAll('span');
+      if(spans.length===2){
+        const rowBorder=namesDiv.closest('.meeting')?.classList.contains('sat')?'#46564f':'#3e5161';
+        spans[0].style.borderRight=`1px solid ${rowBorder}`;
+      }
+    });
+    return clone;
+  }
+
+  function addPerson(){
+    const v=$('newPerson').value.trim();
+    if(!v){alert('Digite o nome do participante antes de adicionar.');$('newPerson').focus();return;}
+    if(data.people.some(p=>normalizeName(p.name)===normalizeName(v))){alert('Esse participante já está cadastrado. Confira a lista ou pesquise pelo nome.');$('newPerson').focus();return;}
+    const roles=[...document.querySelectorAll('input[name="newRole"]:checked')].map(input=>input.value);
+    if(!roles.length){alert('Selecione pelo menos uma atividade para a qual esta pessoa está autorizada.');document.querySelector('input[name="newRole"]').focus();return;}
+    data.people.push({id:'p'+Date.now()+Math.random().toString(16).slice(2,6),name:v,roles});
+    resetAddForm();setAddFormOpen(false);peopleSearch='';$('peopleSearch').value='';updateSearchClearButton();save();renderPeople();showPeopleToast('Participante adicionado com sucesso.');
+  }
+  $('toggleAddPersonBtn').onclick=()=>setAddFormOpen(true);
+  $('cancelAddPersonBtn').onclick=()=>{resetAddForm();setAddFormOpen(false);};
+  $('addPersonBtn').onclick=addPerson;
+  $('newPerson').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPerson();}});
+  function updateSearchClearButton(){ $('clearPeopleSearch').classList.toggle('visible',Boolean($('peopleSearch').value)); }
+  $('peopleSearch').addEventListener('input',e=>{peopleSearch=e.target.value;updateSearchClearButton();renderPeople();});
+  $('clearPeopleSearch').onclick=()=>{$('peopleSearch').value='';peopleSearch='';updateSearchClearButton();renderPeople();$('peopleSearch').focus();};
+  function requestGenerate(){
+    pendingKey=key();
+    if(data.schedules[pendingKey])$('confirmDialog').showModal();else doGenerate();
+  }
+  function doGenerate(){
+    try{const year=Number($('yearSelect').value),month=Number($('monthSelect').value);data.schedules[key()]=generate(year,month);save();renderScale();}
+    catch(e){alert(e.message);}
+  }
+  $('generateBtn').onclick=requestGenerate;
+  $('confirmGenerate').onclick=()=>{$('confirmDialog').close();doGenerate();};
+  $('cancelGenerate').onclick=()=>$('confirmDialog').close();
+  $('clearBtn').onclick=()=>{
+    const k=key();
+    if(!data.schedules[k])return;
+    const month=months[Number($('monthSelect').value)],year=$('yearSelect').value;
+    $('clearDialogText').textContent=`Deseja apagar todas as designações de ${month} de ${year}? Os outros meses e os participantes não serão alterados.`;
+    $('clearDialog').showModal();
+  };
+  $('confirmClear').onclick=()=>{
+    delete data.schedules[key()];
+    save();
+    $('clearDialog').close();
+    renderScale();
+  };
+  $('cancelClear').onclick=()=>$('clearDialog').close();
+  function pdfName(s){return `Designações_Mecânicas_${months[s.month]}_${s.year}.pdf`;}
+  function setPrintHeader(s){
+    const title=`DESIGNAÇÕES MECÂNICAS - ${months[s.month].toLocaleUpperCase('pt-BR')}`;
+    const heading=$('printHeaderTitle');
+    heading.textContent=title;
+    heading.style.setProperty('font-size',window.matchMedia('(max-width:680px)').matches?'20pt':'17pt','important');
+    $('printHeaderPeriod').textContent='';
+  }
+  $('printBtn').onclick=()=>{
+    const s=data.schedules[key()];if(!s){alert('Gere as designações antes de imprimir ou salvar em PDF.');return;}
+    setPrintHeader(s);window.print();
+  };
+  function loadScript(src){return new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=src;el.onload=resolve;el.onerror=()=>reject(new Error('Não foi possível carregar o gerador de PDF.'));document.head.appendChild(el);});}
+  async function ensurePdfLibraries(){
+    if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    if(!window.jspdf?.jsPDF)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  }
+  async function buildPdf(s){
+    await ensurePdfLibraries();
+    const {jsPDF}=window.jspdf;
+    const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    const sourceWeeks=[...$('scaleOutput').querySelectorAll('.week')];
+    const pageWidth=210,pageHeight=297,sideMargin=8,topMargin=6,bottomMargin=6;
+    const contentWidth=pageWidth-sideMargin*2;
+    const contentHeight=pageHeight-topMargin-bottomMargin;
+    // 194 mm de captura correspondem exatamente à área útil horizontal do A4 impresso.
+
+    for(let start=0;start<sourceWeeks.length;start+=3){
+      const wrapper=document.createElement('div');
+      wrapper.style.cssText=`position:fixed;left:-12000px;top:0;width:${contentWidth}mm;padding:0;margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;`;
+      if(start===0){
+        const header=document.createElement('div');
+        header.style.cssText='display:block;text-align:center;margin:0 auto 6mm;width:max-content;max-width:none;color:#222;';
+        const h=document.createElement('h1');
+        h.textContent=`DESIGNAÇÕES MECÂNICAS - ${months[s.month].toLocaleUpperCase('pt-BR')}`;
+        const mobilePdf=window.matchMedia('(max-width:680px)').matches;
+        h.style.cssText=`font-family:Arial,Helvetica,sans-serif;font-size:${mobilePdf?'20pt':'17pt'};line-height:normal;white-space:nowrap;width:max-content;max-width:none;margin:0 0 2mm;font-weight:700;text-align:center;`;
+        const period=document.createElement('p');
+        period.textContent='';
+        period.style.cssText='display:none;font-family:Arial,Helvetica,sans-serif;font-size:11pt;line-height:normal;margin:0;font-weight:700;text-transform:uppercase;';
+        header.append(h,period);
+        wrapper.appendChild(header);
+      }
+      const chunk=sourceWeeks.slice(start,start+3);
+      chunk.forEach((w,idx)=>{
+        const cloned=cloneWeekForPdfUnified(w);
+        if(idx===chunk.length-1)cloned.style.marginBottom='0';
+        wrapper.appendChild(cloned);
+      });
+      document.body.appendChild(wrapper);
+      try{
+        const captureWidth=wrapper.getBoundingClientRect().width;
+        const canvas=await html2canvas(wrapper,{
+          scale:2,
+          backgroundColor:'#ffffff',
+          useCORS:true,
+          width:captureWidth,
+          windowWidth:captureWidth,
+          scrollX:0,
+          scrollY:0
+        });
+        const imageHeight=canvas.height*contentWidth/canvas.width;
+        // Não reduzir a página inteira automaticamente: isso alteraria a largura de 118 mm.
+        if(imageHeight>contentHeight+0.5){
+          throw new Error(`As três semanas não couberam em uma folha A4 sem alterar o tamanho dos cards (altura calculada: ${imageHeight.toFixed(1)} mm).`);
+        }
+        const img=canvas.toDataURL('image/jpeg',0.94);
+        if(start>0)pdf.addPage();
+        pdf.addImage(img,'JPEG',sideMargin,topMargin,contentWidth,imageHeight,undefined,'FAST');
+      }finally{
+        wrapper.remove();
+      }
+    }
+    return pdf;
+  }
+
+  $('shareBtn').onclick=async()=>{
+    const s=data.schedules[key()];if(!s){alert('Gere as designações antes de compartilhar.');return;}
+    const btn=$('shareBtn');btn.disabled=true;const original=btn.textContent;btn.textContent='GERANDO PDF…';
+    try{
+      const pdf=await buildPdf(s);const blob=pdf.output('blob');const file=new File([blob],pdfName(s),{type:'application/pdf'});
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:`DESIGNAÇÕES MECÂNICAS - ${months[s.month].toLocaleUpperCase('pt-BR')}`});}
+      else{pdf.save(pdfName(s));alert('O PDF foi gerado e baixado. Neste navegador, o compartilhamento direto de arquivos não está disponível. Você pode anexar o PDF baixado no aplicativo desejado.');}
+    }catch(e){if(e.name!=='AbortError')alert('Não foi possível gerar ou compartilhar o PDF. Verifique sua conexão com a internet e tente novamente.');}
+    finally{btn.disabled=false;btn.textContent=original;}
+  };
+  $('exportBackupBtn').onclick=exportBackup;
+  $('importBackupBtn').onclick=()=>$('backupFileInput').click();
+  $('backupFileInput').addEventListener('change',e=>readBackupFile(e.target.files[0]));
+  $('cancelImportBackup').onclick=()=>{$('importBackupDialog').close();pendingBackupData=null;};
+  $('confirmImportBackup').onclick=()=>{
+    if(!pendingBackupData)return;
+    data=pendingBackupData;
+    pendingBackupData=null;
+    save();
+    $('importBackupDialog').close();
+    renderPeople();
+    renderScale();
+    renderSystemInfo();
+    setSettingsStatus('Backup importado com sucesso. Seus dados foram restaurados.');
+    alert('Backup importado com sucesso!');
+  };
+  $('deleteAllDataBtn').onclick=()=>$('deleteAllDataDialog').showModal();
+  $('cancelDeleteAllData').onclick=()=>$('deleteAllDataDialog').close();
+  $('confirmDeleteAllData').onclick=()=>{
+    data={people:[],schedules:{},lastBackupAt:null};
+    save();
+    $('deleteAllDataDialog').close();
+    renderPeople();
+    renderScale();
+    renderSystemInfo();
+    setSettingsStatus('Todos os dados foram apagados deste dispositivo.');
+    alert('Todos os dados foram apagados.');
+  };
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',String(x===b));});
+    ['scaleView','participantsView','settingsView'].forEach(view=>$(view).classList.toggle('hidden',b.dataset.view!==view));
+    b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
+    document.querySelector('.tabs').classList.remove('hidden');
+    $('menuBtn').setAttribute('aria-expanded','true');
+  }));
+  $('menuBtn').setAttribute('aria-expanded','true');
+  $('menuBtn').onclick=()=>{
+    const tabs=document.querySelector('.tabs');
+    const willHide=!tabs.classList.contains('hidden');
+    tabs.classList.toggle('hidden',willHide);
+    $('menuBtn').setAttribute('aria-expanded',String(!willHide));
+  };
+  $('backTopBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+  window.addEventListener('scroll',()=>$('backTopBtn').classList.toggle('visible',window.scrollY>420),{passive:true});
+  $('monthSelect').onchange=renderScale;$('yearSelect').onchange=renderScale;
+  initDates();renderPeople();renderScale();renderSystemInfo();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
