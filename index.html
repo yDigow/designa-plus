@@ -410,6 +410,53 @@ dialog h3{margin:0 0 8px}
 @media print{
   html[data-theme="dark"] body{background:#fff!important;color:#222!important;color-scheme:light}
 }
+
+/* Navegação refinada, backup discreto e cores distintas — somente interface em tela. */
+@media screen{
+  /* Abas restauradas ao visual do HTML original enviado pelo usuário. */
+  .tabs{background:#edf1f6;padding:7px;border:1px solid #dce3ed;border-radius:15px;gap:7px;box-shadow:0 2px 8px #263b5508}
+  .tab{background:transparent;border:1px solid transparent;color:#596b80;border-radius:10px;padding:10px 17px;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
+  .tab:hover:not(.active){background:#e3eaf2;border-color:#d4deea;color:#344b67}
+  .tab.active{background:#405875;border-color:#405875;color:#fff;box-shadow:0 3px 9px #30496530}
+
+  /* Cores independentes para identificar rapidamente cada permissão. */
+  .permission-tag.pres{background:#f8dfe5;border-color:#e9b8c5;color:#87394f}
+  .permission-tag.reader{background:#e8defa;border-color:#cbb8ee;color:#563b88}
+  .permission-tag.ind{background:#dce9fb;border-color:#b6cbed;color:#315b91}
+  .permission-tag.av{background:#d7f0ef;border-color:#a8d9d6;color:#246c69}
+  .permission-tag.mic{background:#e0efd5;border-color:#bdd9a9;color:#456f32}
+  .permission-tag.aux{background:#f9e8cc;border-color:#e9c98f;color:#85551c}
+
+  .backup-restore-card{gap:12px}
+  .backup-restore-card h3{font-size:16px;letter-spacing:.45px;color:#30445e}
+  /* Data em formato de texto simples, como informação auxiliar. */
+  .backup-last-date{
+    display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:5px 9px;
+    padding:0;border:0;border-radius:0;background:transparent;
+  }
+  .backup-last-date span{font-size:10px;font-weight:700;letter-spacing:.45px;color:#8290a0}
+  .backup-last-date strong{font-size:12px;font-weight:600;color:#68788b;overflow-wrap:anywhere}
+  .backup-actions{display:flex;gap:9px;flex-wrap:wrap}
+  .backup-actions button{min-width:160px}
+  .settings-grid .setting-card button{min-height:42px}
+
+  html[data-theme="dark"] .tabs{background:#202b39;border-color:#39495d;box-shadow:0 2px 8px #00000020}
+  html[data-theme="dark"] .tab{background:transparent;border-color:transparent;color:#b9c5d3}
+  html[data-theme="dark"] .tab:hover:not(.active){background:#303e52;border-color:#46566a;color:#edf2f7}
+  html[data-theme="dark"] .tab.active{background:#7189a6;border-color:#7189a6;color:#101925}
+  html[data-theme="dark"] .backup-last-date span{color:#9eacbc}
+  html[data-theme="dark"] .backup-last-date strong{color:#b9c5d3}
+  html[data-theme="dark"] .backup-restore-card h3{color:#edf2f7}
+}
+@media screen and (max-width:680px){
+  .tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:2px 1px 6px;margin-left:-1px;margin-right:-1px;scrollbar-width:thin}
+  .tab{flex:0 0 auto;min-height:44px;padding:10px 15px}
+  .backup-actions{display:grid;grid-template-columns:1fr;width:100%}
+  .backup-actions button{width:100%;min-width:0}
+  .meeting-day-fields,.date-fields{min-width:0}
+  .setting-card,.panel{min-width:0}
+}
+
 </style>
 </head>
 <body>
@@ -424,7 +471,7 @@ dialog h3{margin:0 0 8px}
   </header>
 
   <nav class="tabs no-print" role="tablist" aria-label="Seções do Designa+">
-    <button class="tab active" type="button" role="tab" aria-selected="true" aria-controls="scaleView" data-view="scaleView">Escala</button>
+    <button class="tab active" type="button" role="tab" aria-selected="true" aria-controls="scaleView" data-view="scaleView">Designações</button>
     <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="participantsView" data-view="participantsView">Participantes</button>
     <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="settingsView" data-view="settingsView">Configurações</button>
   </nav>
@@ -453,7 +500,7 @@ dialog h3{margin:0 0 8px}
       <p class="hint">As semanas são organizadas de segunda-feira a domingo. Para manter a semana completa, a primeira ou a última pode incluir dias do mês vizinho.</p>
     </section>
     <section id="scaleOutput">
-      <div class="empty">Escolha o mês e toque em <b>Gerar designações</b> para montar a escala.</div>
+      <div class="empty">Escolha o mês e toque em <b>Gerar designações</b> para montar as designações.</div>
     </section>
   </main>
 
@@ -502,7 +549,7 @@ dialog h3{margin:0 0 8px}
       <h2 class="section-title">Configurações</h2>
       <div class="settings-grid">
         <article class="setting-card composition-card">
-          <h3>Composição da escala</h3>
+          <h3>Composição das designações</h3>
           <p>Ative as funções que deseja incluir nas tabelas. As escolhas ficam salvas neste dispositivo e também são incluídas no backup.</p>
           <div class="permission-options composition-options" id="compositionOptions">
             <label><input type="checkbox" data-config-role="pres"> Presidente da Reunião <span class="role-day-note">(fim de semana)</span></label>
@@ -529,25 +576,26 @@ dialog h3{margin:0 0 8px}
             <button class="secondary theme-choice" id="darkThemeBtn" type="button" aria-pressed="false">☾ Modo escuro</button>
           </div>
         </article>
-        <article class="setting-card backup-card">
-          <h3>Fazer backup</h3>
-          <p>Faça uma cópia de segurança para levar seus participantes, permissões, configurações e escalas para outro aparelho.</p>
-          <button class="primary" id="exportBackupBtn">FAZER BACKUP</button>
-        </article>
-        <article class="setting-card">
-          <h3>Importar backup</h3>
-          <p>Recupera os dados de um backup. Os dados atuais serão substituídos pelo conteúdo do arquivo.</p>
-          <button class="secondary" id="importBackupBtn">IMPORTAR BACKUP</button>
+        <article class="setting-card backup-card backup-restore-card">
+          <h3>BACKUP E RESTAURAÇÃO</h3>
+          <p>Exporte uma cópia de segurança para guardar ou transferir seus participantes, permissões, configurações e designações. Ao importar, os dados atuais deste dispositivo serão substituídos pelos dados do arquivo.</p>
+          <div class="backup-last-date">
+            <span>ÚLTIMO BACKUP REALIZADO</span>
+            <strong id="lastBackupDate">Ainda não realizado</strong>
+          </div>
+          <div class="backup-actions">
+            <button class="primary" id="exportBackupBtn" type="button">EXPORTAR BACKUP</button>
+            <button class="secondary" id="importBackupBtn" type="button">IMPORTAR BACKUP</button>
+          </div>
           <input id="backupFileInput" type="file" accept=".json,application/json" class="hidden">
         </article>
         <article class="setting-card">
           <h3>Informações do sistema</h3>
-          <p>Versão instalada: <strong id="appVersion">1.0.1</strong></p>
-          <p>Último backup: <strong id="lastBackupDate">Ainda não realizado</strong></p>
+          <p>Versão instalada: <strong id="appVersion">1.0.5</strong></p>
         </article>
         <article class="setting-card danger-card">
           <h3>Apagar todos os dados</h3>
-          <p>Apaga todos os participantes, permissões e escalas salvas neste dispositivo. Essa ação não pode ser desfeita sem um backup.</p>
+          <p>Apaga todos os participantes, permissões e designações salvas neste dispositivo. Essa ação não pode ser desfeita sem um backup.</p>
           <button class="danger" id="deleteAllDataBtn">APAGAR TODOS OS DADOS</button>
         </article>
       </div>
@@ -560,7 +608,7 @@ dialog h3{margin:0 0 8px}
 
 <dialog id="confirmDialog">
   <h3>Substituir designações?</h3>
-  <p>Este mês já possui uma escala. Deseja substituí-la por uma nova?</p>
+  <p>Este mês já possui designações salvas. Se continuar, elas serão substituídas pelas novas designações. Deseja prosseguir?</p>
   <div class="dialog-actions">
     <button class="secondary" id="cancelGenerate">Cancelar</button>
     <button class="primary" id="confirmGenerate">Substituir</button>
@@ -576,7 +624,7 @@ dialog h3{margin:0 0 8px}
 </dialog>
 <dialog id="importBackupDialog">
   <h3>Importar backup?</h3>
-  <p>Os participantes, permissões e escalas atuais serão substituídos pelos dados do backup selecionado. Deseja continuar?</p>
+  <p><strong>Atenção:</strong> ao confirmar, os participantes, permissões, configurações e designações atualmente salvos neste dispositivo serão substituídos pelos dados do arquivo selecionado. Essa ação não poderá ser desfeita sem outro backup. Deseja continuar?</p>
   <div class="dialog-actions">
     <button class="secondary" id="cancelImportBackup">Cancelar</button>
     <button class="primary" id="confirmImportBackup">Importar</button>
@@ -584,7 +632,7 @@ dialog h3{margin:0 0 8px}
 </dialog>
 <dialog id="deleteAllDataDialog">
   <h3>Apagar todos os dados?</h3>
-  <p>Todos os participantes, permissões e escalas salvas neste dispositivo serão apagados. Essa ação não poderá ser desfeita sem um backup.</p>
+  <p>Todos os participantes, permissões e designações salvas neste dispositivo serão apagados. Essa ação não poderá ser desfeita sem um backup.</p>
   <div class="dialog-actions">
     <button class="secondary" id="cancelDeleteAllData">Cancelar</button>
     <button class="danger" id="confirmDeleteAllData">Apagar tudo</button>
@@ -624,7 +672,7 @@ dialog h3{margin:0 0 8px}
 <script>
 (() => {
   const KEY='designacoesMecanicas_v2_instalacao_limpa';
-  const APP_VERSION='1.0.1';
+  const APP_VERSION='1.0.5';
   const $=id=>document.getElementById(id);
   const THEME_KEY='designaMatrix_theme';
   const ROLE_ORDER=['pres','reader','ind','av','mic','aux'];
@@ -736,9 +784,9 @@ dialog h3{margin:0 0 8px}
     const value=data.lastBackupAt;
     if(!value){$('lastBackupDate').textContent='Ainda não realizado';return;}
     const date=new Date(value);
-    $('lastBackupDate').textContent=Number.isNaN(date.getTime())?'Data indisponível':date.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+    $('lastBackupDate').textContent=Number.isNaN(date.getTime())?'Data indisponível':date.toLocaleString('pt-BR',{dateStyle:'medium',timeStyle:'short'});
   }
-  function normalizeName(value){return String(value).trim().normalize('NFC').toLocaleLowerCase('pt-BR');}
+  function normalizeName(value){return String(value).trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ');}
   function exportBackup(){
     data.lastBackupAt=new Date().toISOString();
     save();
@@ -765,38 +813,41 @@ dialog h3{margin:0 0 8px}
     link.click();
     link.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
-    setSettingsStatus('Backup exportado. Guarde o arquivo em um local seguro.');
+    setSettingsStatus('Backup exportado com sucesso. Guarde o arquivo JSON em um local seguro para poder restaurar seus dados quando precisar.');
   }
   function validateBackup(value){
     if(!value||typeof value!=='object'||value.app!=='Designa+'||![1,2].includes(value.backupVersion)||
        !value.data||typeof value.data!=='object'||!Array.isArray(value.data.people)||
        !value.data.schedules||typeof value.data.schedules!=='object'||Array.isArray(value.data.schedules)){
-      throw new Error('O arquivo não parece ser um backup válido do Designa+.');
+      throw new Error('Arquivo incompatível: este arquivo não tem a estrutura de um backup do Designa+. Selecione um arquivo JSON exportado pelo Designa+.');
     }
-    const ids=new Set();
+    const ids=new Set(), names=new Set();
     for(const person of value.data.people){
       if(!person||typeof person.id!=='string'||!person.id.trim()||
          typeof person.name!=='string'||!person.name.trim()||!Array.isArray(person.roles)||
          person.roles.some(role=>!ROLE_ORDER.includes(role))||ids.has(person.id)){
-        throw new Error('O backup contém um participante com dados inválidos.');
+        throw new Error('Backup inválido: há um participante sem identificador, sem nome, com permissões desconhecidas ou com identificador duplicado. Nenhum dado atual foi alterado.');
       }
+      const normalizedPersonName=normalizeName(person.name);
+      if(names.has(normalizedPersonName))throw new Error(`Backup inválido: o participante \"${person.name}\" aparece mais de uma vez. Nenhum dado atual foi alterado.`);
+      names.add(normalizedPersonName);
       ids.add(person.id);
     }
     for(const [scheduleKey,schedule] of Object.entries(value.data.schedules)){
       if(!/^\d{4}-\d{2}$/.test(scheduleKey)||!schedule||typeof schedule!=='object'||
          !Number.isInteger(schedule.year)||!Number.isInteger(schedule.month)||
-         schedule.month<0||schedule.month>11||!Array.isArray(schedule.weeks)){
-        throw new Error('O backup contém uma escala com estrutura inválida.');
+         schedule.month<0||schedule.month>11||scheduleKey!==`${schedule.year}-${String(schedule.month+1).padStart(2,'0')}`||!Array.isArray(schedule.weeks)){
+        throw new Error('Backup inválido ou incompleto: uma das designações mensais está com a estrutura incorreta. Nenhum dado atual foi alterado.');
       }
       for(const week of schedule.weeks){
         if(!week||typeof week.start!=='string'||typeof week.end!=='string'||!Array.isArray(week.meetings)){
-          throw new Error('O backup contém uma semana com dados inválidos.');
+          throw new Error('Backup inválido: foi encontrada uma semana com datas ou reuniões em formato incorreto. Nenhum dado atual foi alterado.');
         }
         for(const meeting of week.meetings){
           if(!meeting||typeof meeting.date!=='string'||typeof meeting.av!=='string'||
              !Array.isArray(meeting.mic)||meeting.mic.length!==2||
              !meeting.mic.every(id=>typeof id==='string')||typeof meeting.aux!=='string'){
-            throw new Error('O backup contém uma reunião com dados inválidos.');
+            throw new Error('Backup inválido: foi encontrada uma reunião com informações incompletas ou em formato incorreto. Nenhum dado atual foi alterado.');
           }
           meeting.pres=typeof meeting.pres==='string'?meeting.pres:'';
           meeting.reader=typeof meeting.reader==='string'?meeting.reader:'';
@@ -827,14 +878,16 @@ dialog h3{margin:0 0 8px}
   async function readBackupFile(file){
     if(!file)return;
     try{
-      if(file.size>10*1024*1024)throw new Error('O arquivo é muito grande para ser um backup do Designa+.');
+      if(file.size>10*1024*1024)throw new Error('O arquivo selecionado tem mais de 10 MB e não pode ser importado como backup do Designa+.');
+      if(!/\.json$/i.test(file.name)&&file.type!=='application/json')throw new Error('Formato não suportado. Selecione o arquivo de backup em formato JSON (.json).');
       const parsed=JSON.parse(await file.text());
       pendingBackupData=validateBackup(parsed);
       $('importBackupDialog').showModal();
     }catch(error){
       pendingBackupData=null;
-      setSettingsStatus(error.message||'Não foi possível ler o arquivo de backup.');
-      alert(error.message||'Não foi possível ler o arquivo de backup.');
+      const message=error instanceof SyntaxError?'O arquivo não é um JSON válido ou está corrompido. Exporte um novo backup no Designa+ e tente novamente.':(error.message||'Não foi possível ler o arquivo de backup.');
+      setSettingsStatus(message);
+      alert(message);
     }finally{
       $('backupFileInput').value='';
     }
@@ -907,7 +960,12 @@ dialog h3{margin:0 0 8px}
           }else{
             candidates=eligible(role).filter(person=>!used[role].includes(person.id)).map(person=>({ids:[person.id],value:{[role]:person.id},score:counts[role][person.id]+(previous[role].includes(person.id)?100:0)}));
           }
-          if(!candidates.length)throw new Error(`Não há participantes suficientes e autorizados para ${roleLabel(role)}. Confira as permissões e a composição da escala.`);
+          if(!candidates.length){
+            const needed=ROLE_COUNTS[role]||1;
+            const available=eligible(role).filter(person=>!used[role].includes(person.id)).length;
+            const extra=role==='mic'&&active.includes('aux')?' Além disso, pelo menos uma dessas pessoas também precisa ter permissão para Auxiliar de Palco.':'';
+            throw new Error(`Não foi possível gerar as designações: a função "${roleLabel(role)}" precisa de ${needed} ${needed===1?'participante':'participantes'} autorizado(s), mas há apenas ${available} disponível(is) para esta reunião.${extra} Acesse Participantes, confira as permissões e cadastre ou habilite mais pessoas para essa função.`);
+          }
           groups.push({role,candidates});
         }
         groups.sort((a,b)=>a.candidates.length-b.candidates.length);
@@ -977,7 +1035,7 @@ dialog h3{margin:0 0 8px}
     updateGenerateButton();
     if(!s){$('scaleOutput').innerHTML='<div class="empty">Escolha o mês e clique em <b>Gerar designações</b> para montar a escala.</div>';return;}
     if(!Number.isInteger(data.meetingDays.midweek)||!Number.isInteger(data.meetingDays.weekend)){
-      $('scaleOutput').innerHTML='<div class="empty">Selecione os dias das duas reuniões em <b>Configurações</b> para visualizar ou gerar a escala.</div>';
+      $('scaleOutput').innerHTML='<div class="empty">Selecione os dias das duas reuniões em <b>Configurações</b> para visualizar ou gerar as designações.</div>';
       return;
     }
     updateScheduleMeetingDates(s);
@@ -1014,9 +1072,9 @@ dialog h3{margin:0 0 8px}
     const daysSelected=Number.isInteger(data.meetingDays.midweek)&&Number.isInteger(data.meetingDays.weekend);
     $('generateBtn').disabled=!any||!daysSelected;
     $('generateBtn').title=!any
-      ?'Ative pelo menos uma função em Configurações para gerar a escala.'
+      ?'Ative pelo menos uma função em Configurações para gerar as designações.'
       :!daysSelected
-        ?'Selecione os dias das duas reuniões em Configurações para gerar a escala.'
+        ?'Selecione os dias das duas reuniões em Configurações para gerar as designações.'
         :'';
   }
   function otherAssignedIds(meeting,excludeRole){
@@ -1047,7 +1105,7 @@ dialog h3{margin:0 0 8px}
       }
       meeting[role]=proposed;
     }else if(role==='aux'){
-      if(!meeting.mic.includes(id)){alert('O Auxiliar de Palco precisa ser uma das pessoas escaladas para Microfones Volantes.');renderScale();return;}
+      if(!meeting.mic.includes(id)){alert('O Auxiliar de Palco precisa ser uma das pessoas designadas para Microfones Volantes.');renderScale();return;}
       meeting.aux=id;
     }else{
       if(otherAssignedIds(meeting,role).includes(id)){alert('A mesma pessoa não pode acumular funções diferentes na mesma reunião.');renderScale();return;}
@@ -1073,7 +1131,8 @@ dialog h3{margin:0 0 8px}
     document.querySelectorAll('input[name="newRole"]').forEach(input=>input.checked=false);
   }
   function renderPeople(){
-    const filteredPeople=data.people.filter(p=>p.name.toLocaleLowerCase('pt-BR').includes(peopleSearch.toLocaleLowerCase('pt-BR')));
+    const query=normalizeName(peopleSearch);
+    const filteredPeople=data.people.filter(p=>normalizeName(p.name).includes(query)).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{sensitivity:'base',numeric:true}));
     const count=data.people.length;
     $('peopleCount').innerHTML=`<strong>${count}</strong> ${count===1?'participante cadastrado':'participantes cadastrados'}`;
     if(!count){
@@ -1088,7 +1147,7 @@ dialog h3{margin:0 0 8px}
       const tags=p.roles.filter(isEnabled).map(role=>`<span class="permission-tag ${role}">${roleLabels[role]}</span>`).join('');
       return `<div class="person">
         <div class="person-name">${escapeHtml(p.name)}</div>
-        <div class="permissions">${tags||'<span class="permission-none">Sem Permições</span>'}</div>
+        <div class="permissions">${tags||'<span class="permission-none">Sem Permissões</span>'}</div>
         <div class="person-actions">
           <button class="secondary small" data-edit="${p.id}" type="button">Editar</button>
           <button class="danger small" data-delete="${p.id}" type="button">Excluir</button>
@@ -1111,7 +1170,8 @@ dialog h3{margin:0 0 8px}
     const p=data.people.find(x=>x.id===editId),v=$('editName').value.trim();
     if(!p)return;
     if(!v){alert('Digite um nome para o participante.');return;}
-    if(data.people.some(x=>x.id!==editId&&normalizeName(x.name)===normalizeName(v))){alert('Já existe um participante com esse nome. Escolha outro nome para evitar duplicidade.');return;}
+    const duplicate=data.people.find(x=>x.id!==editId&&normalizeName(x.name)===normalizeName(v));
+    if(duplicate){alert(`Já existe um participante chamado "${duplicate.name}". Escolha um nome diferente para evitar cadastros duplicados.`);return;}
     p.name=v;
     const editIds={pres:'editRolePres',reader:'editRoleReader',ind:'editRoleInd',av:'editRoleAv',mic:'editRoleMic',aux:'editRoleAux'};
     const hiddenRoles=p.roles.filter(role=>!isEnabled(role));
@@ -1123,14 +1183,14 @@ dialog h3{margin:0 0 8px}
   function requestDeleteParticipant(id){
     const p=data.people.find(x=>x.id===id);if(!p)return;
     pendingDeleteId=id;
-    $('deleteParticipantText').textContent=`Deseja excluir ${p.name}? As escalas já geradas serão mantidas, mas o nome poderá aparecer como indisponível.`;
+    $('deleteParticipantText').textContent=`Você está prestes a excluir "${p.name}" da lista de participantes. As designações já geradas não serão apagadas, mas poderão mostrar o nome como indisponível. Essa ação não poderá ser desfeita automaticamente. Deseja continuar?`;
     $('deleteParticipantDialog').showModal();
   }
   $('cancelDeleteParticipant').onclick=()=>{$('deleteParticipantDialog').close();pendingDeleteId=null;};
   $('confirmDeleteParticipant').onclick=()=>{
     if(!pendingDeleteId)return;
     data.people=data.people.filter(x=>x.id!==pendingDeleteId);
-    pendingDeleteId=null;save();$('deleteParticipantDialog').close();renderPeople();renderScale();
+    pendingDeleteId=null;save();$('deleteParticipantDialog').close();renderPeople();renderScale();showPeopleToast('Participante excluído. As designações anteriores foram mantidas.');
   };
 
   function cloneWeekForPdfUnified(week){
@@ -1194,7 +1254,8 @@ dialog h3{margin:0 0 8px}
   function addPerson(){
     const v=$('newPerson').value.trim();
     if(!v){alert('Digite o nome do participante antes de adicionar.');$('newPerson').focus();return;}
-    if(data.people.some(p=>normalizeName(p.name)===normalizeName(v))){alert('Esse participante já está cadastrado. Confira a lista ou pesquise pelo nome.');$('newPerson').focus();return;}
+    const duplicate=data.people.find(p=>normalizeName(p.name)===normalizeName(v));
+    if(duplicate){alert(`O participante "${duplicate.name}" já está cadastrado. Não é possível adicionar o mesmo nome duas vezes. Pesquise pelo nome para localizar o cadastro existente.`);$('newPerson').focus();return;}
     const roles=[...document.querySelectorAll('input[name="newRole"]:checked')].map(input=>input.value).filter(isEnabled);
     if(!roles.length){alert('Selecione pelo menos uma atividade visível para a qual esta pessoa está autorizada.');document.querySelector('[data-permission-role]:not(.hidden) input')?.focus();return;}
     data.people.push({id:'p'+Date.now()+Math.random().toString(16).slice(2,6),name:v,roles});
@@ -1209,10 +1270,10 @@ dialog h3{margin:0 0 8px}
   $('clearPeopleSearch').onclick=()=>{$('peopleSearch').value='';peopleSearch='';updateSearchClearButton();renderPeople();$('peopleSearch').focus();};
   function requestGenerate(){
     if(!Number.isInteger(data.meetingDays.midweek)||!Number.isInteger(data.meetingDays.weekend)){
-      alert('Selecione os dias das reuniões de meio e fim de semana em Configurações antes de gerar a escala.');
+      alert('Antes de gerar as designações, selecione em Configurações os dias das reuniões de meio e fim de semana.');
       return;
     }
-    if(!ROLE_ORDER.some(isEnabled)){alert('Ative pelo menos uma função em Configurações antes de gerar a escala.');return;}
+    if(!ROLE_ORDER.some(isEnabled)){alert('Ative pelo menos uma função em Configurações antes de gerar as designações.');return;}
     pendingKey=key();
     if(data.schedules[pendingKey])$('confirmDialog').showModal();else doGenerate();
   }
@@ -1340,7 +1401,7 @@ dialog h3{margin:0 0 8px}
     renderSystemInfo();
     updateGenerateButton();
     setSettingsStatus('Backup importado com sucesso. Seus dados foram restaurados.');
-    alert('Backup importado com sucesso!');
+    alert('Backup importado com sucesso! Os dados anteriores deste dispositivo foram substituídos pelos dados do arquivo.');
   };
   $('deleteAllDataBtn').onclick=()=>$('deleteAllDataDialog').showModal();
   $('cancelDeleteAllData').onclick=()=>$('deleteAllDataDialog').close();
