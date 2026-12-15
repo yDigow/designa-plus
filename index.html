@@ -4,12 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#edf1f6" id="themeColorMeta">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Designa+">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("designaMatrix_theme")==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}</script>
 <title>Designa+ | Designações Mecânicas</title>
 <style>
@@ -49,9 +43,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .permission-options input{width:16px;height:16px;accent-color:#536a80}
 .permission-tags{display:flex;flex-wrap:wrap;gap:6px}
 .permission-tag{display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;border-radius:999px;padding:5px 9px;font-size:11px;line-height:1.2;font-weight:700;letter-spacing:.1px;white-space:nowrap;box-shadow:inset 0 1px 0 #ffffff80}
-.permission-tag.av{background:#f8dede;border-color:#edcaca;color:#914d4d}
-.permission-tag.mic{background:#e0f0e2;border-color:#cce5d0;color:#477451}
-.permission-tag.aux{background:#fff1cf;border-color:#f0dfad;color:#896b32}
+.permission-tag.pres{background:#e3edf8;border-color:#cbdced;color:#496786}
+.permission-tag.reader{background:#e4f0e7;border-color:#cfe2d4;color:#4e7658}
+.permission-tag.ind{background:#fbf1d9;border-color:#eedfb2;color:#8a7139}
+.permission-tag.av{background:#f7e2e1;border-color:#eccdcb;color:#965653}
+.permission-tag.mic{background:#f8e9dc;border-color:#efd6c1;color:#94633d}
+.permission-tag.aux{background:#eee8f7;border-color:#dcd1ed;color:#705b91}
 .permission-none{font-size:12px;color:#8a6670;background:#f8eff0;border:1px dashed #e7cfd3;border-radius:999px;padding:5px 9px}
 .edit-permissions{border:1px solid #dce2e7;border-radius:10px;padding:12px;margin-top:14px}
 .edit-permissions legend{font-size:12px;font-weight:700;color:var(--muted);padding:0 5px}
@@ -157,6 +154,17 @@ tbody tr:nth-child(odd){background:#fff}tbody tr:nth-child(even){background:#f0f
   .person-actions button{min-height:40px}
 }
 .hidden{display:none!important}
+@media screen{
+  .panel{border-radius:13px}
+  .section-title{line-height:1.3;letter-spacing:.1px}
+  .setting-card{gap:10px}
+  .setting-card h3{line-height:1.3}
+  .primary,.secondary,.danger{border-radius:9px;transition:background-color .16s,border-color .16s,box-shadow .16s}
+  .backup-freshness{font-size:12px;line-height:1.45;margin:0;color:#6d7b89}
+  .backup-freshness.is-dirty{color:#94633d;font-weight:700}
+  html[data-theme="dark"] .backup-freshness{color:#b9c5d3}
+  html[data-theme="dark"] .backup-freshness.is-dirty{color:#f0c58f}
+}
 @media print{.back-top{display:none!important}}
 dialog{border:0;border-radius:13px;box-shadow:0 12px 50px #17253455;max-width:420px;width:calc(100% - 30px);padding:20px}
 dialog::backdrop{background:#17253477}
@@ -196,7 +204,7 @@ dialog h3{margin:0 0 8px}
   .week{
     width:118mm;
     padding:11px 12px 12px;
-    margin:0 auto 36px;
+    margin:0 auto 12px;
     border-radius:8px;
     border:0;
     break-inside:avoid;
@@ -204,6 +212,7 @@ dialog h3{margin:0 0 8px}
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact;
   }
+  .week.page-break-after-2,
   .week.page-break-after-3{
     break-after:page;
     page-break-after:always;
@@ -329,6 +338,20 @@ dialog h3{margin:0 0 8px}
   .back-top:hover{background:#344b67}
   dialog{border-radius:16px;border:1px solid #dce4ee;box-shadow:0 16px 55px #1e304655}
 }
+
+@media screen{
+  .composition-card{grid-column:1/-1}
+  .composition-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px;margin-top:2px}
+  .composition-options label{display:flex;align-items:center;gap:8px;min-height:34px;color:#536477;font-size:13px;letter-spacing:0}
+  .composition-options input{width:17px;height:17px;accent-color:#405875;flex:0 0 auto}
+  .role-day-note{font-size:11px;font-weight:500;color:#8290a0}
+  .composition-hint{font-size:11px!important;flex:0 0 auto!important}
+  html[data-theme="dark"] .composition-options label{color:#d2dbe6}
+  html[data-theme="dark"] .role-day-note{color:#9eafc2}
+  html[data-theme="dark"] .composition-options input{accent-color:#91a9c7}
+}
+@media(max-width:680px){.composition-options{grid-template-columns:1fr}}
+
 /* Tema escuro: restrito à interface em tela; cards de escala e PDFs permanecem intactos. */
 @media screen{
   html[data-theme="dark"] body{background:#151c26;color:#e5eaf0}
@@ -351,6 +374,12 @@ dialog h3{margin:0 0 8px}
   html[data-theme="dark"] .setting-card p{color:#b9c5d3}
   html[data-theme="dark"] .setting-card.danger-card{background:#30272e;border-color:#70454e}
   html[data-theme="dark"] .person-name{color:#edf2f7}
+  html[data-theme="dark"] .permission-tag.pres{background:#2d4056;border-color:#496786;color:#d7e7f8}
+  html[data-theme="dark"] .permission-tag.reader{background:#294438;border-color:#4e7658;color:#d9f0df}
+  html[data-theme="dark"] .permission-tag.ind{background:#4b4029;border-color:#8a7139;color:#f6e9c4}
+  html[data-theme="dark"] .permission-tag.av{background:#4c3032;border-color:#965653;color:#f7d9d7}
+  html[data-theme="dark"] .permission-tag.mic{background:#4a382b;border-color:#94633d;color:#f5dfca}
+  html[data-theme="dark"] .permission-tag.aux{background:#3e3450;border-color:#705b91;color:#e9ddfa}
   html[data-theme="dark"] .field select,html[data-theme="dark"] input[type="text"],html[data-theme="dark"] .search-wrap input{background:#182230;border-color:#4a5b70;color:#edf2f7}
   html[data-theme="dark"] .search-wrap input::placeholder,html[data-theme="dark"] input::placeholder{color:#8999ad}
   html[data-theme="dark"] .clear-search{background:#39495d;color:#edf2f7}
@@ -451,10 +480,13 @@ dialog h3{margin:0 0 8px}
         </div>
         <fieldset class="registration-permissions">
           <legend>Permissões para designação</legend>
-          <div class="permission-options">
-            <label><input type="checkbox" name="newRole" value="av"> Áudio e Vídeo</label>
-            <label><input type="checkbox" name="newRole" value="mic"> Microfones Volantes</label>
-            <label><input type="checkbox" name="newRole" value="aux"> Auxiliar de Palco</label>
+          <div class="permission-options" id="newPermissionOptions">
+            <label data-permission-role="pres"><input type="checkbox" name="newRole" value="pres"> Presidente da Reunião</label>
+            <label data-permission-role="reader"><input type="checkbox" name="newRole" value="reader"> Leitor da Sentinela</label>
+            <label data-permission-role="ind"><input type="checkbox" name="newRole" value="ind"> Indicadores</label>
+            <label data-permission-role="av"><input type="checkbox" name="newRole" value="av"> Áudio e Vídeo</label>
+            <label data-permission-role="mic"><input type="checkbox" name="newRole" value="mic"> Microfones Volantes</label>
+            <label data-permission-role="aux"><input type="checkbox" name="newRole" value="aux"> Auxiliar de Palco</label>
           </div>
         </fieldset>
         <div class="add-person-actions">
@@ -479,6 +511,19 @@ dialog h3{margin:0 0 8px}
       <h2 class="section-title">Configurações</h2>
       <p class="note">Faça uma cópia de segurança para levar seus participantes, permissões, configurações e escalas para outro aparelho.</p>
       <div class="settings-grid">
+        <article class="setting-card composition-card">
+          <h3>Composição da escala</h3>
+          <p>Ative as funções que deseja incluir nas tabelas. As escolhas ficam salvas neste dispositivo e também são incluídas no backup.</p>
+          <div class="permission-options composition-options" id="compositionOptions">
+            <label><input type="checkbox" data-config-role="pres"> Presidente da Reunião <span class="role-day-note">(sábado)</span></label>
+            <label><input type="checkbox" data-config-role="reader"> Leitor da Sentinela <span class="role-day-note">(sábado)</span></label>
+            <label><input type="checkbox" data-config-role="ind"> Indicadores</label>
+            <label><input type="checkbox" data-config-role="av"> Áudio e Vídeo</label>
+            <label><input type="checkbox" data-config-role="mic"> Microfones Volantes</label>
+            <label><input type="checkbox" data-config-role="aux"> Auxiliar de Palco <span class="role-day-note">(depende de Microfones Volantes)</span></label>
+          </div>
+          <p class="composition-hint" id="compositionHint">Todas as funções começam ativadas. Desative somente as que não deseja utilizar.</p>
+        </article>
         <article class="setting-card">
           <h3>Aparência</h3>
           <p>Escolha entre o modo claro e o modo escuro. Sua preferência fica salva neste dispositivo.</p>
@@ -488,20 +533,19 @@ dialog h3{margin:0 0 8px}
           </div>
         </article>
         <article class="setting-card">
-          <h3>Exportar backup</h3>
-          <p>Gera um arquivo de backup com todos os participantes, permissões e escalas salvas neste dispositivo.</p>
-          <button class="primary" id="exportBackupBtn">EXPORTAR BACKUP</button>
-        </article>
-        <article class="setting-card">
-          <h3>Importar backup</h3>
-          <p>Recupera os dados de um backup. Os dados atuais serão substituídos pelo conteúdo do arquivo.</p>
-          <button class="secondary" id="importBackupBtn">IMPORTAR BACKUP</button>
+          <h3>Backup e restauração</h3>
+          <p>Faça uma cópia de segurança para levar seus participantes, permissões, configurações e escalas para outro aparelho, ou recupere esses dados usando um backup anterior.</p>
+          <div class="action-buttons">
+            <button class="primary" id="exportBackupBtn">FAZER BACKUP</button>
+            <button class="secondary" id="importBackupBtn">IMPORTAR BACKUP</button>
+          </div>
           <input id="backupFileInput" type="file" accept=".json,application/json" class="hidden">
         </article>
         <article class="setting-card">
           <h3>Informações do sistema</h3>
           <p>Versão instalada: <strong id="appVersion">1.0.0</strong></p>
           <p>Último backup: <strong id="lastBackupDate">Ainda não realizado</strong></p>
+          <p class="backup-freshness" id="backupFreshness" role="status" aria-live="polite">Ainda não há backup registrado neste dispositivo.</p>
         </article>
         <article class="setting-card danger-card">
           <h3>Apagar todos os dados</h3>
@@ -557,10 +601,13 @@ dialog h3{margin:0 0 8px}
   </div>
   <fieldset class="edit-permissions">
     <legend>Permissões para designação</legend>
-    <div class="permission-options">
-      <label><input type="checkbox" id="editRoleAv"> Áudio e Vídeo</label>
-      <label><input type="checkbox" id="editRoleMic"> Microfones Volantes</label>
-      <label><input type="checkbox" id="editRoleAux"> Auxiliar de Palco</label>
+    <div class="permission-options" id="editPermissionOptions">
+      <label data-permission-role="pres"><input type="checkbox" id="editRolePres"> Presidente da Reunião</label>
+      <label data-permission-role="reader"><input type="checkbox" id="editRoleReader"> Leitor da Sentinela</label>
+      <label data-permission-role="ind"><input type="checkbox" id="editRoleInd"> Indicadores</label>
+      <label data-permission-role="av"><input type="checkbox" id="editRoleAv"> Áudio e Vídeo</label>
+      <label data-permission-role="mic"><input type="checkbox" id="editRoleMic"> Microfones Volantes</label>
+      <label data-permission-role="aux"><input type="checkbox" id="editRoleAux"> Auxiliar de Palco</label>
     </div>
   </fieldset>
   <div class="dialog-actions">
@@ -580,9 +627,14 @@ dialog h3{margin:0 0 8px}
 <script>
 (() => {
   const KEY='designacoesMecanicas_v2_instalacao_limpa';
-  const APP_VERSION='1.0.0';
+  const APP_VERSION='1.1.0';
   const $=id=>document.getElementById(id);
   const THEME_KEY='designaMatrix_theme';
+  const ROLE_ORDER=['pres','reader','ind','av','mic','aux'];
+  const ROLE_LABELS={pres:'Presidente da Reunião',reader:'Leitor da Sentinela',ind:'Indicadores',av:'Áudio e Vídeo',mic:'Microfones Volantes',aux:'Auxiliar de Palco'};
+  const DEFAULT_ENABLED={pres:true,reader:true,ind:true,av:true,mic:true,aux:true};
+  const ROLE_COUNTS={pres:1,reader:1,ind:2,av:1,mic:2,aux:1};
+  const SATURDAY_ONLY=['pres','reader'];
   function applyTheme(theme,persist=true){
     const selected=theme==='dark'?'dark':'light';
     document.documentElement.dataset.theme=selected;
@@ -592,14 +644,61 @@ dialog h3{margin:0 0 8px}
     $('darkThemeBtn')?.setAttribute('aria-pressed',String(selected==='dark'));
     if(persist){try{localStorage.setItem(THEME_KEY,selected);}catch(e){}}
   }
-  let data=load(), editId=null, pendingKey=null, pendingDeleteId=null;
+  let data=load(), editId=null, editOriginal=null, pendingKey=null, pendingDeleteId=null;
 
   function load(){
-    try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.people)&&d.schedules&&typeof d.schedules==='object')return {...d,lastBackupAt:d.lastBackupAt||null};}catch(e){}
-    // Uma instalação nova começa vazia; os dados existentes neste aparelho são preservados.
-    return {people:[],schedules:{},lastBackupAt:null};
+    try{
+      const d=JSON.parse(localStorage.getItem(KEY));
+      if(d&&Array.isArray(d.people)&&d.schedules&&typeof d.schedules==='object'){
+        const people=d.people.map(p=>({...p,roles:[...new Set((Array.isArray(p.roles)?p.roles:[]).filter(role=>ROLE_ORDER.includes(role)))]}));
+        const enabledRoles={...DEFAULT_ENABLED,...(d.enabledRoles&&typeof d.enabledRoles==='object'?d.enabledRoles:{})};
+        ROLE_ORDER.forEach(role=>enabledRoles[role]=enabledRoles[role]!==false);
+        if(!enabledRoles.mic)enabledRoles.aux=false;
+        Object.values(d.schedules).forEach(schedule=>(schedule.weeks||[]).forEach(week=>(week.meetings||[]).forEach(meeting=>{
+          meeting.pres=typeof meeting.pres==='string'?meeting.pres:'';
+          meeting.reader=typeof meeting.reader==='string'?meeting.reader:'';
+          meeting.ind=Array.isArray(meeting.ind)?[meeting.ind[0]||'',meeting.ind[1]||'']:['',''];
+          meeting.mic=Array.isArray(meeting.mic)?[meeting.mic[0]||'',meeting.mic[1]||'']:['',''];
+          meeting.av=typeof meeting.av==='string'?meeting.av:'';
+          meeting.aux=typeof meeting.aux==='string'?meeting.aux:'';
+        })));
+        return {...d,people,schedules:d.schedules,enabledRoles,lastBackupAt:d.lastBackupAt||null,updatedAt:d.updatedAt||d.lastBackupAt||null};
+      }
+    }catch(e){}
+    // Uma instalação nova começa vazia, com todas as funções ativadas.
+    return {people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},lastBackupAt:null,updatedAt:null};
   }
-  function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+  function save(markChanged=true){
+    if(markChanged)data.updatedAt=new Date().toISOString();
+    localStorage.setItem(KEY,JSON.stringify(data));
+    renderBackupFreshness();
+  }
+  function isEnabled(role){return data.enabledRoles?.[role]!==false;}
+  function enabledForMeeting(role,meetingIndex){return isEnabled(role)&&(!SATURDAY_ONLY.includes(role)||meetingIndex===1);}
+  function roleLabel(role){return ROLE_LABELS[role]||role;}
+  function renderComposition(){
+    document.querySelectorAll('[data-config-role]').forEach(input=>{input.checked=isEnabled(input.dataset.configRole);});
+    const auxToggle=document.querySelector('[data-config-role="aux"]');
+    if(auxToggle){auxToggle.disabled=!isEnabled('mic');auxToggle.closest('label').title=isEnabled('mic')?'':'Ative Microfones Volantes para utilizar Auxiliar de Palco.';}
+    const hint=$('compositionHint');
+    if(hint)hint.textContent=isEnabled('aux')?'O Auxiliar de Palco será sempre uma das duas pessoas de Microfones Volantes.':'As funções desativadas não aparecem na tabela nem no PDF; suas permissões continuam salvas.';
+  }
+  function renderPermissionControls(){
+    document.querySelectorAll('[data-permission-role]').forEach(label=>label.classList.toggle('hidden',!isEnabled(label.dataset.permissionRole)));
+  }
+  document.querySelectorAll('[data-config-role]').forEach(input=>input.addEventListener('change',()=>{
+    const role=input.dataset.configRole;
+    data.enabledRoles[role]=input.checked;
+    if(role==='aux'&&input.checked){
+      Object.values(data.schedules).forEach(schedule=>(schedule.weeks||[]).forEach(week=>(week.meetings||[]).forEach(meeting=>{
+        const valid=Array.isArray(meeting.mic)?meeting.mic.filter(id=>data.people.find(person=>person.id===id)?.roles.includes('aux')):[];
+        if(!valid.includes(meeting.aux))meeting.aux='';
+      })));
+    }
+    if(role==='mic'&&!input.checked)data.enabledRoles.aux=false;
+    if(role==='mic'&&input.checked===false){const aux=document.querySelector('[data-config-role="aux"]');if(aux)aux.checked=false;}
+    save();renderComposition();renderPermissionControls();renderPeople();renderScale();updateGenerateButton();
+  }));
   let pendingBackupData=null;
 
   function setSettingsStatus(message){
@@ -608,25 +707,41 @@ dialog h3{margin:0 0 8px}
   $('lightThemeBtn').onclick=()=>applyTheme('light');
   $('darkThemeBtn').onclick=()=>applyTheme('dark');
   applyTheme(document.documentElement.dataset.theme||'light',false);
+  function renderBackupFreshness(){
+    const status=$('backupFreshness');
+    if(!status)return;
+    const hasChanges=Boolean(data.updatedAt&&(!data.lastBackupAt||new Date(data.updatedAt)>new Date(data.lastBackupAt)));
+    status.classList.toggle('is-dirty',hasChanges);
+    if(hasChanges){
+      status.textContent=data.lastBackupAt?'Há alterações desde o último backup. Faça um novo backup para manter seus dados protegidos.':'Ainda não foi feito backup dos dados deste dispositivo. Faça um backup para evitar perdas.';
+    }else if(data.lastBackupAt){
+      status.textContent='Seus dados estão iguais ao último backup registrado.';
+    }else{
+      status.textContent='Ainda não há backup registrado neste dispositivo.';
+    }
+  }
   function renderSystemInfo(){
     $('appVersion').textContent=APP_VERSION;
     const value=data.lastBackupAt;
-    if(!value){$('lastBackupDate').textContent='Ainda não realizado';return;}
+    if(!value){$('lastBackupDate').textContent='Ainda não realizado';renderBackupFreshness();return;}
     const date=new Date(value);
     $('lastBackupDate').textContent=Number.isNaN(date.getTime())?'Data indisponível':date.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+    renderBackupFreshness();
   }
   function normalizeName(value){return String(value).trim().normalize('NFC').toLocaleLowerCase('pt-BR');}
   function exportBackup(){
     data.lastBackupAt=new Date().toISOString();
-    save();
+    data.updatedAt=data.lastBackupAt;
+    save(false);
     renderSystemInfo();
     const backup={
       app:'Designa+',
-      backupVersion:1,
+      backupVersion:2,
       exportedAt:data.lastBackupAt,
       data:{
         people:data.people,
         schedules:data.schedules,
+        enabledRoles:data.enabledRoles,
         lastBackupAt:data.lastBackupAt
       }
     };
@@ -643,7 +758,7 @@ dialog h3{margin:0 0 8px}
     setSettingsStatus('Backup exportado. Guarde o arquivo em um local seguro.');
   }
   function validateBackup(value){
-    if(!value||typeof value!=='object'||value.app!=='Designa+'||value.backupVersion!==1||
+    if(!value||typeof value!=='object'||value.app!=='Designa+'||![1,2].includes(value.backupVersion)||
        !value.data||typeof value.data!=='object'||!Array.isArray(value.data.people)||
        !value.data.schedules||typeof value.data.schedules!=='object'||Array.isArray(value.data.schedules)){
       throw new Error('O arquivo não parece ser um backup válido do Designa+.');
@@ -652,7 +767,7 @@ dialog h3{margin:0 0 8px}
     for(const person of value.data.people){
       if(!person||typeof person.id!=='string'||!person.id.trim()||
          typeof person.name!=='string'||!person.name.trim()||!Array.isArray(person.roles)||
-         person.roles.some(role=>!['av','mic','aux'].includes(role))||ids.has(person.id)){
+         person.roles.some(role=>!ROLE_ORDER.includes(role))||ids.has(person.id)){
         throw new Error('O backup contém um participante com dados inválidos.');
       }
       ids.add(person.id);
@@ -673,13 +788,21 @@ dialog h3{margin:0 0 8px}
              !meeting.mic.every(id=>typeof id==='string')||typeof meeting.aux!=='string'){
             throw new Error('O backup contém uma reunião com dados inválidos.');
           }
+          meeting.pres=typeof meeting.pres==='string'?meeting.pres:'';
+          meeting.reader=typeof meeting.reader==='string'?meeting.reader:'';
+          meeting.ind=Array.isArray(meeting.ind)?[meeting.ind[0]||'',meeting.ind[1]||'']:['',''];
         }
       }
     }
+    const enabledRoles={...DEFAULT_ENABLED,...(value.data.enabledRoles&&typeof value.data.enabledRoles==='object'?value.data.enabledRoles:{})};
+    ROLE_ORDER.forEach(role=>enabledRoles[role]=enabledRoles[role]!==false);
+    if(!enabledRoles.mic)enabledRoles.aux=false;
     return {
-      people:value.data.people.map(p=>({id:p.id,name:p.name,roles:[...p.roles]})),
+      people:value.data.people.map(p=>({id:p.id,name:p.name,roles:[...new Set(p.roles)]})),
       schedules:value.data.schedules,
-      lastBackupAt:value.exportedAt||value.data.lastBackupAt||null
+      enabledRoles,
+      lastBackupAt:value.exportedAt||value.data.lastBackupAt||null,
+      updatedAt:value.data.updatedAt||value.exportedAt||value.data.lastBackupAt||null
     };
   }
   async function readBackupFile(file){
@@ -719,121 +842,198 @@ dialog h3{margin:0 0 8px}
   }
   function eligible(role){return data.people.filter(p=>p.roles.includes(role));}
   function choose(arr){return arr[Math.floor(Math.random()*arr.length)];}
+  function combinations(items,count){
+    const result=[];
+    function walk(start,picked){
+      if(picked.length===count){result.push([...picked]);return;}
+      for(let i=start;i<items.length;i++){picked.push(items[i]);walk(i+1,picked);picked.pop();}
+    }
+    walk(0,[]);return result;
+  }
   function generate(year,month){
-    const weeks=getWeeks(year,month), counts={av:{},mic:{},aux:{}};
-    data.people.forEach(p=>['av','mic','aux'].forEach(r=>counts[r][p.id]=0));
-    let previous={av:[],mic:[],aux:[]};
+    const weeks=getWeeks(year,month);
+    const counts=Object.fromEntries(ROLE_ORDER.map(role=>[role,{}]));
+    data.people.forEach(person=>ROLE_ORDER.forEach(role=>counts[role][person.id]=0));
+    let previous=Object.fromEntries(ROLE_ORDER.map(role=>[role,[]]));
     const result={year,month,weeks:[]};
-    for(const w of weeks){
-      const used={av:[],mic:[],aux:[]}, outWeek={start:dateKey(w.start),end:dateKey(w.end),meetings:[]};
-      for(const meeting of w.meetings){
-        const avs=eligible('av'), mics=eligible('mic');
-        let options=[];
-        for(const av of avs){
-          if(used.av.includes(av.id))continue;
-          for(let i=0;i<mics.length;i++)for(let j=i+1;j<mics.length;j++){
-            const m1=mics[i],m2=mics[j];
-            if(m1.id===av.id||m2.id===av.id)continue;
-            if(used.mic.includes(m1.id)||used.mic.includes(m2.id))continue;
-            const possibleAux=[m1,m2].filter(p=>p.roles.includes('aux')&&!used.aux.includes(p.id));
-            if(!possibleAux.length)continue;
-            for(const aux of possibleAux){
-              const repeat=(previous.av.includes(av.id)?1:0)+(previous.mic.includes(m1.id)?1:0)+(previous.mic.includes(m2.id)?1:0)+(previous.aux.includes(aux.id)?1:0);
-              const score=counts.av[av.id]*1.2+counts.mic[m1.id]+counts.mic[m2.id]+counts.aux[aux.id]*1.15+repeat*100;
-              options.push({av,mics:[m1,m2],aux,score});
-            }
-          }
-        }
-        if(!options.length){
-          for(const av of avs){if(used.av.includes(av.id))continue;
-            for(let i=0;i<mics.length;i++)for(let j=i+1;j<mics.length;j++){
-              const m1=mics[i],m2=mics[j];
-              if(m1.id===av.id||m2.id===av.id)continue;
-              if(used.mic.includes(m1.id)||used.mic.includes(m2.id))continue;
-              for(const aux of [m1,m2].filter(p=>p.roles.includes('aux')&&!used.aux.includes(p.id))){
-                const score=counts.av[av.id]*1.2+counts.mic[m1.id]+counts.mic[m2.id]+counts.aux[aux.id]*1.15;
-                options.push({av,mics:[m1,m2],aux,score});
+    for(const week of weeks){
+      const used=Object.fromEntries(ROLE_ORDER.map(role=>[role,[]]));
+      const outWeek={start:dateKey(week.start),end:dateKey(week.end),meetings:[]};
+      for(const meeting of week.meetings){
+        const meetingIndex=meeting.code==='sat'?1:0;
+        const active=ROLE_ORDER.filter(role=>enabledForMeeting(role,meetingIndex));
+        if(active.includes('aux')&&!active.includes('mic'))throw new Error('Auxiliar de Palco depende de Microfones Volantes. Ative Microfones Volantes em Configurações.');
+        const assigned={pres:'',reader:'',ind:['',''],av:'',mic:['',''],aux:''};
+        if(!active.length){outWeek.meetings.push({date:dateKey(meeting.date),...assigned});continue;}
+        const groups=[];
+        for(const role of active.filter(role=>role!=='aux')){
+          let candidates=[];
+          if(role==='mic'){
+            const pairs=combinations(eligible('mic').filter(person=>!used.mic.includes(person.id)),2);
+            for(const pair of pairs){
+              if(active.includes('aux')){
+                const auxOptions=pair.filter(person=>person.roles.includes('aux')&&!used.aux.includes(person.id));
+                for(const aux of auxOptions){
+                  const score=pair.reduce((sum,person)=>sum+counts.mic[person.id]+(previous.mic.includes(person.id)?100:0),0)+counts.aux[aux.id]+(previous.aux.includes(aux.id)?100:0);
+                  candidates.push({ids:pair.map(person=>person.id),value:{mic:pair.map(person=>person.id),aux:aux.id},score});
+                }
+              }else{
+                const score=pair.reduce((sum,person)=>sum+counts.mic[person.id]+(previous.mic.includes(person.id)?100:0),0);
+                candidates.push({ids:pair.map(person=>person.id),value:{mic:pair.map(person=>person.id)},score});
               }
             }
+          }else if(role==='ind'){
+            const pairs=combinations(eligible(role).filter(person=>!used[role].includes(person.id)),2);
+            candidates=pairs.map(pair=>({ids:pair.map(person=>person.id),value:{ind:pair.map(person=>person.id)},score:pair.reduce((sum,person)=>sum+counts[role][person.id]+(previous[role].includes(person.id)?100:0),0)}));
+          }else{
+            candidates=eligible(role).filter(person=>!used[role].includes(person.id)).map(person=>({ids:[person.id],value:{[role]:person.id},score:counts[role][person.id]+(previous[role].includes(person.id)?100:0)}));
           }
+          if(!candidates.length){
+            const authorized=eligible(role).length;
+            const required=ROLE_COUNTS[role]||1;
+            if(role==='mic'&&active.includes('aux')){
+              const auxAuthorized=eligible('mic').filter(person=>person.roles.includes('aux')).length;
+              if(authorized<2)throw new Error(`Não foi possível gerar a escala: Microfones Volantes precisa de 2 participantes, mas há apenas ${authorized} com essa permissão. Cadastre ou autorize mais participantes.`);
+              if(auxAuthorized===0)throw new Error('Não foi possível gerar a escala: Auxiliar de Palco precisa ser uma das duas pessoas de Microfones Volantes. Nenhum participante autorizado para Microfones Volantes também tem permissão de Auxiliar de Palco.');
+            }
+            if(authorized<required)throw new Error(`Não foi possível gerar a escala: ${roleLabel(role)} precisa de ${required} ${required===1?'participante':'participantes'}, mas há apenas ${authorized} com essa permissão. Confira o cadastro e as permissões.`);
+            throw new Error(`Não foi possível designar ${roleLabel(role)} sem repetir participantes em funções incompatíveis. Confira as demais funções ativas e as permissões cadastradas.`);
+          }
+          groups.push({role,candidates});
         }
-        if(!options.length) throw new Error('Não foi possível montar a escala. Confira as autorizações dos participantes.');
-        options.sort((a,b)=>a.score-b.score);
-        const best=options[0].score, pool=options.filter(o=>o.score<=best+1.1);
-        const picked=choose(pool);
-        used.av.push(picked.av.id);used.mic.push(...picked.mics.map(p=>p.id));used.aux.push(picked.aux.id);
-        counts.av[picked.av.id]++;picked.mics.forEach(p=>counts.mic[p.id]++);counts.aux[picked.aux.id]++;
-        outWeek.meetings.push({date:dateKey(meeting.date),av:picked.av.id,mic:picked.mics.map(p=>p.id),aux:picked.aux.id});
+        groups.sort((a,b)=>a.candidates.length-b.candidates.length);
+        function findCombination(usePreviousPenalty){
+          let nodes=0;
+          const orderedGroups=groups.map(group=>({
+            ...group,
+            ordered:group.candidates.map(candidate=>{
+              let score=candidate.score;
+              if(!usePreviousPenalty){
+                if(group.role==='mic'&&active.includes('aux'))score=candidate.value.mic.reduce((sum,id)=>sum+counts.mic[id],0)+counts.aux[candidate.value.aux];
+                else if(group.role==='mic')score=candidate.value.mic.reduce((sum,id)=>sum+counts.mic[id],0);
+                else score=(Array.isArray(candidate.value[group.role])?candidate.value[group.role]:[candidate.value[group.role]]).reduce((sum,id)=>sum+counts[group.role][id],0);
+              }
+              return {...candidate,sortScore:score+Math.random()*0.08};
+            }).sort((a,b)=>a.sortScore-b.sortScore)
+          }));
+          function search(index,occupied,chosen){
+            if(index===orderedGroups.length)return chosen;
+            if(++nodes>50000)return null;
+            const group=orderedGroups[index];
+            for(const candidate of group.ordered){
+              if(candidate.ids.some(id=>occupied.has(id)))continue;
+              const next=new Set(occupied);candidate.ids.forEach(id=>next.add(id));
+              const result=search(index+1,next,[...chosen,{role:group.role,value:candidate.value}]);
+              if(result)return result;
+            }
+            return null;
+          }
+          return search(0,new Set(),[]);
+        }
+        let picked=findCombination(true);
+        if(!picked)picked=findCombination(false);
+        if(!picked)throw new Error('Não foi possível montar esta reunião sem repetir uma pessoa em funções incompatíveis. Confira as permissões e a quantidade de participantes.');
+        picked.forEach(item=>{
+          Object.assign(assigned,item.value);
+          if(item.role==='mic'){
+            item.value.mic.forEach(id=>{used.mic.push(id);counts.mic[id]++;});
+            if(item.value.aux){used.aux.push(item.value.aux);counts.aux[item.value.aux]++;}
+          }else if(item.role==='ind'){
+            item.value.ind.forEach(id=>{used.ind.push(id);counts.ind[id]++;});
+          }else{
+            used[item.role].push(item.value[item.role]);counts[item.role][item.value[item.role]]++;
+          }
+        });
+        outWeek.meetings.push({date:dateKey(meeting.date),...assigned});
       }
-      previous={av:[...used.av],mic:[...used.mic],aux:[...used.aux]};
+      previous=Object.fromEntries(ROLE_ORDER.map(role=>[role,[...used[role]]]));
       result.weeks.push(outWeek);
     }
     return result;
   }
   function optionsFor(role,selected){
-    return eligible(role).map(p=>`<option value="${p.id}" ${p.id===selected?'selected':''}>${escapeHtml(p.name)}</option>`).join('');
+    const options=eligible(role).map(person=>`<option value="${person.id}" ${person.id===selected?'selected':''}>${escapeHtml(person.name)}</option>`).join('');
+    return `<option value="" ${selected?'':'selected'}>—</option>${options}`;
   }
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function assignmentRow(role,weekIndex,meetingIndex,meeting){
+    const multi=role==='mic'||role==='ind';
+    const values=multi?(meeting[role]||['','']):[meeting[role]||''];
+    const selects=values.map((value,index)=>`<select data-week="${weekIndex}" data-meeting="${meetingIndex}" data-role="${role}" ${multi?`data-index="${index}"`:''}>${optionsFor(role,value)}</select>`).join('');
+    return `<tr><td class="role">${roleLabel(role).toLocaleUpperCase('pt-BR')}</td><td class="assignment-cell"><div class="names${multi?'':' single'}">${selects}</div></td></tr>`;
+  }
   function renderScale(){
-    const k=key(), s=data.schedules[k];
+    const k=key(),s=data.schedules[k];
     $('clearBtn').disabled=!s;
+    updateGenerateButton();
     if(!s){$('scaleOutput').innerHTML='<div class="empty">Escolha o mês e clique em <b>Gerar designações</b> para montar a escala.</div>';return;}
     const totalWeeks=s.weeks.length;
-    $('scaleOutput').innerHTML=s.weeks.map((w,wi)=>{
-      const start=new Date(w.start+'T12:00:00'),end=new Date(w.end+'T12:00:00');
-      const color=['blue','green','peach'][wi%3];
-      const breakClass=((wi+1)%3===0 && wi<totalWeeks-1)?' page-break-after-3':'';
+    $('scaleOutput').innerHTML=s.weeks.map((week,weekIndex)=>{
+      const start=new Date(week.start+'T12:00:00'),end=new Date(week.end+'T12:00:00');
+      const color=['blue','green','peach'][weekIndex%3];
+      const weeksPerPage=ROLE_ORDER.filter(isEnabled).length>4?2:3;
+      const breakClass=((weekIndex+1)%weeksPerPage===0&&weekIndex<totalWeeks-1)?` page-break-after-${weeksPerPage}`:'';
       const title=start.getMonth()===end.getMonth()&&start.getFullYear()===end.getFullYear()
         ?`SEMANA DE ${start.getDate()}–${end.getDate()} DE ${months[end.getMonth()].toUpperCase()}`
         :`SEMANA DE ${start.getDate()} DE ${months[start.getMonth()].toUpperCase()}–${end.getDate()} DE ${months[end.getMonth()].toUpperCase()}`;
       return `<article class="week ${color}${breakClass}">
         <h2>${title}</h2>
-        <div class="meetings">${w.meetings.map((m,mi)=>{
-          const d=new Date(m.date+'T12:00:00');
-          const day=mi===0?'REUNIÃO DE QUARTA-FEIRA':'REUNIÃO DE SÁBADO';
-          return `<section class="meeting ${mi===0?'wed':'sat'}">
-            <div class="meeting-title">${day}<span class="meeting-date"> · ${fmt(d)}</span></div>
-            <table><tbody>
-              <tr><td class="role">ÁUDIO E VÍDEO</td><td class="assignment-cell"><div class="names single"><select data-week="${wi}" data-meeting="${mi}" data-role="av">${optionsFor('av',m.av)}</select></div></td></tr>
-              <tr><td class="role">MICROFONES VOLANTES</td><td class="assignment-cell"><div class="names">
-                <select data-week="${wi}" data-meeting="${mi}" data-role="mic" data-index="0">${optionsFor('mic',m.mic[0])}</select>
-                <select data-week="${wi}" data-meeting="${mi}" data-role="mic" data-index="1">${optionsFor('mic',m.mic[1])}</select>
-              </div></td></tr>
-              <tr><td class="role">AUXILIAR DE PALCO</td><td class="assignment-cell"><div class="names single"><select data-week="${wi}" data-meeting="${mi}" data-role="aux">${optionsFor('aux',m.aux)}</select></div></td></tr>
-            </tbody></table>
+        <div class="meetings">${week.meetings.map((meeting,meetingIndex)=>{
+          const date=new Date(meeting.date+'T12:00:00');
+          const day=meetingIndex===0?'REUNIÃO DE QUARTA-FEIRA':'REUNIÃO DE SÁBADO';
+          const rows=ROLE_ORDER.filter(role=>enabledForMeeting(role,meetingIndex)).map(role=>assignmentRow(role,weekIndex,meetingIndex,meeting)).join('');
+          return `<section class="meeting ${meetingIndex===0?'wed':'sat'}">
+            <div class="meeting-title">${day}<span class="meeting-date"> · ${fmt(date)}</span></div>
+            <table><tbody>${rows}</tbody></table>
           </section>`;
         }).join('')}</div>
       </article>`;
     }).join('');
-    $('scaleOutput').querySelectorAll('select').forEach(sel=>sel.addEventListener('change',onAssignmentChange));
+    $('scaleOutput').querySelectorAll('select').forEach(select=>select.addEventListener('change',onAssignmentChange));
   }
-  function onAssignmentChange(e){
-    const s=data.schedules[key()],el=e.target, w=Number(el.dataset.week),m=Number(el.dataset.meeting),role=el.dataset.role;
-    const meeting=s.weeks[w].meetings[m],id=el.value;
-    if(role==='mic'){
-      const idx=Number(el.dataset.index),other=meeting.mic[1-idx];
-      if(id===other){alert('A mesma pessoa não pode ocupar os dois lugares de Microfones Volantes na reunião.');renderScale();return;}
-      if(id===meeting.av){alert('A pessoa escalada em Áudio e Vídeo não pode ocupar Microfones Volantes na mesma reunião.');renderScale();return;}
-      const proposed=[...meeting.mic];
-      proposed[idx]=id;
-      const valid=proposed.filter(pid=>data.people.find(p=>p.id===pid)?.roles.includes('aux'));
-      if(!valid.length){
-        alert('Pelo menos uma das duas pessoas de Microfones Volantes precisa estar autorizada para Auxiliar de Palco.');
-        renderScale();return;
+  function updateGenerateButton(){
+    const any=ROLE_ORDER.some(isEnabled);
+    $('generateBtn').disabled=!any;
+    $('generateBtn').title=any?'':'Ative pelo menos uma função em Configurações para gerar a escala.';
+  }
+  function otherAssignedIds(meeting,excludeRole){
+    const ids=[];
+    ROLE_ORDER.forEach(role=>{
+      if(role===excludeRole||role==='aux'||!isEnabled(role))return;
+      const value=meeting[role];
+      if(Array.isArray(value))ids.push(...value.filter(Boolean));
+      else if(value)ids.push(value);
+    });
+    return ids;
+  }
+  function onAssignmentChange(event){
+    const schedule=data.schedules[key()],element=event.target;
+    const weekIndex=Number(element.dataset.week),meetingIndex=Number(element.dataset.meeting),role=element.dataset.role;
+    const meeting=schedule.weeks[weekIndex].meetings[meetingIndex],id=element.value;
+    if(!id){renderScale();return;}
+    if(role==='mic'||role==='ind'){
+      const index=Number(element.dataset.index),proposed=[...(meeting[role]||['',''])];
+      if(proposed[1-index]===id){alert(`A mesma pessoa não pode ocupar os dois lugares de ${roleLabel(role)} na reunião.`);renderScale();return;}
+      proposed[index]=id;
+      const otherIds=otherAssignedIds(meeting,role);
+      if(proposed.some(personId=>otherIds.includes(personId))){alert('A mesma pessoa não pode acumular funções diferentes na mesma reunião.');renderScale();return;}
+      if(role==='mic'&&isEnabled('aux')){
+        const valid=proposed.filter(personId=>data.people.find(person=>person.id===personId)?.roles.includes('aux'));
+        if(!valid.length){alert('Pelo menos uma das duas pessoas de Microfones Volantes precisa estar autorizada para Auxiliar de Palco.');renderScale();return;}
+        meeting.aux=proposed.includes(meeting.aux)&&valid.includes(meeting.aux)?meeting.aux:valid[0];
       }
-      meeting.mic=proposed;
-      if(!meeting.mic.includes(meeting.aux)) meeting.aux=valid[0];
+      meeting[role]=proposed;
     }else if(role==='aux'){
       if(!meeting.mic.includes(id)){alert('O Auxiliar de Palco precisa ser uma das pessoas escaladas para Microfones Volantes.');renderScale();return;}
       meeting.aux=id;
     }else{
-      if(meeting.mic.includes(id)){alert('A mesma pessoa não pode ficar em Áudio e Vídeo e nos Microfones Volantes na mesma reunião.');renderScale();return;}
-      meeting.av=id;
+      if(otherAssignedIds(meeting,role).includes(id)){alert('A mesma pessoa não pode acumular funções diferentes na mesma reunião.');renderScale();return;}
+      meeting[role]=id;
     }
     save();renderScale();
   }
   let peopleSearch='';
-  const roleLabels={av:'Áudio e Vídeo',mic:'Microfones Volantes',aux:'Auxiliar de Palco'};
+  const roleLabels=ROLE_LABELS;
   let peopleToastTimer=null;
   function showPeopleToast(message){
     const toast=$('peopleToast');toast.textContent=message;toast.classList.add('visible');
@@ -862,10 +1062,10 @@ dialog h3{margin:0 0 8px}
       return;
     }
     $('peopleList').innerHTML=filteredPeople.map(p=>{
-      const tags=p.roles.map(role=>`<span class="permission-tag ${role}">${roleLabels[role]}</span>`).join('');
+      const tags=p.roles.filter(isEnabled).map(role=>`<span class="permission-tag ${role}">${roleLabels[role]}</span>`).join('');
       return `<div class="person">
         <div class="person-name">${escapeHtml(p.name)}</div>
-        <div class="permissions">${tags||'<span class="permission-none">Sem permissões</span>'}</div>
+        <div class="permissions">${tags||'<span class="permission-none">Nenhuma permissão visível na composição atual</span>'}</div>
         <div class="person-actions">
           <button class="secondary small" data-edit="${p.id}" type="button">Editar</button>
           <button class="danger small" data-delete="${p.id}" type="button">Excluir</button>
@@ -879,21 +1079,36 @@ dialog h3{margin:0 0 8px}
     const p=data.people.find(p=>p.id===id);if(!p)return;
     editId=id;
     $('editName').value=p.name;
-    $('editRoleAv').checked=p.roles.includes('av');
-    $('editRoleMic').checked=p.roles.includes('mic');
-    $('editRoleAux').checked=p.roles.includes('aux');
+    const editIds={pres:'editRolePres',reader:'editRoleReader',ind:'editRoleInd',av:'editRoleAv',mic:'editRoleMic',aux:'editRoleAux'};
+    ROLE_ORDER.forEach(role=>$(editIds[role]).checked=p.roles.includes(role));
+    renderPermissionControls();
+    editOriginal=JSON.stringify({name:$('editName').value,roles:ROLE_ORDER.map(role=>[role,$(editIds[role]).checked])});
     $('editDialog').showModal();
   }
+  function editHasChanges(){
+    if(editOriginal===null)return false;
+    const editIds={pres:'editRolePres',reader:'editRoleReader',ind:'editRoleInd',av:'editRoleAv',mic:'editRoleMic',aux:'editRoleAux'};
+    return editOriginal!==JSON.stringify({name:$('editName').value,roles:ROLE_ORDER.map(role=>[role,$(editIds[role]).checked])});
+  }
+  function requestCloseEdit(){
+    if(editHasChanges()&&!confirm('Há alterações que ainda não foram salvas. Deseja sair sem salvar?'))return;
+    editOriginal=null;
+    $('editDialog').close();
+  }
+  $('editDialog').addEventListener('cancel',event=>{event.preventDefault();requestCloseEdit();});
   $('saveEdit').onclick=()=>{
     const p=data.people.find(x=>x.id===editId),v=$('editName').value.trim();
     if(!p)return;
     if(!v){alert('Digite um nome para o participante.');return;}
     if(data.people.some(x=>x.id!==editId&&normalizeName(x.name)===normalizeName(v))){alert('Já existe um participante com esse nome. Escolha outro nome para evitar duplicidade.');return;}
     p.name=v;
-    p.roles=['av','mic','aux'].filter(role=>({av:$('editRoleAv').checked,mic:$('editRoleMic').checked,aux:$('editRoleAux').checked})[role]);
-    save();$('editDialog').close();renderPeople();renderScale();showPeopleToast('Participante atualizado com sucesso.');
+    const editIds={pres:'editRolePres',reader:'editRoleReader',ind:'editRoleInd',av:'editRoleAv',mic:'editRoleMic',aux:'editRoleAux'};
+    const hiddenRoles=p.roles.filter(role=>!isEnabled(role));
+    const visibleRoles=ROLE_ORDER.filter(role=>isEnabled(role)&&$(editIds[role]).checked);
+    p.roles=[...new Set([...hiddenRoles,...visibleRoles])];
+    save();editOriginal=null;$('editDialog').close();renderPeople();renderScale();showPeopleToast('Participante atualizado com sucesso.');
   };
-  $('cancelEdit').onclick=()=>$('editDialog').close();
+  $('cancelEdit').onclick=requestCloseEdit;
   function requestDeleteParticipant(id){
     const p=data.people.find(x=>x.id===id);if(!p)return;
     pendingDeleteId=id;
@@ -909,10 +1124,10 @@ dialog h3{margin:0 0 8px}
 
   function cloneWeekForPdfUnified(week){
     const clone=week.cloneNode(true);
-    clone.classList.remove('page-break-after-3');
+    clone.classList.remove('page-break-after-2','page-break-after-3');
     // 118 mm é a mesma largura definida em @media print.
     const pdfWeekBg=week.classList.contains('blue')?'#cfdbe6':week.classList.contains('green')?'#d2e2d7':'#e5d3c5';
-    clone.style.cssText='width:118mm;max-width:118mm;padding:11px 12px 12px;margin:0 auto 36px;border:0;border-radius:8px;background:'+pdfWeekBg+';break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;';
+    clone.style.cssText='width:118mm;max-width:118mm;padding:11px 12px 12px;margin:0 auto 12px;border:0;border-radius:8px;background:'+pdfWeekBg+';break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;';
     clone.querySelector('h2').style.cssText='font-size:12.5px;font-weight:700;text-align:center;margin:0 0 7px;letter-spacing:.35px;color:#2b343e;text-transform:uppercase;line-height:normal;';
     clone.querySelectorAll('.meeting').forEach(meeting=>{
       const isWed=meeting.classList.contains('wed');
@@ -969,8 +1184,8 @@ dialog h3{margin:0 0 8px}
     const v=$('newPerson').value.trim();
     if(!v){alert('Digite o nome do participante antes de adicionar.');$('newPerson').focus();return;}
     if(data.people.some(p=>normalizeName(p.name)===normalizeName(v))){alert('Esse participante já está cadastrado. Confira a lista ou pesquise pelo nome.');$('newPerson').focus();return;}
-    const roles=[...document.querySelectorAll('input[name="newRole"]:checked')].map(input=>input.value);
-    if(!roles.length){alert('Selecione pelo menos uma atividade para a qual esta pessoa está autorizada.');document.querySelector('input[name="newRole"]').focus();return;}
+    const roles=[...document.querySelectorAll('input[name="newRole"]:checked')].map(input=>input.value).filter(isEnabled);
+    if(!roles.length){alert('Selecione pelo menos uma atividade visível para a qual esta pessoa está autorizada.');document.querySelector('[data-permission-role]:not(.hidden) input')?.focus();return;}
     data.people.push({id:'p'+Date.now()+Math.random().toString(16).slice(2,6),name:v,roles});
     resetAddForm();setAddFormOpen(false);peopleSearch='';$('peopleSearch').value='';updateSearchClearButton();save();renderPeople();showPeopleToast('Participante adicionado com sucesso.');
   }
@@ -982,6 +1197,7 @@ dialog h3{margin:0 0 8px}
   $('peopleSearch').addEventListener('input',e=>{peopleSearch=e.target.value;updateSearchClearButton();renderPeople();});
   $('clearPeopleSearch').onclick=()=>{$('peopleSearch').value='';peopleSearch='';updateSearchClearButton();renderPeople();$('peopleSearch').focus();};
   function requestGenerate(){
+    if(!ROLE_ORDER.some(isEnabled)){alert('Ative pelo menos uma função em Configurações antes de gerar a escala.');return;}
     pendingKey=key();
     if(data.schedules[pendingKey])$('confirmDialog').showModal();else doGenerate();
   }
@@ -1028,14 +1244,15 @@ dialog h3{margin:0 0 8px}
     const {jsPDF}=window.jspdf;
     const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
     const sourceWeeks=[...$('scaleOutput').querySelectorAll('.week')];
-    const pageWidth=210,pageHeight=297,sideMargin=8,topMargin=6,bottomMargin=6;
-    const contentWidth=pageWidth-sideMargin*2;
+    const pageWidth=210,pageHeight=297,topMargin=6,bottomMargin=6;
+    const cardWidth=118;
+    const cardLeft=(pageWidth-cardWidth)/2;
     const contentHeight=pageHeight-topMargin-bottomMargin;
-    // 194 mm de captura correspondem exatamente à área útil horizontal do A4 impresso.
+    const weeksPerPage=ROLE_ORDER.filter(isEnabled).length>4?2:3;
 
-    for(let start=0;start<sourceWeeks.length;start+=3){
+    for(let start=0;start<sourceWeeks.length;start+=weeksPerPage){
       const wrapper=document.createElement('div');
-      wrapper.style.cssText=`position:fixed;left:-12000px;top:0;width:${contentWidth}mm;padding:0;margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;`;
+      wrapper.style.cssText=`position:fixed;left:-12000px;top:0;width:${cardWidth}mm;padding:0;margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;`; 
       if(start===0){
         const header=document.createElement('div');
         header.style.cssText='display:block;text-align:center;margin:0 auto 6mm;width:max-content;max-width:none;color:#222;';
@@ -1049,7 +1266,7 @@ dialog h3{margin:0 0 8px}
         header.append(h,period);
         wrapper.appendChild(header);
       }
-      const chunk=sourceWeeks.slice(start,start+3);
+      const chunk=sourceWeeks.slice(start,start+weeksPerPage);
       chunk.forEach((w,idx)=>{
         const cloned=cloneWeekForPdfUnified(w);
         if(idx===chunk.length-1)cloned.style.marginBottom='0';
@@ -1067,14 +1284,14 @@ dialog h3{margin:0 0 8px}
           scrollX:0,
           scrollY:0
         });
-        const imageHeight=canvas.height*contentWidth/canvas.width;
+        const imageHeight=canvas.height*cardWidth/canvas.width;
         // Não reduzir a página inteira automaticamente: isso alteraria a largura de 118 mm.
         if(imageHeight>contentHeight+0.5){
           throw new Error(`As três semanas não couberam em uma folha A4 sem alterar o tamanho dos cards (altura calculada: ${imageHeight.toFixed(1)} mm).`);
         }
         const img=canvas.toDataURL('image/jpeg',0.94);
         if(start>0)pdf.addPage();
-        pdf.addImage(img,'JPEG',sideMargin,topMargin,contentWidth,imageHeight,undefined,'FAST');
+        pdf.addImage(img,'JPEG',cardLeft,topMargin,cardWidth,imageHeight,undefined,'FAST');
       }finally{
         wrapper.remove();
       }
@@ -1100,23 +1317,29 @@ dialog h3{margin:0 0 8px}
     if(!pendingBackupData)return;
     data=pendingBackupData;
     pendingBackupData=null;
-    save();
+    save(false);
     $('importBackupDialog').close();
+    renderComposition();
+    renderPermissionControls();
     renderPeople();
     renderScale();
     renderSystemInfo();
+    updateGenerateButton();
     setSettingsStatus('Backup importado com sucesso. Seus dados foram restaurados.');
     alert('Backup importado com sucesso!');
   };
   $('deleteAllDataBtn').onclick=()=>$('deleteAllDataDialog').showModal();
   $('cancelDeleteAllData').onclick=()=>$('deleteAllDataDialog').close();
   $('confirmDeleteAllData').onclick=()=>{
-    data={people:[],schedules:{},lastBackupAt:null};
+    data={people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},lastBackupAt:null,updatedAt:null};
     save();
     $('deleteAllDataDialog').close();
+    renderComposition();
+    renderPermissionControls();
     renderPeople();
     renderScale();
     renderSystemInfo();
+    updateGenerateButton();
     setSettingsStatus('Todos os dados foram apagados deste dispositivo.');
     alert('Todos os dados foram apagados.');
   };
@@ -1137,15 +1360,8 @@ dialog h3{margin:0 0 8px}
   $('backTopBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
   window.addEventListener('scroll',()=>$('backTopBtn').classList.toggle('visible',window.scrollY>420),{passive:true});
   $('monthSelect').onchange=renderScale;$('yearSelect').onchange=renderScale;
-  initDates();renderPeople();renderScale();renderSystemInfo();
+  initDates();renderComposition();renderPermissionControls();renderPeople();renderScale();renderSystemInfo();updateGenerateButton();
 })();
-</script>
-<script>
-if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
-}
 </script>
 </body>
 </html>
