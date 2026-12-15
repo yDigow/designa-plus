@@ -43,12 +43,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .permission-options input{width:16px;height:16px;accent-color:#536a80}
 .permission-tags{display:flex;flex-wrap:wrap;gap:6px}
 .permission-tag{display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;border-radius:999px;padding:5px 9px;font-size:11px;line-height:1.2;font-weight:700;letter-spacing:.1px;white-space:nowrap;box-shadow:inset 0 1px 0 #ffffff80}
-.permission-tag.pres{background:#e3edf8;border-color:#cbdced;color:#496786}
-.permission-tag.reader{background:#e4f0e7;border-color:#cfe2d4;color:#4e7658}
-.permission-tag.ind{background:#fbf1d9;border-color:#eedfb2;color:#8a7139}
-.permission-tag.av{background:#f7e2e1;border-color:#eccdcb;color:#965653}
-.permission-tag.mic{background:#f8e9dc;border-color:#efd6c1;color:#94633d}
-.permission-tag.aux{background:#eee8f7;border-color:#dcd1ed;color:#705b91}
+.permission-tag.pres{background:#f7e2e8;border-color:#edc6d2;color:#91465d}
+.permission-tag.reader{background:#e8e2f8;border-color:#d3c8ef;color:#62518f}
+.permission-tag.ind{background:#dcecf7;border-color:#bfdced;color:#3f6683}
+.permission-tag.av{background:#dff0f1;border-color:#bfe0e2;color:#3f7074}
+.permission-tag.mic{background:#deefe5;border-color:#c2dfcd;color:#416d52}
+.permission-tag.aux{background:#f8edcf;border-color:#e9dba9;color:#80652e}
 .permission-none{font-size:12px;color:#8a6670;background:#f8eff0;border:1px dashed #e7cfd3;border-radius:999px;padding:5px 9px}
 .edit-permissions{border:1px solid #dce2e7;border-radius:10px;padding:12px;margin-top:14px}
 .edit-permissions legend{font-size:12px;font-weight:700;color:var(--muted);padding:0 5px}
@@ -83,12 +83,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .week h2{font-size:15px;margin:2px 2px 12px;letter-spacing:.45px;text-transform:uppercase;color:#2b343e;text-align:center}
 .meetings{display:flex;flex-direction:column;gap:12px}
 .meeting{background:#fff;border:1px solid #8b959f;border-radius:0;overflow:hidden;min-width:0;break-inside:avoid;page-break-inside:avoid}
-.meeting.wed{border-color:var(--wed-head)}
-.meeting.sat{border-color:var(--sat-head)}
-.meeting.wed td{border-color:var(--wed-head)}
-.meeting.sat td{border-color:var(--sat-head)}
-.meetings .meeting:nth-child(1) .meeting-title{background:var(--wed-head)}
-.meetings .meeting:nth-child(2) .meeting-title{background:var(--sat-head)}
+.meeting.wed,.meeting.midweek{border-color:var(--wed-head)}
+.meeting.sat,.meeting.weekend{border-color:var(--sat-head)}
+.meeting.wed td,.meeting.midweek td{border-color:var(--wed-head)}
+.meeting.sat td,.meeting.weekend td{border-color:var(--sat-head)}
+.meetings .meeting.midweek .meeting-title,.meetings .meeting.wed .meeting-title{background:var(--wed-head)}
+.meetings .meeting.weekend .meeting-title,.meetings .meeting.sat .meeting-title{background:var(--sat-head)}
 .meeting-title{color:white;text-align:center;font-size:14px;font-weight:700;letter-spacing:.4px;padding:8px 6px}
 .meeting-date{color:#fff;font-weight:700;opacity:1;margin-left:4px;white-space:nowrap}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
@@ -154,17 +154,6 @@ tbody tr:nth-child(odd){background:#fff}tbody tr:nth-child(even){background:#f0f
   .person-actions button{min-height:40px}
 }
 .hidden{display:none!important}
-@media screen{
-  .panel{border-radius:13px}
-  .section-title{line-height:1.3;letter-spacing:.1px}
-  .setting-card{gap:10px}
-  .setting-card h3{line-height:1.3}
-  .primary,.secondary,.danger{border-radius:9px;transition:background-color .16s,border-color .16s,box-shadow .16s}
-  .backup-freshness{font-size:12px;line-height:1.45;margin:0;color:#6d7b89}
-  .backup-freshness.is-dirty{color:#94633d;font-weight:700}
-  html[data-theme="dark"] .backup-freshness{color:#b9c5d3}
-  html[data-theme="dark"] .backup-freshness.is-dirty{color:#f0c58f}
-}
 @media print{.back-top{display:none!important}}
 dialog{border:0;border-radius:13px;box-shadow:0 12px 50px #17253455;max-width:420px;width:calc(100% - 30px);padding:20px}
 dialog::backdrop{background:#17253477}
@@ -197,14 +186,14 @@ dialog h3{margin:0 0 8px}
   #scaleView{display:block!important;width:100%}
   .print-header{display:block!important;text-align:center;margin:0 auto 6mm;width:max-content;max-width:none;color:#222}
   .print-header h1{font-size:17pt!important;line-height:normal;white-space:nowrap;width:max-content;max-width:none;margin:0 0 2mm;font-weight:700}
-  @media(max-width:680px){.print-header h1{font-size:20pt!important}}
   .print-header p{font-size:11pt;margin:0;font-weight:700;text-transform:uppercase}
   .panel{border:0;box-shadow:none;padding:0;margin:0}
   #scaleOutput{display:block;width:100%}
   .week{
     width:118mm;
-    padding:11px 12px 12px;
-    margin:0 auto 12px;
+    max-width:118mm;
+    padding:8px 10px 9px;
+    margin:0 auto 8mm;
     border-radius:8px;
     border:0;
     break-inside:avoid;
@@ -212,8 +201,7 @@ dialog h3{margin:0 0 8px}
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact;
   }
-  .week.page-break-after-2,
-  .week.page-break-after-3{
+  .week.page-break-after{
     break-after:page;
     page-break-after:always;
     margin-bottom:0;
@@ -224,14 +212,14 @@ dialog h3{margin:0 0 8px}
   }
   #printHeaderPeriod{display:none!important}
   .week h2{
-    font-size:12.5px;
+    font-size:12px;
     font-weight:700;
     text-align:center;
     margin:0 0 7px;
     letter-spacing:.35px;
     color:#2b343e;
   }
-  .meetings{display:flex;flex-direction:column;gap:8px}
+  .meetings{display:flex;flex-direction:column;gap:6px}
   .meeting{
     background:transparent;
     border:1px solid var(--line);
@@ -256,24 +244,24 @@ dialog h3{margin:0 0 8px}
     print-color-adjust:exact;
   }
   table{font-size:11px;border-collapse:collapse;width:100%;margin:0}
-  td,td.assignment-cell{border:1px solid var(--line);padding:0;height:28px;vertical-align:middle}
-  .meeting.wed{border-color:var(--wed-head)}
-  .meeting.sat{border-color:var(--sat-head)}
-  .meeting.wed td{border-color:var(--wed-head)!important}
-  .meeting.sat td{border-color:var(--sat-head)!important}
+  td,td.assignment-cell{border:1px solid var(--line);padding:0;height:25px;vertical-align:middle}
+  .meeting.wed,.meeting.midweek{border-color:var(--wed-head)}
+  .meeting.sat,.meeting.weekend{border-color:var(--sat-head)}
+  .meeting.wed td,.meeting.midweek td{border-color:var(--wed-head)!important}
+  .meeting.sat td,.meeting.weekend td{border-color:var(--sat-head)!important}
   td.role{width:39%;padding:4px 6px;font-size:11px;font-weight:700;letter-spacing:.15px;color:#2b343e;vertical-align:middle;text-align:center}
   tbody tr:nth-child(odd){background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   tbody tr:nth-child(even){background:#f0f3f6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .names,.names.single{height:28px}
+  .names,.names.single{height:25px}
   .names select{
     appearance:none;
     -webkit-appearance:none;
     color:#222;
-    font-size:11px;
+    font-size:10.5px;
     font-weight:700;
-    height:28px;
-    min-height:28px;
-    line-height:28px;
+    height:25px;
+    min-height:25px;
+    line-height:25px;
     padding:0 3px;
     vertical-align:middle;
     text-align:center;
@@ -344,13 +332,18 @@ dialog h3{margin:0 0 8px}
   .composition-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px;margin-top:2px}
   .composition-options label{display:flex;align-items:center;gap:8px;min-height:34px;color:#536477;font-size:13px;letter-spacing:0}
   .composition-options input{width:17px;height:17px;accent-color:#405875;flex:0 0 auto}
+  .composition-mic-label{grid-column:1/-1}
   .role-day-note{font-size:11px;font-weight:500;color:#8290a0}
+  .meeting-days-card{grid-column:1/-1}
+  .meeting-day-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .meeting-day-fields .field{min-width:0}
+  .meeting-day-fields select{width:100%}
   .composition-hint{font-size:11px!important;flex:0 0 auto!important}
   html[data-theme="dark"] .composition-options label{color:#d2dbe6}
   html[data-theme="dark"] .role-day-note{color:#9eafc2}
   html[data-theme="dark"] .composition-options input{accent-color:#91a9c7}
 }
-@media(max-width:680px){.composition-options{grid-template-columns:1fr}}
+@media(max-width:680px){.composition-options{grid-template-columns:1fr}.meeting-day-fields{grid-template-columns:1fr}}
 
 /* Tema escuro: restrito à interface em tela; cards de escala e PDFs permanecem intactos. */
 @media screen{
@@ -374,12 +367,6 @@ dialog h3{margin:0 0 8px}
   html[data-theme="dark"] .setting-card p{color:#b9c5d3}
   html[data-theme="dark"] .setting-card.danger-card{background:#30272e;border-color:#70454e}
   html[data-theme="dark"] .person-name{color:#edf2f7}
-  html[data-theme="dark"] .permission-tag.pres{background:#2d4056;border-color:#496786;color:#d7e7f8}
-  html[data-theme="dark"] .permission-tag.reader{background:#294438;border-color:#4e7658;color:#d9f0df}
-  html[data-theme="dark"] .permission-tag.ind{background:#4b4029;border-color:#8a7139;color:#f6e9c4}
-  html[data-theme="dark"] .permission-tag.av{background:#4c3032;border-color:#965653;color:#f7d9d7}
-  html[data-theme="dark"] .permission-tag.mic{background:#4a382b;border-color:#94633d;color:#f5dfca}
-  html[data-theme="dark"] .permission-tag.aux{background:#3e3450;border-color:#705b91;color:#e9ddfa}
   html[data-theme="dark"] .field select,html[data-theme="dark"] input[type="text"],html[data-theme="dark"] .search-wrap input{background:#182230;border-color:#4a5b70;color:#edf2f7}
   html[data-theme="dark"] .search-wrap input::placeholder,html[data-theme="dark"] input::placeholder{color:#8999ad}
   html[data-theme="dark"] .clear-search{background:#39495d;color:#edf2f7}
@@ -405,9 +392,13 @@ dialog h3{margin:0 0 8px}
   html[data-theme="dark"] .week h2{color:#edf2f7}
   html[data-theme="dark"] .week .meeting{background:#202b39;border-color:#60748a}
   html[data-theme="dark"] .week .meeting.wed,
-  html[data-theme="dark"] .week .meeting.wed td{border-color:#718ba8}
+  html[data-theme="dark"] .week .meeting.midweek,
+  html[data-theme="dark"] .week .meeting.wed td,
+  html[data-theme="dark"] .week .meeting.midweek td{border-color:#718ba8}
   html[data-theme="dark"] .week .meeting.sat,
-  html[data-theme="dark"] .week .meeting.sat td{border-color:#72988a}
+  html[data-theme="dark"] .week .meeting.weekend,
+  html[data-theme="dark"] .week .meeting.sat td,
+  html[data-theme="dark"] .week .meeting.weekend td{border-color:#72988a}
   html[data-theme="dark"] .week .meeting-title{color:#f5f8fc}
   html[data-theme="dark"] .week tbody tr:nth-child(odd){background:#263547}
   html[data-theme="dark"] .week tbody tr:nth-child(even){background:#2d3d50}
@@ -509,20 +500,26 @@ dialog h3{margin:0 0 8px}
   <main id="settingsView" class="hidden">
     <section class="panel">
       <h2 class="section-title">Configurações</h2>
-      <p class="note">Faça uma cópia de segurança para levar seus participantes, permissões, configurações e escalas para outro aparelho.</p>
       <div class="settings-grid">
         <article class="setting-card composition-card">
           <h3>Composição da escala</h3>
           <p>Ative as funções que deseja incluir nas tabelas. As escolhas ficam salvas neste dispositivo e também são incluídas no backup.</p>
           <div class="permission-options composition-options" id="compositionOptions">
-            <label><input type="checkbox" data-config-role="pres"> Presidente da Reunião <span class="role-day-note">(sábado)</span></label>
-            <label><input type="checkbox" data-config-role="reader"> Leitor da Sentinela <span class="role-day-note">(sábado)</span></label>
+            <label><input type="checkbox" data-config-role="pres"> Presidente da Reunião <span class="role-day-note">(fim de semana)</span></label>
+            <label><input type="checkbox" data-config-role="reader"> Leitor da Sentinela <span class="role-day-note">(fim de semana)</span></label>
             <label><input type="checkbox" data-config-role="ind"> Indicadores</label>
             <label><input type="checkbox" data-config-role="av"> Áudio e Vídeo</label>
-            <label><input type="checkbox" data-config-role="mic"> Microfones Volantes</label>
-            <label><input type="checkbox" data-config-role="aux"> Auxiliar de Palco <span class="role-day-note">(depende de Microfones Volantes)</span></label>
+            <label class="composition-mic-label"><input type="checkbox" data-config-role="mic"> Microfones Volantes</label>
           </div>
           <p class="composition-hint" id="compositionHint">Todas as funções começam ativadas. Desative somente as que não deseja utilizar.</p>
+        </article>
+        <article class="setting-card meeting-days-card">
+          <h3>Dias das reuniões</h3>
+          <p>Defina em quais dias acontecem as reuniões de meio e fim de semana.</p>
+          <div class="meeting-day-fields">
+            <div class="field"><label for="midweekDaySelect">REUNIÃO DE MEIO DE SEMANA</label><select id="midweekDaySelect"></select></div>
+            <div class="field"><label for="weekendDaySelect">REUNIÃO DO FIM DE SEMANA</label><select id="weekendDaySelect"></select></div>
+          </div>
         </article>
         <article class="setting-card">
           <h3>Aparência</h3>
@@ -532,20 +529,21 @@ dialog h3{margin:0 0 8px}
             <button class="secondary theme-choice" id="darkThemeBtn" type="button" aria-pressed="false">☾ Modo escuro</button>
           </div>
         </article>
+        <article class="setting-card backup-card">
+          <h3>Fazer backup</h3>
+          <p>Faça uma cópia de segurança para levar seus participantes, permissões, configurações e escalas para outro aparelho.</p>
+          <button class="primary" id="exportBackupBtn">FAZER BACKUP</button>
+        </article>
         <article class="setting-card">
-          <h3>Backup e restauração</h3>
-          <p>Faça uma cópia de segurança para levar seus participantes, permissões, configurações e escalas para outro aparelho, ou recupere esses dados usando um backup anterior.</p>
-          <div class="action-buttons">
-            <button class="primary" id="exportBackupBtn">FAZER BACKUP</button>
-            <button class="secondary" id="importBackupBtn">IMPORTAR BACKUP</button>
-          </div>
+          <h3>Importar backup</h3>
+          <p>Recupera os dados de um backup. Os dados atuais serão substituídos pelo conteúdo do arquivo.</p>
+          <button class="secondary" id="importBackupBtn">IMPORTAR BACKUP</button>
           <input id="backupFileInput" type="file" accept=".json,application/json" class="hidden">
         </article>
         <article class="setting-card">
           <h3>Informações do sistema</h3>
-          <p>Versão instalada: <strong id="appVersion">1.0.0</strong></p>
+          <p>Versão instalada: <strong id="appVersion">1.0.1</strong></p>
           <p>Último backup: <strong id="lastBackupDate">Ainda não realizado</strong></p>
-          <p class="backup-freshness" id="backupFreshness" role="status" aria-live="polite">Ainda não há backup registrado neste dispositivo.</p>
         </article>
         <article class="setting-card danger-card">
           <h3>Apagar todos os dados</h3>
@@ -553,7 +551,6 @@ dialog h3{margin:0 0 8px}
           <button class="danger" id="deleteAllDataBtn">APAGAR TODOS OS DADOS</button>
         </article>
       </div>
-      <p class="hint">Dica: exporte um backup antes de trocar de aparelho ou apagar os dados.</p>
       <p class="status" id="settingsStatus" aria-live="polite"></p>
     </section>
   </main>
@@ -627,14 +624,16 @@ dialog h3{margin:0 0 8px}
 <script>
 (() => {
   const KEY='designacoesMecanicas_v2_instalacao_limpa';
-  const APP_VERSION='1.1.0';
+  const APP_VERSION='1.0.1';
   const $=id=>document.getElementById(id);
   const THEME_KEY='designaMatrix_theme';
   const ROLE_ORDER=['pres','reader','ind','av','mic','aux'];
   const ROLE_LABELS={pres:'Presidente da Reunião',reader:'Leitor da Sentinela',ind:'Indicadores',av:'Áudio e Vídeo',mic:'Microfones Volantes',aux:'Auxiliar de Palco'};
   const DEFAULT_ENABLED={pres:true,reader:true,ind:true,av:true,mic:true,aux:true};
   const ROLE_COUNTS={pres:1,reader:1,ind:2,av:1,mic:2,aux:1};
-  const SATURDAY_ONLY=['pres','reader'];
+  const WEEKEND_ONLY=['pres','reader'];
+  const DAY_NAMES=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+  const DEFAULT_MEETING_DAYS={midweek:3,weekend:6};
   function applyTheme(theme,persist=true){
     const selected=theme==='dark'?'dark':'light';
     document.documentElement.dataset.theme=selected;
@@ -644,7 +643,7 @@ dialog h3{margin:0 0 8px}
     $('darkThemeBtn')?.setAttribute('aria-pressed',String(selected==='dark'));
     if(persist){try{localStorage.setItem(THEME_KEY,selected);}catch(e){}}
   }
-  let data=load(), editId=null, editOriginal=null, pendingKey=null, pendingDeleteId=null;
+  let data=load(), editId=null, pendingKey=null, pendingDeleteId=null;
 
   function load(){
     try{
@@ -653,7 +652,14 @@ dialog h3{margin:0 0 8px}
         const people=d.people.map(p=>({...p,roles:[...new Set((Array.isArray(p.roles)?p.roles:[]).filter(role=>ROLE_ORDER.includes(role)))]}));
         const enabledRoles={...DEFAULT_ENABLED,...(d.enabledRoles&&typeof d.enabledRoles==='object'?d.enabledRoles:{})};
         ROLE_ORDER.forEach(role=>enabledRoles[role]=enabledRoles[role]!==false);
-        if(!enabledRoles.mic)enabledRoles.aux=false;
+        enabledRoles.aux=enabledRoles.mic;
+        const hasMeetingDays=d.meetingDays&&typeof d.meetingDays==='object';
+        const meetingDays=hasMeetingDays
+          ?{midweek:d.meetingDays.midweek??null,weekend:d.meetingDays.weekend??null}
+          :{...DEFAULT_MEETING_DAYS};
+        ['midweek','weekend'].forEach(type=>{
+          if(meetingDays[type]!==null&&(!Number.isInteger(meetingDays[type])||meetingDays[type]<0||meetingDays[type]>6))meetingDays[type]=null;
+        });
         Object.values(d.schedules).forEach(schedule=>(schedule.weeks||[]).forEach(week=>(week.meetings||[]).forEach(meeting=>{
           meeting.pres=typeof meeting.pres==='string'?meeting.pres:'';
           meeting.reader=typeof meeting.reader==='string'?meeting.reader:'';
@@ -662,26 +668,49 @@ dialog h3{margin:0 0 8px}
           meeting.av=typeof meeting.av==='string'?meeting.av:'';
           meeting.aux=typeof meeting.aux==='string'?meeting.aux:'';
         })));
-        return {...d,people,schedules:d.schedules,enabledRoles,lastBackupAt:d.lastBackupAt||null,updatedAt:d.updatedAt||d.lastBackupAt||null};
+        const normalized={...d,people,schedules:d.schedules,enabledRoles,meetingDays,lastBackupAt:d.lastBackupAt||null};
+        Object.values(normalized.schedules).forEach(schedule=>updateScheduleMeetingDates(schedule,meetingDays));
+        return normalized;
       }
     }catch(e){}
     // Uma instalação nova começa vazia, com todas as funções ativadas.
-    return {people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},lastBackupAt:null,updatedAt:null};
+    return {people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},meetingDays:{midweek:null,weekend:null},lastBackupAt:null};
   }
-  function save(markChanged=true){
-    if(markChanged)data.updatedAt=new Date().toISOString();
-    localStorage.setItem(KEY,JSON.stringify(data));
-    renderBackupFreshness();
+  function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+  function isEnabled(role){return role==='aux'?isEnabled('mic'):data.enabledRoles?.[role]!==false;}
+  function enabledForMeeting(role,meetingIndex){return isEnabled(role)&&(!WEEKEND_ONLY.includes(role)||meetingIndex===1);}
+  function weekdayOffset(day){return (day+6)%7;}
+  function meetingDateForWeek(start,day){const date=new Date(start+'T12:00:00');date.setDate(date.getDate()+weekdayOffset(day));return dateKey(date);}
+  function updateScheduleMeetingDates(schedule,days=data.meetingDays){
+    if(!Number.isInteger(days?.midweek)||!Number.isInteger(days?.weekend))return;
+    (schedule.weeks||[]).forEach(week=>{
+      if(!Array.isArray(week.meetings))return;
+      if(week.meetings[0])week.meetings[0].date=meetingDateForWeek(week.start,days.midweek);
+      if(week.meetings[1])week.meetings[1].date=meetingDateForWeek(week.start,days.weekend);
+    });
   }
-  function isEnabled(role){return data.enabledRoles?.[role]!==false;}
-  function enabledForMeeting(role,meetingIndex){return isEnabled(role)&&(!SATURDAY_ONLY.includes(role)||meetingIndex===1);}
+  function meetingName(type){return DAY_NAMES[data.meetingDays[type]];}
+  function renderMeetingDayOptions(){
+    const options='<option value="" disabled>Selecione o dia</option>'+DAY_NAMES.map((name,index)=>`<option value="${index}">${name}</option>`).join('');
+    $('midweekDaySelect').innerHTML=options;$('weekendDaySelect').innerHTML=options;
+    $('midweekDaySelect').value=Number.isInteger(data.meetingDays.midweek)?String(data.meetingDays.midweek):'';
+    $('weekendDaySelect').value=Number.isInteger(data.meetingDays.weekend)?String(data.meetingDays.weekend):'';
+  }
+  function changeMeetingDay(type,value){
+    const day=Number(value),other=type==='midweek'?'weekend':'midweek';
+    if(!value||!Number.isInteger(day)||day<0||day>6){renderMeetingDayOptions();return;}
+    if(day===data.meetingDays[other]){alert('As duas reuniões precisam acontecer em dias diferentes.');renderMeetingDayOptions();return;}
+    data.meetingDays[type]=day;
+    if(Number.isInteger(data.meetingDays.midweek)&&Number.isInteger(data.meetingDays.weekend)){
+      Object.values(data.schedules).forEach(schedule=>updateScheduleMeetingDates(schedule));
+    }
+    save();renderMeetingDayOptions();renderScale();updateGenerateButton();
+  }
   function roleLabel(role){return ROLE_LABELS[role]||role;}
   function renderComposition(){
     document.querySelectorAll('[data-config-role]').forEach(input=>{input.checked=isEnabled(input.dataset.configRole);});
-    const auxToggle=document.querySelector('[data-config-role="aux"]');
-    if(auxToggle){auxToggle.disabled=!isEnabled('mic');auxToggle.closest('label').title=isEnabled('mic')?'':'Ative Microfones Volantes para utilizar Auxiliar de Palco.';}
     const hint=$('compositionHint');
-    if(hint)hint.textContent=isEnabled('aux')?'O Auxiliar de Palco será sempre uma das duas pessoas de Microfones Volantes.':'As funções desativadas não aparecem na tabela nem no PDF; suas permissões continuam salvas.';
+    if(hint)hint.textContent='As funções desativadas não aparecem na tabela nem no PDF; as permissões dos participantes continuam salvas. O Auxiliar de Palco acompanha automaticamente Microfones Volantes.';
   }
   function renderPermissionControls(){
     document.querySelectorAll('[data-permission-role]').forEach(label=>label.classList.toggle('hidden',!isEnabled(label.dataset.permissionRole)));
@@ -689,16 +718,11 @@ dialog h3{margin:0 0 8px}
   document.querySelectorAll('[data-config-role]').forEach(input=>input.addEventListener('change',()=>{
     const role=input.dataset.configRole;
     data.enabledRoles[role]=input.checked;
-    if(role==='aux'&&input.checked){
-      Object.values(data.schedules).forEach(schedule=>(schedule.weeks||[]).forEach(week=>(week.meetings||[]).forEach(meeting=>{
-        const valid=Array.isArray(meeting.mic)?meeting.mic.filter(id=>data.people.find(person=>person.id===id)?.roles.includes('aux')):[];
-        if(!valid.includes(meeting.aux))meeting.aux='';
-      })));
-    }
-    if(role==='mic'&&!input.checked)data.enabledRoles.aux=false;
-    if(role==='mic'&&input.checked===false){const aux=document.querySelector('[data-config-role="aux"]');if(aux)aux.checked=false;}
+    if(role==='mic')data.enabledRoles.aux=input.checked;
     save();renderComposition();renderPermissionControls();renderPeople();renderScale();updateGenerateButton();
   }));
+  $('midweekDaySelect').addEventListener('change',e=>changeMeetingDay('midweek',e.target.value));
+  $('weekendDaySelect').addEventListener('change',e=>changeMeetingDay('weekend',e.target.value));
   let pendingBackupData=null;
 
   function setSettingsStatus(message){
@@ -707,32 +731,17 @@ dialog h3{margin:0 0 8px}
   $('lightThemeBtn').onclick=()=>applyTheme('light');
   $('darkThemeBtn').onclick=()=>applyTheme('dark');
   applyTheme(document.documentElement.dataset.theme||'light',false);
-  function renderBackupFreshness(){
-    const status=$('backupFreshness');
-    if(!status)return;
-    const hasChanges=Boolean(data.updatedAt&&(!data.lastBackupAt||new Date(data.updatedAt)>new Date(data.lastBackupAt)));
-    status.classList.toggle('is-dirty',hasChanges);
-    if(hasChanges){
-      status.textContent=data.lastBackupAt?'Há alterações desde o último backup. Faça um novo backup para manter seus dados protegidos.':'Ainda não foi feito backup dos dados deste dispositivo. Faça um backup para evitar perdas.';
-    }else if(data.lastBackupAt){
-      status.textContent='Seus dados estão iguais ao último backup registrado.';
-    }else{
-      status.textContent='Ainda não há backup registrado neste dispositivo.';
-    }
-  }
   function renderSystemInfo(){
     $('appVersion').textContent=APP_VERSION;
     const value=data.lastBackupAt;
-    if(!value){$('lastBackupDate').textContent='Ainda não realizado';renderBackupFreshness();return;}
+    if(!value){$('lastBackupDate').textContent='Ainda não realizado';return;}
     const date=new Date(value);
     $('lastBackupDate').textContent=Number.isNaN(date.getTime())?'Data indisponível':date.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
-    renderBackupFreshness();
   }
   function normalizeName(value){return String(value).trim().normalize('NFC').toLocaleLowerCase('pt-BR');}
   function exportBackup(){
     data.lastBackupAt=new Date().toISOString();
-    data.updatedAt=data.lastBackupAt;
-    save(false);
+    save();
     renderSystemInfo();
     const backup={
       app:'Designa+',
@@ -742,6 +751,7 @@ dialog h3{margin:0 0 8px}
         people:data.people,
         schedules:data.schedules,
         enabledRoles:data.enabledRoles,
+        meetingDays:data.meetingDays,
         lastBackupAt:data.lastBackupAt
       }
     };
@@ -796,13 +806,22 @@ dialog h3{margin:0 0 8px}
     }
     const enabledRoles={...DEFAULT_ENABLED,...(value.data.enabledRoles&&typeof value.data.enabledRoles==='object'?value.data.enabledRoles:{})};
     ROLE_ORDER.forEach(role=>enabledRoles[role]=enabledRoles[role]!==false);
-    if(!enabledRoles.mic)enabledRoles.aux=false;
+    enabledRoles.aux=enabledRoles.mic;
+    const hasMeetingDays=value.data.meetingDays&&typeof value.data.meetingDays==='object';
+    const meetingDays=hasMeetingDays
+      ?{midweek:value.data.meetingDays.midweek??null,weekend:value.data.meetingDays.weekend??null}
+      :{...DEFAULT_MEETING_DAYS};
+    ['midweek','weekend'].forEach(type=>{
+      if(meetingDays[type]!==null&&(!Number.isInteger(meetingDays[type])||meetingDays[type]<0||meetingDays[type]>6))meetingDays[type]=null;
+    });
+    const schedules=value.data.schedules;
+    Object.values(schedules).forEach(schedule=>updateScheduleMeetingDates(schedule,meetingDays));
     return {
       people:value.data.people.map(p=>({id:p.id,name:p.name,roles:[...new Set(p.roles)]})),
-      schedules:value.data.schedules,
+      schedules,
       enabledRoles,
-      lastBackupAt:value.exportedAt||value.data.lastBackupAt||null,
-      updatedAt:value.data.updatedAt||value.exportedAt||value.data.lastBackupAt||null
+      meetingDays,
+      lastBackupAt:value.exportedAt||value.data.lastBackupAt||null
     };
   }
   async function readBackupFile(file){
@@ -834,9 +853,9 @@ dialog h3{margin:0 0 8px}
     const first=monday(new Date(year,month,1)), last=new Date(year,month+1,0), weeks=[];
     for(let start=new Date(first);start<=last;start.setDate(start.getDate()+7)){
       const s=new Date(start), e=new Date(start);e.setDate(e.getDate()+6);
-      const wed=new Date(s);wed.setDate(wed.getDate()+2);
-      const sat=new Date(s);sat.setDate(sat.getDate()+5);
-      weeks.push({start:s,end:e,meetings:[{day:'QUARTA-FEIRA',date:wed,code:'wed'},{day:'SÁBADO',date:sat,code:'sat'}]});
+      const midweek=new Date(s);midweek.setDate(midweek.getDate()+weekdayOffset(data.meetingDays.midweek));
+      const weekend=new Date(s);weekend.setDate(weekend.getDate()+weekdayOffset(data.meetingDays.weekend));
+      weeks.push({start:s,end:e,meetings:[{day:meetingName('midweek').toLocaleUpperCase('pt-BR'),date:midweek,code:'midweek'},{day:meetingName('weekend').toLocaleUpperCase('pt-BR'),date:weekend,code:'weekend'}]});
     }
     return weeks;
   }
@@ -860,7 +879,7 @@ dialog h3{margin:0 0 8px}
       const used=Object.fromEntries(ROLE_ORDER.map(role=>[role,[]]));
       const outWeek={start:dateKey(week.start),end:dateKey(week.end),meetings:[]};
       for(const meeting of week.meetings){
-        const meetingIndex=meeting.code==='sat'?1:0;
+        const meetingIndex=meeting.code==='weekend'?1:0;
         const active=ROLE_ORDER.filter(role=>enabledForMeeting(role,meetingIndex));
         if(active.includes('aux')&&!active.includes('mic'))throw new Error('Auxiliar de Palco depende de Microfones Volantes. Ative Microfones Volantes em Configurações.');
         const assigned={pres:'',reader:'',ind:['',''],av:'',mic:['',''],aux:''};
@@ -888,17 +907,7 @@ dialog h3{margin:0 0 8px}
           }else{
             candidates=eligible(role).filter(person=>!used[role].includes(person.id)).map(person=>({ids:[person.id],value:{[role]:person.id},score:counts[role][person.id]+(previous[role].includes(person.id)?100:0)}));
           }
-          if(!candidates.length){
-            const authorized=eligible(role).length;
-            const required=ROLE_COUNTS[role]||1;
-            if(role==='mic'&&active.includes('aux')){
-              const auxAuthorized=eligible('mic').filter(person=>person.roles.includes('aux')).length;
-              if(authorized<2)throw new Error(`Não foi possível gerar a escala: Microfones Volantes precisa de 2 participantes, mas há apenas ${authorized} com essa permissão. Cadastre ou autorize mais participantes.`);
-              if(auxAuthorized===0)throw new Error('Não foi possível gerar a escala: Auxiliar de Palco precisa ser uma das duas pessoas de Microfones Volantes. Nenhum participante autorizado para Microfones Volantes também tem permissão de Auxiliar de Palco.');
-            }
-            if(authorized<required)throw new Error(`Não foi possível gerar a escala: ${roleLabel(role)} precisa de ${required} ${required===1?'participante':'participantes'}, mas há apenas ${authorized} com essa permissão. Confira o cadastro e as permissões.`);
-            throw new Error(`Não foi possível designar ${roleLabel(role)} sem repetir participantes em funções incompatíveis. Confira as demais funções ativas e as permissões cadastradas.`);
-          }
+          if(!candidates.length)throw new Error(`Não há participantes suficientes e autorizados para ${roleLabel(role)}. Confira as permissões e a composição da escala.`);
           groups.push({role,candidates});
         }
         groups.sort((a,b)=>a.candidates.length-b.candidates.length);
@@ -967,12 +976,18 @@ dialog h3{margin:0 0 8px}
     $('clearBtn').disabled=!s;
     updateGenerateButton();
     if(!s){$('scaleOutput').innerHTML='<div class="empty">Escolha o mês e clique em <b>Gerar designações</b> para montar a escala.</div>';return;}
+    if(!Number.isInteger(data.meetingDays.midweek)||!Number.isInteger(data.meetingDays.weekend)){
+      $('scaleOutput').innerHTML='<div class="empty">Selecione os dias das duas reuniões em <b>Configurações</b> para visualizar ou gerar a escala.</div>';
+      return;
+    }
+    updateScheduleMeetingDates(s);
     const totalWeeks=s.weeks.length;
+    const activeFunctionCount=ROLE_ORDER.filter(isEnabled).length;
+    const weeksPerPage=activeFunctionCount<=4?3:2;
     $('scaleOutput').innerHTML=s.weeks.map((week,weekIndex)=>{
       const start=new Date(week.start+'T12:00:00'),end=new Date(week.end+'T12:00:00');
       const color=['blue','green','peach'][weekIndex%3];
-      const weeksPerPage=ROLE_ORDER.filter(isEnabled).length>4?2:3;
-      const breakClass=((weekIndex+1)%weeksPerPage===0&&weekIndex<totalWeeks-1)?` page-break-after-${weeksPerPage}`:'';
+      const breakClass=((weekIndex+1)%weeksPerPage===0&&weekIndex<totalWeeks-1)?' page-break-after':'';
       const title=start.getMonth()===end.getMonth()&&start.getFullYear()===end.getFullYear()
         ?`SEMANA DE ${start.getDate()}–${end.getDate()} DE ${months[end.getMonth()].toUpperCase()}`
         :`SEMANA DE ${start.getDate()} DE ${months[start.getMonth()].toUpperCase()}–${end.getDate()} DE ${months[end.getMonth()].toUpperCase()}`;
@@ -980,9 +995,12 @@ dialog h3{margin:0 0 8px}
         <h2>${title}</h2>
         <div class="meetings">${week.meetings.map((meeting,meetingIndex)=>{
           const date=new Date(meeting.date+'T12:00:00');
-          const day=meetingIndex===0?'REUNIÃO DE QUARTA-FEIRA':'REUNIÃO DE SÁBADO';
-          const rows=ROLE_ORDER.filter(role=>enabledForMeeting(role,meetingIndex)).map(role=>assignmentRow(role,weekIndex,meetingIndex,meeting)).join('');
-          return `<section class="meeting ${meetingIndex===0?'wed':'sat'}">
+          const type=meetingIndex===0?'midweek':'weekend';
+          const day=`REUNIÃO DE ${meetingName(type).toLocaleUpperCase('pt-BR')}`;
+          const visibleRoles=ROLE_ORDER.filter(role=>enabledForMeeting(role,meetingIndex));
+          if(!visibleRoles.length)return '';
+          const rows=visibleRoles.map(role=>assignmentRow(role,weekIndex,meetingIndex,meeting)).join('');
+          return `<section class="meeting ${type}">
             <div class="meeting-title">${day}<span class="meeting-date"> · ${fmt(date)}</span></div>
             <table><tbody>${rows}</tbody></table>
           </section>`;
@@ -993,8 +1011,13 @@ dialog h3{margin:0 0 8px}
   }
   function updateGenerateButton(){
     const any=ROLE_ORDER.some(isEnabled);
-    $('generateBtn').disabled=!any;
-    $('generateBtn').title=any?'':'Ative pelo menos uma função em Configurações para gerar a escala.';
+    const daysSelected=Number.isInteger(data.meetingDays.midweek)&&Number.isInteger(data.meetingDays.weekend);
+    $('generateBtn').disabled=!any||!daysSelected;
+    $('generateBtn').title=!any
+      ?'Ative pelo menos uma função em Configurações para gerar a escala.'
+      :!daysSelected
+        ?'Selecione os dias das duas reuniões em Configurações para gerar a escala.'
+        :'';
   }
   function otherAssignedIds(meeting,excludeRole){
     const ids=[];
@@ -1065,7 +1088,7 @@ dialog h3{margin:0 0 8px}
       const tags=p.roles.filter(isEnabled).map(role=>`<span class="permission-tag ${role}">${roleLabels[role]}</span>`).join('');
       return `<div class="person">
         <div class="person-name">${escapeHtml(p.name)}</div>
-        <div class="permissions">${tags||'<span class="permission-none">Nenhuma permissão visível na composição atual</span>'}</div>
+        <div class="permissions">${tags||'<span class="permission-none">Sem Permições</span>'}</div>
         <div class="person-actions">
           <button class="secondary small" data-edit="${p.id}" type="button">Editar</button>
           <button class="danger small" data-delete="${p.id}" type="button">Excluir</button>
@@ -1082,20 +1105,8 @@ dialog h3{margin:0 0 8px}
     const editIds={pres:'editRolePres',reader:'editRoleReader',ind:'editRoleInd',av:'editRoleAv',mic:'editRoleMic',aux:'editRoleAux'};
     ROLE_ORDER.forEach(role=>$(editIds[role]).checked=p.roles.includes(role));
     renderPermissionControls();
-    editOriginal=JSON.stringify({name:$('editName').value,roles:ROLE_ORDER.map(role=>[role,$(editIds[role]).checked])});
     $('editDialog').showModal();
   }
-  function editHasChanges(){
-    if(editOriginal===null)return false;
-    const editIds={pres:'editRolePres',reader:'editRoleReader',ind:'editRoleInd',av:'editRoleAv',mic:'editRoleMic',aux:'editRoleAux'};
-    return editOriginal!==JSON.stringify({name:$('editName').value,roles:ROLE_ORDER.map(role=>[role,$(editIds[role]).checked])});
-  }
-  function requestCloseEdit(){
-    if(editHasChanges()&&!confirm('Há alterações que ainda não foram salvas. Deseja sair sem salvar?'))return;
-    editOriginal=null;
-    $('editDialog').close();
-  }
-  $('editDialog').addEventListener('cancel',event=>{event.preventDefault();requestCloseEdit();});
   $('saveEdit').onclick=()=>{
     const p=data.people.find(x=>x.id===editId),v=$('editName').value.trim();
     if(!p)return;
@@ -1106,9 +1117,9 @@ dialog h3{margin:0 0 8px}
     const hiddenRoles=p.roles.filter(role=>!isEnabled(role));
     const visibleRoles=ROLE_ORDER.filter(role=>isEnabled(role)&&$(editIds[role]).checked);
     p.roles=[...new Set([...hiddenRoles,...visibleRoles])];
-    save();editOriginal=null;$('editDialog').close();renderPeople();renderScale();showPeopleToast('Participante atualizado com sucesso.');
+    save();$('editDialog').close();renderPeople();renderScale();showPeopleToast('Participante atualizado com sucesso.');
   };
-  $('cancelEdit').onclick=requestCloseEdit;
+  $('cancelEdit').onclick=()=>$('editDialog').close();
   function requestDeleteParticipant(id){
     const p=data.people.find(x=>x.id===id);if(!p)return;
     pendingDeleteId=id;
@@ -1124,13 +1135,12 @@ dialog h3{margin:0 0 8px}
 
   function cloneWeekForPdfUnified(week){
     const clone=week.cloneNode(true);
-    clone.classList.remove('page-break-after-2','page-break-after-3');
-    // 118 mm é a mesma largura definida em @media print.
+    clone.classList.remove('page-break-after');
     const pdfWeekBg=week.classList.contains('blue')?'#cfdbe6':week.classList.contains('green')?'#d2e2d7':'#e5d3c5';
-    clone.style.cssText='width:118mm;max-width:118mm;padding:11px 12px 12px;margin:0 auto 12px;border:0;border-radius:8px;background:'+pdfWeekBg+';break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;';
-    clone.querySelector('h2').style.cssText='font-size:12.5px;font-weight:700;text-align:center;margin:0 0 7px;letter-spacing:.35px;color:#2b343e;text-transform:uppercase;line-height:normal;';
+    clone.style.cssText='width:118mm;max-width:118mm;padding:8px 10px 9px;margin:0 auto 8mm;border:0;border-radius:8px;background:'+pdfWeekBg+';break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;';
+    clone.querySelector('h2').style.cssText='font-size:12px;font-weight:700;text-align:center;margin:0 0 6px;letter-spacing:.35px;color:#2b343e;text-transform:uppercase;line-height:normal;';
     clone.querySelectorAll('.meeting').forEach(meeting=>{
-      const isWed=meeting.classList.contains('wed');
+      const isWed=meeting.classList.contains('midweek')||meeting.classList.contains('wed');
       const border=isWed?'#3e5161':'#46564f';
       meeting.style.cssText=`background:#fff;border:1px solid ${border};border-radius:0;overflow:visible;break-inside:avoid;page-break-inside:avoid;margin:0;width:100%;`;
       const title=meeting.querySelector('.meeting-title');
@@ -1144,7 +1154,7 @@ dialog h3{margin:0 0 8px}
         td.style.borderStyle='solid';
         td.style.fontSize='11px';
         td.style.verticalAlign='middle';
-        td.style.height='28px';
+        td.style.height='25px';
         if(td.classList.contains('role')){
           td.style.width='39%';
           td.style.padding='4px 6px';
@@ -1157,23 +1167,24 @@ dialog h3{margin:0 0 8px}
       });
     });
     const meetings=clone.querySelector('.meetings');
-    if(meetings)meetings.style.cssText='display:flex;flex-direction:column;gap:8px;width:100%;';
+    if(meetings)meetings.style.cssText='display:flex;flex-direction:column;gap:6px;width:100%;';
 
     clone.querySelectorAll('select').forEach(sel=>{
       const span=document.createElement('span');
       span.textContent=sel.options[sel.selectedIndex]?.text||'—';
-      span.style.cssText='display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:700;line-height:28px;padding:0 4px;color:#222;width:100%;height:28px;min-width:0;overflow:hidden;white-space:nowrap;';
+      span.style.cssText='display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;font-weight:700;line-height:25px;padding:0 4px;color:#222;width:100%;height:25px;min-width:0;overflow:hidden;white-space:nowrap;';
       sel.replaceWith(span);
     });
 
     clone.querySelectorAll('.names').forEach(namesDiv=>{
       const isSingle=namesDiv.classList.contains('single');
       namesDiv.style.cssText=isSingle
-        ?'display:grid;grid-template-columns:1fr;width:100%;height:28px;align-items:stretch;'
-        :'display:grid;grid-template-columns:1fr 1fr;width:100%;height:28px;align-items:stretch;';
+        ?'display:grid;grid-template-columns:1fr;width:100%;height:25px;align-items:stretch;'
+        :'display:grid;grid-template-columns:1fr 1fr;width:100%;height:25px;align-items:stretch;';
       const spans=namesDiv.querySelectorAll('span');
       if(spans.length===2){
-        const rowBorder=namesDiv.closest('.meeting')?.classList.contains('sat')?'#46564f':'#3e5161';
+        const meetingElement=namesDiv.closest('.meeting');
+        const rowBorder=(meetingElement?.classList.contains('weekend')||meetingElement?.classList.contains('sat'))?'#46564f':'#3e5161';
         spans[0].style.borderRight=`1px solid ${rowBorder}`;
       }
     });
@@ -1197,6 +1208,10 @@ dialog h3{margin:0 0 8px}
   $('peopleSearch').addEventListener('input',e=>{peopleSearch=e.target.value;updateSearchClearButton();renderPeople();});
   $('clearPeopleSearch').onclick=()=>{$('peopleSearch').value='';peopleSearch='';updateSearchClearButton();renderPeople();$('peopleSearch').focus();};
   function requestGenerate(){
+    if(!Number.isInteger(data.meetingDays.midweek)||!Number.isInteger(data.meetingDays.weekend)){
+      alert('Selecione os dias das reuniões de meio e fim de semana em Configurações antes de gerar a escala.');
+      return;
+    }
     if(!ROLE_ORDER.some(isEnabled)){alert('Ative pelo menos uma função em Configurações antes de gerar a escala.');return;}
     pendingKey=key();
     if(data.schedules[pendingKey])$('confirmDialog').showModal();else doGenerate();
@@ -1227,7 +1242,7 @@ dialog h3{margin:0 0 8px}
     const title=`DESIGNAÇÕES MECÂNICAS - ${months[s.month].toLocaleUpperCase('pt-BR')}`;
     const heading=$('printHeaderTitle');
     heading.textContent=title;
-    heading.style.setProperty('font-size',window.matchMedia('(max-width:680px)').matches?'20pt':'17pt','important');
+    heading.style.setProperty('font-size','17pt','important');
     $('printHeaderPeriod').textContent='';
   }
   $('printBtn').onclick=()=>{
@@ -1244,22 +1259,21 @@ dialog h3{margin:0 0 8px}
     const {jsPDF}=window.jspdf;
     const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
     const sourceWeeks=[...$('scaleOutput').querySelectorAll('.week')];
-    const pageWidth=210,pageHeight=297,topMargin=6,bottomMargin=6;
-    const cardWidth=118;
-    const cardLeft=(pageWidth-cardWidth)/2;
+    const pageWidth=210,pageHeight=297,sideMargin=8,topMargin=6,bottomMargin=6;
+    const contentWidth=pageWidth-sideMargin*2;
     const contentHeight=pageHeight-topMargin-bottomMargin;
-    const weeksPerPage=ROLE_ORDER.filter(isEnabled).length>4?2:3;
+    const activeFunctionCount=ROLE_ORDER.filter(isEnabled).length;
+    const weeksPerPage=activeFunctionCount<=4?3:2;
 
     for(let start=0;start<sourceWeeks.length;start+=weeksPerPage){
       const wrapper=document.createElement('div');
-      wrapper.style.cssText=`position:fixed;left:-12000px;top:0;width:${cardWidth}mm;padding:0;margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;`; 
+      wrapper.style.cssText=`position:fixed;left:-12000px;top:0;width:${contentWidth}mm;padding:0;margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;`;
       if(start===0){
         const header=document.createElement('div');
         header.style.cssText='display:block;text-align:center;margin:0 auto 6mm;width:max-content;max-width:none;color:#222;';
         const h=document.createElement('h1');
         h.textContent=`DESIGNAÇÕES MECÂNICAS - ${months[s.month].toLocaleUpperCase('pt-BR')}`;
-        const mobilePdf=window.matchMedia('(max-width:680px)').matches;
-        h.style.cssText=`font-family:Arial,Helvetica,sans-serif;font-size:${mobilePdf?'20pt':'17pt'};line-height:normal;white-space:nowrap;width:max-content;max-width:none;margin:0 0 2mm;font-weight:700;text-align:center;`;
+        h.style.cssText='font-family:Arial,Helvetica,sans-serif;font-size:17pt;line-height:normal;white-space:nowrap;width:max-content;max-width:none;margin:0 0 2mm;font-weight:700;text-align:center;';
         const period=document.createElement('p');
         period.textContent='';
         period.style.cssText='display:none;font-family:Arial,Helvetica,sans-serif;font-size:11pt;line-height:normal;margin:0;font-weight:700;text-transform:uppercase;';
@@ -1284,14 +1298,13 @@ dialog h3{margin:0 0 8px}
           scrollX:0,
           scrollY:0
         });
-        const imageHeight=canvas.height*cardWidth/canvas.width;
-        // Não reduzir a página inteira automaticamente: isso alteraria a largura de 118 mm.
-        if(imageHeight>contentHeight+0.5){
-          throw new Error(`As três semanas não couberam em uma folha A4 sem alterar o tamanho dos cards (altura calculada: ${imageHeight.toFixed(1)} mm).`);
-        }
+        const imageHeight=canvas.height*contentWidth/canvas.width;
         const img=canvas.toDataURL('image/jpeg',0.94);
         if(start>0)pdf.addPage();
-        pdf.addImage(img,'JPEG',cardLeft,topMargin,cardWidth,imageHeight,undefined,'FAST');
+        const fitScale=Math.min(1,contentHeight/imageHeight);
+        const finalWidth=contentWidth*fitScale;
+        const finalHeight=imageHeight*fitScale;
+        pdf.addImage(img,'JPEG',sideMargin+(contentWidth-finalWidth)/2,topMargin,finalWidth,finalHeight,undefined,'FAST');
       }finally{
         wrapper.remove();
       }
@@ -1317,9 +1330,10 @@ dialog h3{margin:0 0 8px}
     if(!pendingBackupData)return;
     data=pendingBackupData;
     pendingBackupData=null;
-    save(false);
+    save();
     $('importBackupDialog').close();
     renderComposition();
+    renderMeetingDayOptions();
     renderPermissionControls();
     renderPeople();
     renderScale();
@@ -1331,10 +1345,11 @@ dialog h3{margin:0 0 8px}
   $('deleteAllDataBtn').onclick=()=>$('deleteAllDataDialog').showModal();
   $('cancelDeleteAllData').onclick=()=>$('deleteAllDataDialog').close();
   $('confirmDeleteAllData').onclick=()=>{
-    data={people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},lastBackupAt:null,updatedAt:null};
+    data={people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},meetingDays:{midweek:null,weekend:null},lastBackupAt:null};
     save();
     $('deleteAllDataDialog').close();
     renderComposition();
+    renderMeetingDayOptions();
     renderPermissionControls();
     renderPeople();
     renderScale();
@@ -1360,7 +1375,7 @@ dialog h3{margin:0 0 8px}
   $('backTopBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
   window.addEventListener('scroll',()=>$('backTopBtn').classList.toggle('visible',window.scrollY>420),{passive:true});
   $('monthSelect').onchange=renderScale;$('yearSelect').onchange=renderScale;
-  initDates();renderComposition();renderPermissionControls();renderPeople();renderScale();renderSystemInfo();updateGenerateButton();
+  initDates();renderComposition();renderMeetingDayOptions();renderPermissionControls();renderPeople();renderScale();renderSystemInfo();updateGenerateButton();
 })();
 </script>
 </body>
