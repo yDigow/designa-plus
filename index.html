@@ -190,7 +190,9 @@ dialog h3{margin:0 0 8px}
   @page{size:A4 portrait;margin:6mm 8mm}
   body{background:#fff;color:#222;font-family:Arial,Helvetica,sans-serif}
   .app{max-width:none;width:100%;padding:0;margin:0}
-  .topbar,.tabs,.controls-panel,.status,.no-print,#participantsView{display:none!important}
+  .topbar,.tabs,.controls-panel,.status,.no-print,#participantsView,#settingsView{display:none!important}
+  .views-viewport{height:auto!important;overflow:visible!important}
+  .views-track{display:block!important;transform:none!important;transition:none!important}
   #scaleView{display:block!important;width:100%}
   .print-header{display:block!important;text-align:center;margin:0 auto 6mm;width:max-content;max-width:none;color:#222}
   .print-header h1{font-size:17pt!important;line-height:normal;white-space:nowrap;width:max-content;max-width:none;margin:0 0 2mm;font-weight:700}
@@ -342,6 +344,7 @@ dialog h3{margin:0 0 8px}
   .composition-options input{width:17px;height:17px;accent-color:#405875;flex:0 0 auto}
   .composition-mic-label{grid-column:1/-1}
   .role-day-note{font-size:11px;font-weight:500;color:#8290a0}
+  .composition-options label:has(input:disabled){opacity:.55}
   .meeting-days-card{grid-column:1/-1}
   .meeting-day-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .meeting-day-fields .field{min-width:0}
@@ -519,7 +522,7 @@ dialog h3{margin:0 0 8px}
             <label><input type="checkbox" data-config-role="ind"> Indicadores</label>
             <label><input type="checkbox" data-config-role="av"> Áudio e Vídeo</label>
             <label class="composition-mic-label"><input type="checkbox" data-config-role="mic"> Microfones Volantes</label>
-            <label><input type="checkbox" data-config-role="aux"> Auxiliar de Palco</label>
+            <label><input type="checkbox" data-config-role="aux"> Auxiliar de Palco <span class="role-day-note">(requer microfone)</span></label>
           </div>
           <p class="composition-hint" id="compositionHint">Todas as funções começam ativadas. Desative somente as que não deseja utilizar.</p>
           <div class="weekly-unification-option" style="margin-top:12px;padding-top:12px;border-top:1px solid #dce2e7">
@@ -664,9 +667,10 @@ dialog h3{margin:0 0 8px}
     try{
       const d=JSON.parse(localStorage.getItem(KEY));
       if(d&&Array.isArray(d.people)&&d.schedules&&typeof d.schedules==='object'){
-        const people=d.people.map(p=>({...p,roles:[...new Set((Array.isArray(p.roles)?p.roles:[]).filter(role=>ROLE_ORDER.includes(role)))]}));
+        const people=d.people.map(p=>({...p,roles:fixRoleDeps([...new Set((Array.isArray(p.roles)?p.roles:[]).filter(role=>ROLE_ORDER.includes(role)))])}));
         const enabledRoles={...DEFAULT_ENABLED,...(d.enabledRoles&&typeof d.enabledRoles==='object'?d.enabledRoles:{})};
         ROLE_ORDER.forEach(role=>enabledRoles[role]=enabledRoles[role]!==false);
+        if(!enabledRoles.mic)enabledRoles.aux=false;
         const hasMeetingDays=d.meetingDays&&typeof d.meetingDays==='object';
         const meetingDays=hasMeetingDays
           ?{midweek:d.meetingDays.midweek??null,weekend:d.meetingDays.weekend??null}
@@ -682,15 +686,24 @@ dialog h3{margin:0 0 8px}
           meeting.av=typeof meeting.av==='string'?meeting.av:'';
           meeting.aux=typeof meeting.aux==='string'?meeting.aux:'';
         })));
-        const normalized={...d,people,schedules:d.schedules,enabledRoles,meetingDays,weeklyUnification:d.weeklyUnification===true,lastBackupAt:d.lastBackupAt||null};
+        const normalized={...d,people,schedules:d.schedules,enabledRoles,meetingDays,weeklyUnification:d.weeklyUnification===true,deletedPeople:cleanDeleted(d.deletedPeople),lastBackupAt:d.lastBackupAt||null};
         Object.values(normalized.schedules).forEach(schedule=>updateScheduleMeetingDates(schedule,meetingDays));
         return normalized;
       }
     }catch(e){}
     // Uma instalação nova começa vazia, com todas as funções ativadas.
-    return {people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},meetingDays:{midweek:null,weekend:null},weeklyUnification:false,lastBackupAt:null};
+    return {people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},meetingDays:{midweek:null,weekend:null},weeklyUnification:false,deletedPeople:{},lastBackupAt:null};
   }
-  function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+  let saveWarned=false;
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify(data));saveWarned=false;return true;}
+    catch(e){
+      if(!saveWarned){saveWarned=true;alert('Não foi possível salvar os dados neste aparelho. O armazenamento pode estar cheio ou bloqueado pelo navegador. Faça um backup assim que possível.');}
+      return false;
+    }
+  }
+  function fixRoleDeps(roles){return roles.includes('aux')&&!roles.includes('mic')?[...roles,'mic']:roles;}
+  function cleanDeleted(v){const out={};if(v&&typeof v==='object'&&!Array.isArray(v))Object.entries(v).forEach(([k,n])=>{if(typeof n==='string'&&n.trim())out[k]=n;});return out;}
   function isEnabled(role){return data.enabledRoles?.[role]!==false;}
   function enabledForMeeting(role,meetingIndex){return isEnabled(role)&&(!WEEKEND_ONLY.includes(role)||meetingIndex===1);}
   function weekdayOffset(day){return (day+6)%7;}
@@ -720,9 +733,11 @@ dialog h3{margin:0 0 8px}
     }
     save();renderMeetingDayOptions();renderScale();updateGenerateButton();
   }
-  function roleLabel(role){return ROLE_LABELS[role]||role;}
+  function roleLabel(role){return role==='micaux'?'Microfones Volantes (com pelo menos uma pessoa autorizada como Auxiliar de Palco)':(ROLE_LABELS[role]||role);}
   function renderComposition(){
     document.querySelectorAll('[data-config-role]').forEach(input=>{input.checked=isEnabled(input.dataset.configRole);});
+    const auxConfig=document.querySelector('[data-config-role="aux"]');
+    if(auxConfig)auxConfig.disabled=!isEnabled('mic');
     const hint=$('compositionHint');
     if(hint)hint.textContent='As funções desativadas não aparecem nas designações; as permissões dos participantes continuam salvas.';
     $('weeklyUnificationToggle').checked=data.weeklyUnification===true;
@@ -733,6 +748,7 @@ dialog h3{margin:0 0 8px}
   document.querySelectorAll('[data-config-role]').forEach(input=>input.addEventListener('change',()=>{
     const role=input.dataset.configRole;
     data.enabledRoles[role]=input.checked;
+    if(role==='mic'&&!input.checked)data.enabledRoles.aux=false;
     save();renderComposition();renderPermissionControls();renderPeople();renderScale();updateGenerateButton();
   }));
   $('weeklyUnificationToggle').addEventListener('change',e=>{data.weeklyUnification=e.target.checked;save();});
@@ -768,6 +784,7 @@ dialog h3{margin:0 0 8px}
         enabledRoles:data.enabledRoles,
         meetingDays:data.meetingDays,
         weeklyUnification:data.weeklyUnification===true,
+        deletedPeople:data.deletedPeople||{},
         lastBackupAt:data.lastBackupAt
       }
     };
@@ -822,6 +839,7 @@ dialog h3{margin:0 0 8px}
     }
     const enabledRoles={...DEFAULT_ENABLED,...(value.data.enabledRoles&&typeof value.data.enabledRoles==='object'?value.data.enabledRoles:{})};
     ROLE_ORDER.forEach(role=>enabledRoles[role]=enabledRoles[role]!==false);
+    if(!enabledRoles.mic)enabledRoles.aux=false;
     const hasMeetingDays=value.data.meetingDays&&typeof value.data.meetingDays==='object';
     const meetingDays=hasMeetingDays
       ?{midweek:value.data.meetingDays.midweek??null,weekend:value.data.meetingDays.weekend??null}
@@ -832,11 +850,12 @@ dialog h3{margin:0 0 8px}
     const schedules=value.data.schedules;
     Object.values(schedules).forEach(schedule=>updateScheduleMeetingDates(schedule,meetingDays));
     return {
-      people:value.data.people.map(p=>({id:p.id,name:p.name,roles:[...new Set(p.roles)]})),
+      people:value.data.people.map(p=>({id:p.id,name:p.name,roles:fixRoleDeps([...new Set(p.roles)])})),
       schedules,
       enabledRoles,
       meetingDays,
       weeklyUnification:value.data.weeklyUnification===true,
+      deletedPeople:cleanDeleted(value.data.deletedPeople),
       lastBackupAt:value.exportedAt||value.data.lastBackupAt||null
     };
   }
@@ -897,12 +916,21 @@ dialog h3{margin:0 0 8px}
     for(const week of weeks){
       const sharedRoles=ROLE_ORDER.filter(role=>enabledForMeeting(role,0)&&!WEEKEND_ONLY.includes(role));
       const weekendOnlyRoles=ROLE_ORDER.filter(role=>enabledForMeeting(role,1)&&WEEKEND_ONLY.includes(role));
-      const rolesToGenerate=[...sharedRoles,...weekendOnlyRoles];
+      const combo=sharedRoles.includes('mic')&&sharedRoles.includes('aux');
+      const rolesToGenerate=[...sharedRoles.filter(role=>!(combo&&(role==='mic'||role==='aux'))),...(combo?['micaux']:[]),...weekendOnlyRoles];
       const groups=[];
 
       for(const role of rolesToGenerate){
         let candidates=[];
-        if(role==='mic'||role==='ind'){
+        if(role==='micaux'){
+          combinations(eligible('mic'),2).forEach(pair=>{
+            const ids=pair.map(person=>person.id);
+            const base=ids.reduce((sum,pid)=>sum+counts.mic[pid]+(previous.mic.includes(pid)?100:0),0);
+            pair.filter(person=>person.roles.includes('aux')).forEach(auxPerson=>{
+              candidates.push({role,ids,value:{mic:ids,aux:auxPerson.id},score:base+counts.aux[auxPerson.id]+(previous.aux.includes(auxPerson.id)?100:0)});
+            });
+          });
+        }else if(role==='mic'||role==='ind'){
           candidates=combinations(eligible(role),2).map(pair=>{
             const ids=pair.map(person=>person.id);
             const score=pair.reduce((sum,person)=>sum+counts[role][person.id]+(previous[role].includes(person.id)?100:0),0);
@@ -941,7 +969,11 @@ dialog h3{margin:0 0 8px}
       const used=Object.fromEntries(ROLE_ORDER.map(role=>[role,[]]));
       chosen.forEach(candidate=>{
         const role=candidate.role;
-        if(role==='mic'||role==='ind'){
+        if(role==='micaux'){
+          assigned.mic=[...candidate.value.mic];assigned.aux=candidate.value.aux;
+          used.mic.push(...candidate.ids);used.aux.push(candidate.value.aux);
+          candidate.ids.forEach(pid=>counts.mic[pid]+=2);counts.aux[candidate.value.aux]+=2;
+        }else if(role==='mic'||role==='ind'){
           assigned[role]=[...candidate.value];
           used[role].push(...candidate.ids);
           candidate.ids.forEach(id=>counts[role][id]+=(sharedRoles.includes(role)?2:1));
@@ -978,23 +1010,24 @@ dialog h3{margin:0 0 8px}
         const meetingIndex=meeting.code==='weekend'?1:0;
         const active=ROLE_ORDER.filter(role=>enabledForMeeting(role,meetingIndex));
         const assigned={pres:'',reader:'',ind:['',''],av:'',mic:['',''],aux:''};
-        let rolesToGenerate=[...active];
+        const combo=active.includes('mic')&&active.includes('aux');
+        const rolesToGenerate=active.filter(role=>!(combo&&(role==='mic'||role==='aux')));
+        if(combo)rolesToGenerate.push('micaux');
         const forcedIds=[];
-        if(meetingIndex===1&&data.weeklyUnification&&outWeek.meetings[0]){
-          const midweek=outWeek.meetings[0];
-          for(const role of active.filter(role=>!WEEKEND_ONLY.includes(role))){
-            const value=Array.isArray(midweek[role])?[...midweek[role]]:midweek[role]||'';
-            assigned[role]=value;
-            const ids=Array.isArray(value)?value.filter(Boolean):value?[value]:[];
-            ids.forEach(id=>{used[role].push(id);forcedIds.push(id);counts[role][id]=(counts[role][id]||0)+1;});
-          }
-          rolesToGenerate=active.filter(role=>WEEKEND_ONLY.includes(role));
-        }
         if(!rolesToGenerate.length){outWeek.meetings.push({date:dateKey(meeting.date),...assigned});continue;}
         const groups=[];
         for(const role of rolesToGenerate){
           let candidates=[];
-          if(role==='mic'){
+          if(role==='micaux'){
+            const pairs=combinations(eligible('mic').filter(person=>!used.mic.includes(person.id)),2);
+            for(const pair of pairs){
+              const ids=pair.map(person=>person.id);
+              const base=ids.reduce((sum,pid)=>sum+counts.mic[pid]+(previous.mic.includes(pid)?100:0),0);
+              for(const auxPerson of pair.filter(person=>person.roles.includes('aux'))){
+                candidates.push({ids,value:{mic:ids,aux:auxPerson.id},score:base+counts.aux[auxPerson.id]+(previous.aux.includes(auxPerson.id)?100:0)});
+              }
+            }
+          }else if(role==='mic'){
             const pairs=combinations(eligible('mic').filter(person=>!used.mic.includes(person.id)),2);
             for(const pair of pairs){
               const score=pair.reduce((sum,person)=>sum+counts.mic[person.id]+(previous.mic.includes(person.id)?100:0),0);
@@ -1017,7 +1050,8 @@ dialog h3{margin:0 0 8px}
             ordered:group.candidates.map(candidate=>{
               let score=candidate.score;
               if(!usePreviousPenalty){
-                if(group.role==='mic')score=candidate.value.mic.reduce((sum,id)=>sum+counts.mic[id],0);
+                if(group.role==='micaux')score=candidate.value.mic.reduce((sum,id)=>sum+counts.mic[id],0)+counts.aux[candidate.value.aux];
+                else if(group.role==='mic')score=candidate.value.mic.reduce((sum,id)=>sum+counts.mic[id],0);
                 else score=(Array.isArray(candidate.value[group.role])?candidate.value[group.role]:[candidate.value[group.role]]).reduce((sum,id)=>sum+counts[group.role][id],0);
               }
               return {...candidate,sortScore:score+Math.random()*0.08};
@@ -1042,7 +1076,10 @@ dialog h3{margin:0 0 8px}
         if(!picked)throw new Error('Não foi possível montar esta reunião sem repetir uma pessoa em funções incompatíveis. Confira as permissões e a quantidade de participantes.');
         picked.forEach(item=>{
           Object.assign(assigned,item.value);
-          if(item.role==='mic'){
+          if(item.role==='micaux'){
+            item.value.mic.forEach(id=>{used.mic.push(id);counts.mic[id]++;});
+            used.aux.push(item.value.aux);counts.aux[item.value.aux]++;
+          }else if(item.role==='mic'){
             item.value.mic.forEach(id=>{used.mic.push(id);counts.mic[id]++;});
           }else if(item.role==='ind'){
             item.value.ind.forEach(id=>{used.ind.push(id);counts.ind[id]++;});
@@ -1057,15 +1094,29 @@ dialog h3{margin:0 0 8px}
     }
     return result;
   }
-  function optionsFor(role,selected){
-    const options=eligible(role).map(person=>`<option value="${person.id}" ${person.id===selected?'selected':''}>${escapeHtml(person.name)}</option>`).join('');
-    return `<option value="" ${selected?'':'selected'}>—</option>${options}`;
+  function personInfo(id){
+    const p=data.people.find(x=>x.id===id);
+    if(p)return {name:p.name,deleted:false};
+    const n=data.deletedPeople&&data.deletedPeople[id];
+    return n?{name:n,deleted:true}:null;
+  }
+  function optionsFor(role,selected,allowedIds){
+    let list=eligible(role);
+    if(allowedIds)list=list.filter(person=>allowedIds.includes(person.id));
+    const options=list.map(person=>`<option value="${person.id}" ${person.id===selected?'selected':''}>${escapeHtml(person.name)}</option>`).join('');
+    let current='';
+    if(selected&&!list.some(person=>person.id===selected)){
+      const info=personInfo(selected);
+      if(info)current=`<option value="${selected}" selected>${escapeHtml(info.name)}${info.deleted?' (excluído)':''}</option>`;
+    }
+    return `<option value="" ${selected?'':'selected'}>—</option>${current}${options}`;
   }
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function assignmentRow(role,weekIndex,meetingIndex,meeting){
     const multi=role==='mic'||role==='ind';
     const values=multi?(meeting[role]||['','']):[meeting[role]||''];
-    const selects=values.map((value,index)=>`<select data-week="${weekIndex}" data-meeting="${meetingIndex}" data-role="${role}" ${multi?`data-index="${index}"`:''}>${optionsFor(role,value)}</select>`).join('');
+    const allowed=(role==='aux'&&isEnabled('mic'))?(meeting.mic||[]).filter(Boolean):null;
+    const selects=values.map((value,index)=>`<select data-week="${weekIndex}" data-meeting="${meetingIndex}" data-role="${role}" ${multi?`data-index="${index}"`:''}>${optionsFor(role,value,allowed)}</select>`).join('');
     return `<tr><td class="role">${roleLabel(role).toLocaleUpperCase('pt-BR')}</td><td class="assignment-cell"><div class="names${multi?'':' single'}">${selects}</div></td></tr>`;
   }
   function renderScale(){
@@ -1120,17 +1171,22 @@ dialog h3{margin:0 0 8px}
     const ids=[];
     ROLE_ORDER.forEach(role=>{
       if(role===excludeRole||!isEnabled(role))return;
+      if(isEnabled('mic')&&isEnabled('aux')&&((excludeRole==='mic'&&role==='aux')||(excludeRole==='aux'&&role==='mic')))return;
       const value=meeting[role];
       if(Array.isArray(value))ids.push(...value.filter(Boolean));
       else if(value)ids.push(value);
     });
     return ids;
   }
+  function hasRole(id,role){const p=data.people.find(x=>x.id===id);return !!p&&p.roles.includes(role);}
   function onAssignmentChange(event){
     const schedule=data.schedules[key()],element=event.target;
     const weekIndex=Number(element.dataset.week),meetingIndex=Number(element.dataset.meeting),role=element.dataset.role;
     const meeting=schedule.weeks[weekIndex].meetings[meetingIndex],id=element.value;
-    const originalValue=Array.isArray(meeting[role])?[...meeting[role]]:meeting[role];
+    const comboActive=isEnabled('mic')&&isEnabled('aux');
+    const snap=m=>({mic:[...(m.mic||['',''])],aux:m.aux,[role]:Array.isArray(m[role])?[...m[role]]:m[role]});
+    const backup=snap(meeting);
+    const syncRoles=[role];
     if(!id){renderScale();return;}
     if(role==='mic'||role==='ind'){
       const index=Number(element.dataset.index),proposed=[...(meeting[role]||['',''])];
@@ -1139,7 +1195,16 @@ dialog h3{margin:0 0 8px}
       const otherIds=otherAssignedIds(meeting,role);
       if(proposed.some(personId=>otherIds.includes(personId))){alert('A mesma pessoa não pode acumular funções diferentes na mesma reunião.');renderScale();return;}
       meeting[role]=proposed;
+      if(role==='mic'&&comboActive){
+        const auxOptions=proposed.filter(personId=>personId&&hasRole(personId,'aux'));
+        if(!auxOptions.length){
+          alert('Pelo menos uma das duas pessoas do microfone precisa ter permissão de Auxiliar de Palco.');
+          Object.assign(meeting,backup);renderScale();return;
+        }
+        if(!auxOptions.includes(meeting.aux)){meeting.aux=auxOptions[0];syncRoles.push('aux');}
+      }
     }else if(role==='aux'){
+      if(comboActive&&!(meeting.mic||[]).includes(id)){alert('O Auxiliar de Palco precisa ser uma das pessoas designadas para os microfones.');renderScale();return;}
       if(otherAssignedIds(meeting,role).includes(id)){alert('A mesma pessoa não pode acumular funções diferentes na mesma reunião.');renderScale();return;}
       meeting.aux=id;
     }else{
@@ -1148,14 +1213,19 @@ dialog h3{margin:0 0 8px}
     }
     if(data.weeklyUnification&&!WEEKEND_ONLY.includes(role)){
       const counterpart=schedule.weeks[weekIndex].meetings[meetingIndex===0?1:0];
-      const value=Array.isArray(meeting[role])?[...meeting[role]]:meeting[role];
-      const ids=Array.isArray(value)?value.filter(Boolean):value?[value]:[];
-      if(counterpart&&ids.some(personId=>otherAssignedIds(counterpart,role).includes(personId))){
-        alert('Não foi possível manter a unificação: uma das pessoas já está em outra função na reunião correspondente.');
-        meeting[role]=originalValue;
-        renderScale();return;
+      if(counterpart){
+        const counterBackup=snap(counterpart);
+        for(const r of syncRoles){
+          const value=Array.isArray(meeting[r])?[...meeting[r]]:meeting[r];
+          const ids=Array.isArray(value)?value.filter(Boolean):value?[value]:[];
+          if(ids.some(personId=>otherAssignedIds(counterpart,r).includes(personId))){
+            alert('Não foi possível manter a unificação: uma das pessoas já está em outra função na reunião correspondente.');
+            Object.assign(meeting,backup);Object.assign(counterpart,counterBackup);
+            renderScale();return;
+          }
+          counterpart[r]=value;
+        }
       }
-      if(counterpart)counterpart[role]=value;
     }
     save();renderScale();
   }
@@ -1172,9 +1242,17 @@ dialog h3{margin:0 0 8px}
     $('toggleAddPersonBtn').setAttribute('aria-expanded',String(open));
     if(open)$('newPerson').focus();
   }
+  function linkAuxMic(auxInput,micInput){
+    const sync=()=>{if(auxInput.checked){micInput.checked=true;micInput.disabled=true;}else micInput.disabled=false;};
+    auxInput.addEventListener('change',sync);
+    return sync;
+  }
+  const syncNewAuxMic=linkAuxMic(document.querySelector('input[name="newRole"][value="aux"]'),document.querySelector('input[name="newRole"][value="mic"]'));
+  const syncEditAuxMic=linkAuxMic($('editRoleAux'),$('editRoleMic'));
   function resetAddForm(){
     $('newPerson').value='';
     document.querySelectorAll('input[name="newRole"]').forEach(input=>input.checked=false);
+    syncNewAuxMic();
   }
   function renderPeople(){
     const filteredPeople=data.people.filter(p=>p.name.toLocaleLowerCase('pt-BR').includes(peopleSearch.toLocaleLowerCase('pt-BR')));
@@ -1192,7 +1270,7 @@ dialog h3{margin:0 0 8px}
       const tags=p.roles.filter(isEnabled).map(role=>`<span class="permission-tag ${role}">${roleLabels[role]}</span>`).join('');
       return `<div class="person">
         <div class="person-name">${escapeHtml(p.name)}</div>
-        <div class="permissions">${tags||'<span class="permission-none">Sem Permições</span>'}</div>
+        <div class="permissions">${tags||'<span class="permission-none">Sem Permissões</span>'}</div>
         <div class="person-actions">
           <button class="secondary small" data-edit="${p.id}" type="button">Editar</button>
           <button class="danger small" data-delete="${p.id}" type="button">Excluir</button>
@@ -1208,6 +1286,8 @@ dialog h3{margin:0 0 8px}
     $('editName').value=p.name;
     const editIds={pres:'editRolePres',reader:'editRoleReader',ind:'editRoleInd',av:'editRoleAv',mic:'editRoleMic',aux:'editRoleAux'};
     ROLE_ORDER.forEach(role=>$(editIds[role]).checked=p.roles.includes(role));
+    syncEditAuxMic();
+    if(p.roles.includes('aux')&&!isEnabled('aux')){$('editRoleMic').checked=true;$('editRoleMic').disabled=true;}
     renderPermissionControls();
     $('editDialog').showModal();
   }
@@ -1220,19 +1300,21 @@ dialog h3{margin:0 0 8px}
     const editIds={pres:'editRolePres',reader:'editRoleReader',ind:'editRoleInd',av:'editRoleAv',mic:'editRoleMic',aux:'editRoleAux'};
     const hiddenRoles=p.roles.filter(role=>!isEnabled(role));
     const visibleRoles=ROLE_ORDER.filter(role=>isEnabled(role)&&$(editIds[role]).checked);
-    p.roles=[...new Set([...hiddenRoles,...visibleRoles])];
+    p.roles=fixRoleDeps([...new Set([...hiddenRoles,...visibleRoles])]);
     save();$('editDialog').close();renderPeople();renderScale();showPeopleToast('Participante atualizado com sucesso.');
   };
   $('cancelEdit').onclick=()=>$('editDialog').close();
   function requestDeleteParticipant(id){
     const p=data.people.find(x=>x.id===id);if(!p)return;
     pendingDeleteId=id;
-    $('deleteParticipantText').textContent=`Deseja excluir ${p.name}? As escalas já geradas serão mantidas, mas o nome poderá aparecer como indisponível.`;
+    $('deleteParticipantText').textContent=`Deseja excluir ${p.name}? As escalas já geradas serão mantidas, e o nome continuará aparecendo nelas com a marca (excluído).`;
     $('deleteParticipantDialog').showModal();
   }
   $('cancelDeleteParticipant').onclick=()=>{$('deleteParticipantDialog').close();pendingDeleteId=null;};
   $('confirmDeleteParticipant').onclick=()=>{
     if(!pendingDeleteId)return;
+    const removed=data.people.find(x=>x.id===pendingDeleteId);
+    if(removed){data.deletedPeople=data.deletedPeople||{};data.deletedPeople[removed.id]=removed.name;}
     data.people=data.people.filter(x=>x.id!==pendingDeleteId);
     pendingDeleteId=null;save();$('deleteParticipantDialog').close();renderPeople();renderScale();
   };
@@ -1275,7 +1357,7 @@ dialog h3{margin:0 0 8px}
 
     clone.querySelectorAll('select').forEach(sel=>{
       const span=document.createElement('span');
-      span.textContent=sel.options[sel.selectedIndex]?.text||'—';
+      span.textContent=(sel.options[sel.selectedIndex]?.text||'—').replace(/ \(excluído\)$/,'');
       span.style.cssText='display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;font-weight:700;line-height:25px;padding:0 4px;color:#222;width:100%;height:25px;min-width:0;overflow:hidden;white-space:nowrap;';
       sel.replaceWith(span);
     });
@@ -1449,7 +1531,7 @@ dialog h3{margin:0 0 8px}
   $('deleteAllDataBtn').onclick=()=>$('deleteAllDataDialog').showModal();
   $('cancelDeleteAllData').onclick=()=>$('deleteAllDataDialog').close();
   $('confirmDeleteAllData').onclick=()=>{
-    data={people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},meetingDays:{midweek:null,weekend:null},weeklyUnification:false,lastBackupAt:null};
+    data={people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},meetingDays:{midweek:null,weekend:null},weeklyUnification:false,deletedPeople:{},lastBackupAt:null};
     save();
     $('deleteAllDataDialog').close();
     renderComposition();
@@ -1496,7 +1578,7 @@ dialog h3{margin:0 0 8px}
     if(window.innerWidth>680||event.touches.length!==1)return;
     const target=event.target;
     if(target.closest('input,select,textarea,button,a,dialog,[contenteditable="true"]')){swipe=null;return;}
-    const t=event.touches[0];swipe={x:t.clientX,y:t.clientY,lastX:t.clientX,lastTime:Date.now(),dx:0,locked:false};
+    const t=event.touches[0];swipe={x:t.clientX,y:t.clientY,lastX:t.clientX,startTime:Date.now(),lastTime:Date.now(),dx:0,locked:false};
   },{passive:true});
   viewsViewport.addEventListener('touchmove',event=>{
     if(!swipe||window.innerWidth>680||event.touches.length!==1)return;
@@ -1516,7 +1598,7 @@ dialog h3{margin:0 0 8px}
   },{passive:false});
   function finishSwipe(){
     if(!swipe)return;
-    const dx=swipe.dx,elapsed=Math.max(1,Date.now()-swipe.lastTime),velocity=Math.abs(dx)/Math.max(1,Date.now()-swipe.startTime||elapsed);
+    const dx=swipe.dx,velocity=Math.abs(dx)/Math.max(1,Date.now()-swipe.startTime);
     if(swipe.locked){
       let next=activeViewIndex;
       if(Math.abs(dx)>viewsViewport.clientWidth*.22||Math.abs(dx)>35&&velocity>.45)next=Math.max(0,Math.min(tabButtons.length-1,activeViewIndex+(dx<0?1:-1)));
@@ -1538,6 +1620,15 @@ dialog h3{margin:0 0 8px}
     tabs.classList.toggle('hidden',willHide);
     $('menuBtn').setAttribute('aria-expanded',String(!willHide));
   };
+  function syncViewportHeight(){
+    if(window.innerWidth>680)return;
+    const activeView=$(viewIds[activeViewIndex]);
+    if(activeView)viewsViewport.style.height=activeView.offsetHeight+'px';
+  }
+  if(window.ResizeObserver){
+    const heightObserver=new ResizeObserver(syncViewportHeight);
+    viewIds.forEach(view=>heightObserver.observe($(view)));
+  }
   $('backTopBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
   window.addEventListener('scroll',()=>$('backTopBtn').classList.toggle('visible',window.scrollY>420),{passive:true});
   $('monthSelect').onchange=renderScale;$('yearSelect').onchange=renderScale;
