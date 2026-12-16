@@ -139,7 +139,15 @@ tbody tr:nth-child(odd){background:#fff}tbody tr:nth-child(even){background:#f0f
   .brand-subtitle{font-size:10px}
   .settings-grid{grid-template-columns:1fr}
   .setting-card button{width:100%}
-  .tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:2px 1px 6px;margin-left:-1px;margin-right:-1px;scrollbar-width:thin}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:2px 1px 6px;margin-left:-1px;margin-right:-1px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none;width:0;height:0}
+  /* Páginas lado a lado: o trilho acompanha o dedo durante o gesto. */
+  .views-viewport{width:100%;overflow:hidden;touch-action:pan-y;}
+  .views-track{display:flex;align-items:flex-start;width:100%;will-change:transform;transform:translate3d(0,0,0);transition:transform .28s cubic-bezier(.22,.75,.25,1);}
+  .views-track.is-dragging{transition:none;}
+  .views-track>main{display:block!important;visibility:visible!important;flex:0 0 100%;width:100%;min-width:100%;}
+  .views-track>main.hidden{display:block!important;}
+  @media(prefers-reduced-motion:reduce){.views-track{transition:none}}
   .tab{flex:0 0 auto;min-height:44px;padding:10px 15px}
   .back-top{right:13px;bottom:13px;width:42px;height:42px}
   .people-toolbar{display:flex;align-items:stretch}
@@ -410,53 +418,6 @@ dialog h3{margin:0 0 8px}
 @media print{
   html[data-theme="dark"] body{background:#fff!important;color:#222!important;color-scheme:light}
 }
-
-/* Navegação refinada, backup discreto e cores distintas — somente interface em tela. */
-@media screen{
-  /* Abas restauradas ao visual do HTML original enviado pelo usuário. */
-  .tabs{background:#edf1f6;padding:7px;border:1px solid #dce3ed;border-radius:15px;gap:7px;box-shadow:0 2px 8px #263b5508}
-  .tab{background:transparent;border:1px solid transparent;color:#596b80;border-radius:10px;padding:10px 17px;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
-  .tab:hover:not(.active){background:#e3eaf2;border-color:#d4deea;color:#344b67}
-  .tab.active{background:#405875;border-color:#405875;color:#fff;box-shadow:0 3px 9px #30496530}
-
-  /* Cores independentes para identificar rapidamente cada permissão. */
-  .permission-tag.pres{background:#f8dfe5;border-color:#e9b8c5;color:#87394f}
-  .permission-tag.reader{background:#e8defa;border-color:#cbb8ee;color:#563b88}
-  .permission-tag.ind{background:#dce9fb;border-color:#b6cbed;color:#315b91}
-  .permission-tag.av{background:#d7f0ef;border-color:#a8d9d6;color:#246c69}
-  .permission-tag.mic{background:#e0efd5;border-color:#bdd9a9;color:#456f32}
-  .permission-tag.aux{background:#f9e8cc;border-color:#e9c98f;color:#85551c}
-
-  .backup-restore-card{gap:12px}
-  .backup-restore-card h3{font-size:16px;letter-spacing:.45px;color:#30445e}
-  /* Data em formato de texto simples, como informação auxiliar. */
-  .backup-last-date{
-    display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:5px 9px;
-    padding:0;border:0;border-radius:0;background:transparent;
-  }
-  .backup-last-date span{font-size:10px;font-weight:700;letter-spacing:.45px;color:#8290a0}
-  .backup-last-date strong{font-size:12px;font-weight:600;color:#68788b;overflow-wrap:anywhere}
-  .backup-actions{display:flex;gap:9px;flex-wrap:wrap}
-  .backup-actions button{min-width:160px}
-  .settings-grid .setting-card button{min-height:42px}
-
-  html[data-theme="dark"] .tabs{background:#202b39;border-color:#39495d;box-shadow:0 2px 8px #00000020}
-  html[data-theme="dark"] .tab{background:transparent;border-color:transparent;color:#b9c5d3}
-  html[data-theme="dark"] .tab:hover:not(.active){background:#303e52;border-color:#46566a;color:#edf2f7}
-  html[data-theme="dark"] .tab.active{background:#7189a6;border-color:#7189a6;color:#101925}
-  html[data-theme="dark"] .backup-last-date span{color:#9eacbc}
-  html[data-theme="dark"] .backup-last-date strong{color:#b9c5d3}
-  html[data-theme="dark"] .backup-restore-card h3{color:#edf2f7}
-}
-@media screen and (max-width:680px){
-  .tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:2px 1px 6px;margin-left:-1px;margin-right:-1px;scrollbar-width:thin}
-  .tab{flex:0 0 auto;min-height:44px;padding:10px 15px}
-  .backup-actions{display:grid;grid-template-columns:1fr;width:100%}
-  .backup-actions button{width:100%;min-width:0}
-  .meeting-day-fields,.date-fields{min-width:0}
-  .setting-card,.panel{min-width:0}
-}
-
 </style>
 </head>
 <body>
@@ -471,11 +432,12 @@ dialog h3{margin:0 0 8px}
   </header>
 
   <nav class="tabs no-print" role="tablist" aria-label="Seções do Designa+">
-    <button class="tab active" type="button" role="tab" aria-selected="true" aria-controls="scaleView" data-view="scaleView">Designações</button>
+    <button class="tab active" type="button" role="tab" aria-selected="true" aria-controls="scaleView" data-view="scaleView">Escala</button>
     <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="participantsView" data-view="participantsView">Participantes</button>
     <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="settingsView" data-view="settingsView">Configurações</button>
   </nav>
 
+  <div class="views-viewport" id="viewsViewport"><div class="views-track" id="viewsTrack">
   <main id="scaleView">
     <div class="print-header" id="printHeader" style="display:none"><h1 id="printHeaderTitle"></h1><p id="printHeaderPeriod"></p></div>
     <section class="panel controls-panel no-print">
@@ -500,7 +462,7 @@ dialog h3{margin:0 0 8px}
       <p class="hint">As semanas são organizadas de segunda-feira a domingo. Para manter a semana completa, a primeira ou a última pode incluir dias do mês vizinho.</p>
     </section>
     <section id="scaleOutput">
-      <div class="empty">Escolha o mês e toque em <b>Gerar designações</b> para montar as designações.</div>
+      <div class="empty">Escolha o mês e toque em <b>Gerar designações</b> para montar a escala.</div>
     </section>
   </main>
 
@@ -549,7 +511,7 @@ dialog h3{margin:0 0 8px}
       <h2 class="section-title">Configurações</h2>
       <div class="settings-grid">
         <article class="setting-card composition-card">
-          <h3>Composição das designações</h3>
+          <h3>Composição da escala</h3>
           <p>Ative as funções que deseja incluir nas tabelas. As escolhas ficam salvas neste dispositivo e também são incluídas no backup.</p>
           <div class="permission-options composition-options" id="compositionOptions">
             <label><input type="checkbox" data-config-role="pres"> Presidente da Reunião <span class="role-day-note">(fim de semana)</span></label>
@@ -557,8 +519,13 @@ dialog h3{margin:0 0 8px}
             <label><input type="checkbox" data-config-role="ind"> Indicadores</label>
             <label><input type="checkbox" data-config-role="av"> Áudio e Vídeo</label>
             <label class="composition-mic-label"><input type="checkbox" data-config-role="mic"> Microfones Volantes</label>
+            <label><input type="checkbox" data-config-role="aux"> Auxiliar de Palco</label>
           </div>
           <p class="composition-hint" id="compositionHint">Todas as funções começam ativadas. Desative somente as que não deseja utilizar.</p>
+          <div class="weekly-unification-option" style="margin-top:12px;padding-top:12px;border-top:1px solid #dce2e7">
+            <label style="display:flex;align-items:flex-start;gap:8px;line-height:1.4;color:var(--ink)"><input type="checkbox" id="weeklyUnificationToggle" style="margin-top:2px"> Unificar designações da semana</label>
+            <p class="note" style="margin:5px 0 0 25px">As mesmas pessoas manterão as funções nas reuniões de meio e fim de semana. Presidente e Leitor continuam somente no fim de semana.</p>
+          </div>
         </article>
         <article class="setting-card meeting-days-card">
           <h3>Dias das reuniões</h3>
@@ -576,39 +543,39 @@ dialog h3{margin:0 0 8px}
             <button class="secondary theme-choice" id="darkThemeBtn" type="button" aria-pressed="false">☾ Modo escuro</button>
           </div>
         </article>
-        <article class="setting-card backup-card backup-restore-card">
-          <h3>BACKUP E RESTAURAÇÃO</h3>
-          <p>Exporte uma cópia de segurança para guardar ou transferir seus participantes, permissões, configurações e designações. Ao importar, os dados atuais deste dispositivo serão substituídos pelos dados do arquivo.</p>
-          <div class="backup-last-date">
-            <span>ÚLTIMO BACKUP REALIZADO</span>
-            <strong id="lastBackupDate">Ainda não realizado</strong>
-          </div>
-          <div class="backup-actions">
-            <button class="primary" id="exportBackupBtn" type="button">EXPORTAR BACKUP</button>
-            <button class="secondary" id="importBackupBtn" type="button">IMPORTAR BACKUP</button>
-          </div>
+        <article class="setting-card backup-card">
+          <h3>Fazer backup</h3>
+          <p>Faça uma cópia de segurança para levar seus participantes, permissões, configurações e escalas para outro aparelho.</p>
+          <button class="primary" id="exportBackupBtn">FAZER BACKUP</button>
+        </article>
+        <article class="setting-card">
+          <h3>Importar backup</h3>
+          <p>Recupera os dados de um backup. Os dados atuais serão substituídos pelo conteúdo do arquivo.</p>
+          <button class="secondary" id="importBackupBtn">IMPORTAR BACKUP</button>
           <input id="backupFileInput" type="file" accept=".json,application/json" class="hidden">
         </article>
         <article class="setting-card">
           <h3>Informações do sistema</h3>
-          <p>Versão instalada: <strong id="appVersion">1.0.5</strong></p>
+          <p>Versão instalada: <strong id="appVersion">1.0.2</strong></p>
+          <p>Último backup: <strong id="lastBackupDate">Ainda não realizado</strong></p>
         </article>
         <article class="setting-card danger-card">
           <h3>Apagar todos os dados</h3>
-          <p>Apaga todos os participantes, permissões e designações salvas neste dispositivo. Essa ação não pode ser desfeita sem um backup.</p>
+          <p>Apaga todos os participantes, permissões e escalas salvas neste dispositivo. Essa ação não pode ser desfeita sem um backup.</p>
           <button class="danger" id="deleteAllDataBtn">APAGAR TODOS OS DADOS</button>
         </article>
       </div>
       <p class="status" id="settingsStatus" aria-live="polite"></p>
     </section>
   </main>
+  </div></div>
 </div>
 <button class="back-top no-print" id="backTopBtn" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 <div class="people-toast" id="peopleToast" role="status" aria-live="polite"></div>
 
 <dialog id="confirmDialog">
   <h3>Substituir designações?</h3>
-  <p>Este mês já possui designações salvas. Se continuar, elas serão substituídas pelas novas designações. Deseja prosseguir?</p>
+  <p>Este mês já possui uma escala. Deseja substituí-la por uma nova?</p>
   <div class="dialog-actions">
     <button class="secondary" id="cancelGenerate">Cancelar</button>
     <button class="primary" id="confirmGenerate">Substituir</button>
@@ -624,7 +591,7 @@ dialog h3{margin:0 0 8px}
 </dialog>
 <dialog id="importBackupDialog">
   <h3>Importar backup?</h3>
-  <p><strong>Atenção:</strong> ao confirmar, os participantes, permissões, configurações e designações atualmente salvos neste dispositivo serão substituídos pelos dados do arquivo selecionado. Essa ação não poderá ser desfeita sem outro backup. Deseja continuar?</p>
+  <p>Os participantes, permissões e escalas atuais serão substituídos pelos dados do backup selecionado. Deseja continuar?</p>
   <div class="dialog-actions">
     <button class="secondary" id="cancelImportBackup">Cancelar</button>
     <button class="primary" id="confirmImportBackup">Importar</button>
@@ -632,7 +599,7 @@ dialog h3{margin:0 0 8px}
 </dialog>
 <dialog id="deleteAllDataDialog">
   <h3>Apagar todos os dados?</h3>
-  <p>Todos os participantes, permissões e designações salvas neste dispositivo serão apagados. Essa ação não poderá ser desfeita sem um backup.</p>
+  <p>Todos os participantes, permissões e escalas salvas neste dispositivo serão apagados. Essa ação não poderá ser desfeita sem um backup.</p>
   <div class="dialog-actions">
     <button class="secondary" id="cancelDeleteAllData">Cancelar</button>
     <button class="danger" id="confirmDeleteAllData">Apagar tudo</button>
@@ -672,7 +639,7 @@ dialog h3{margin:0 0 8px}
 <script>
 (() => {
   const KEY='designacoesMecanicas_v2_instalacao_limpa';
-  const APP_VERSION='1.0.5';
+  const APP_VERSION='1.0.2';
   const $=id=>document.getElementById(id);
   const THEME_KEY='designaMatrix_theme';
   const ROLE_ORDER=['pres','reader','ind','av','mic','aux'];
@@ -700,7 +667,6 @@ dialog h3{margin:0 0 8px}
         const people=d.people.map(p=>({...p,roles:[...new Set((Array.isArray(p.roles)?p.roles:[]).filter(role=>ROLE_ORDER.includes(role)))]}));
         const enabledRoles={...DEFAULT_ENABLED,...(d.enabledRoles&&typeof d.enabledRoles==='object'?d.enabledRoles:{})};
         ROLE_ORDER.forEach(role=>enabledRoles[role]=enabledRoles[role]!==false);
-        enabledRoles.aux=enabledRoles.mic;
         const hasMeetingDays=d.meetingDays&&typeof d.meetingDays==='object';
         const meetingDays=hasMeetingDays
           ?{midweek:d.meetingDays.midweek??null,weekend:d.meetingDays.weekend??null}
@@ -716,16 +682,16 @@ dialog h3{margin:0 0 8px}
           meeting.av=typeof meeting.av==='string'?meeting.av:'';
           meeting.aux=typeof meeting.aux==='string'?meeting.aux:'';
         })));
-        const normalized={...d,people,schedules:d.schedules,enabledRoles,meetingDays,lastBackupAt:d.lastBackupAt||null};
+        const normalized={...d,people,schedules:d.schedules,enabledRoles,meetingDays,weeklyUnification:d.weeklyUnification===true,lastBackupAt:d.lastBackupAt||null};
         Object.values(normalized.schedules).forEach(schedule=>updateScheduleMeetingDates(schedule,meetingDays));
         return normalized;
       }
     }catch(e){}
     // Uma instalação nova começa vazia, com todas as funções ativadas.
-    return {people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},meetingDays:{midweek:null,weekend:null},lastBackupAt:null};
+    return {people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},meetingDays:{midweek:null,weekend:null},weeklyUnification:false,lastBackupAt:null};
   }
   function save(){localStorage.setItem(KEY,JSON.stringify(data));}
-  function isEnabled(role){return role==='aux'?isEnabled('mic'):data.enabledRoles?.[role]!==false;}
+  function isEnabled(role){return data.enabledRoles?.[role]!==false;}
   function enabledForMeeting(role,meetingIndex){return isEnabled(role)&&(!WEEKEND_ONLY.includes(role)||meetingIndex===1);}
   function weekdayOffset(day){return (day+6)%7;}
   function meetingDateForWeek(start,day){const date=new Date(start+'T12:00:00');date.setDate(date.getDate()+weekdayOffset(day));return dateKey(date);}
@@ -758,7 +724,8 @@ dialog h3{margin:0 0 8px}
   function renderComposition(){
     document.querySelectorAll('[data-config-role]').forEach(input=>{input.checked=isEnabled(input.dataset.configRole);});
     const hint=$('compositionHint');
-    if(hint)hint.textContent='As funções desativadas não aparecem na tabela nem no PDF; as permissões dos participantes continuam salvas. O Auxiliar de Palco acompanha automaticamente Microfones Volantes.';
+    if(hint)hint.textContent='As funções desativadas não aparecem nas designações; as permissões dos participantes continuam salvas.';
+    $('weeklyUnificationToggle').checked=data.weeklyUnification===true;
   }
   function renderPermissionControls(){
     document.querySelectorAll('[data-permission-role]').forEach(label=>label.classList.toggle('hidden',!isEnabled(label.dataset.permissionRole)));
@@ -766,9 +733,9 @@ dialog h3{margin:0 0 8px}
   document.querySelectorAll('[data-config-role]').forEach(input=>input.addEventListener('change',()=>{
     const role=input.dataset.configRole;
     data.enabledRoles[role]=input.checked;
-    if(role==='mic')data.enabledRoles.aux=input.checked;
     save();renderComposition();renderPermissionControls();renderPeople();renderScale();updateGenerateButton();
   }));
+  $('weeklyUnificationToggle').addEventListener('change',e=>{data.weeklyUnification=e.target.checked;save();});
   $('midweekDaySelect').addEventListener('change',e=>changeMeetingDay('midweek',e.target.value));
   $('weekendDaySelect').addEventListener('change',e=>changeMeetingDay('weekend',e.target.value));
   let pendingBackupData=null;
@@ -784,9 +751,9 @@ dialog h3{margin:0 0 8px}
     const value=data.lastBackupAt;
     if(!value){$('lastBackupDate').textContent='Ainda não realizado';return;}
     const date=new Date(value);
-    $('lastBackupDate').textContent=Number.isNaN(date.getTime())?'Data indisponível':date.toLocaleString('pt-BR',{dateStyle:'medium',timeStyle:'short'});
+    $('lastBackupDate').textContent=Number.isNaN(date.getTime())?'Data indisponível':date.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
   }
-  function normalizeName(value){return String(value).trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ');}
+  function normalizeName(value){return String(value).trim().normalize('NFC').toLocaleLowerCase('pt-BR');}
   function exportBackup(){
     data.lastBackupAt=new Date().toISOString();
     save();
@@ -800,6 +767,7 @@ dialog h3{margin:0 0 8px}
         schedules:data.schedules,
         enabledRoles:data.enabledRoles,
         meetingDays:data.meetingDays,
+        weeklyUnification:data.weeklyUnification===true,
         lastBackupAt:data.lastBackupAt
       }
     };
@@ -813,41 +781,38 @@ dialog h3{margin:0 0 8px}
     link.click();
     link.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
-    setSettingsStatus('Backup exportado com sucesso. Guarde o arquivo JSON em um local seguro para poder restaurar seus dados quando precisar.');
+    setSettingsStatus('Backup exportado. Guarde o arquivo em um local seguro.');
   }
   function validateBackup(value){
     if(!value||typeof value!=='object'||value.app!=='Designa+'||![1,2].includes(value.backupVersion)||
        !value.data||typeof value.data!=='object'||!Array.isArray(value.data.people)||
        !value.data.schedules||typeof value.data.schedules!=='object'||Array.isArray(value.data.schedules)){
-      throw new Error('Arquivo incompatível: este arquivo não tem a estrutura de um backup do Designa+. Selecione um arquivo JSON exportado pelo Designa+.');
+      throw new Error('O arquivo não parece ser um backup válido do Designa+.');
     }
-    const ids=new Set(), names=new Set();
+    const ids=new Set();
     for(const person of value.data.people){
       if(!person||typeof person.id!=='string'||!person.id.trim()||
          typeof person.name!=='string'||!person.name.trim()||!Array.isArray(person.roles)||
          person.roles.some(role=>!ROLE_ORDER.includes(role))||ids.has(person.id)){
-        throw new Error('Backup inválido: há um participante sem identificador, sem nome, com permissões desconhecidas ou com identificador duplicado. Nenhum dado atual foi alterado.');
+        throw new Error('O backup contém um participante com dados inválidos.');
       }
-      const normalizedPersonName=normalizeName(person.name);
-      if(names.has(normalizedPersonName))throw new Error(`Backup inválido: o participante \"${person.name}\" aparece mais de uma vez. Nenhum dado atual foi alterado.`);
-      names.add(normalizedPersonName);
       ids.add(person.id);
     }
     for(const [scheduleKey,schedule] of Object.entries(value.data.schedules)){
       if(!/^\d{4}-\d{2}$/.test(scheduleKey)||!schedule||typeof schedule!=='object'||
          !Number.isInteger(schedule.year)||!Number.isInteger(schedule.month)||
-         schedule.month<0||schedule.month>11||scheduleKey!==`${schedule.year}-${String(schedule.month+1).padStart(2,'0')}`||!Array.isArray(schedule.weeks)){
-        throw new Error('Backup inválido ou incompleto: uma das designações mensais está com a estrutura incorreta. Nenhum dado atual foi alterado.');
+         schedule.month<0||schedule.month>11||!Array.isArray(schedule.weeks)){
+        throw new Error('O backup contém uma escala com estrutura inválida.');
       }
       for(const week of schedule.weeks){
         if(!week||typeof week.start!=='string'||typeof week.end!=='string'||!Array.isArray(week.meetings)){
-          throw new Error('Backup inválido: foi encontrada uma semana com datas ou reuniões em formato incorreto. Nenhum dado atual foi alterado.');
+          throw new Error('O backup contém uma semana com dados inválidos.');
         }
         for(const meeting of week.meetings){
           if(!meeting||typeof meeting.date!=='string'||typeof meeting.av!=='string'||
              !Array.isArray(meeting.mic)||meeting.mic.length!==2||
              !meeting.mic.every(id=>typeof id==='string')||typeof meeting.aux!=='string'){
-            throw new Error('Backup inválido: foi encontrada uma reunião com informações incompletas ou em formato incorreto. Nenhum dado atual foi alterado.');
+            throw new Error('O backup contém uma reunião com dados inválidos.');
           }
           meeting.pres=typeof meeting.pres==='string'?meeting.pres:'';
           meeting.reader=typeof meeting.reader==='string'?meeting.reader:'';
@@ -857,7 +822,6 @@ dialog h3{margin:0 0 8px}
     }
     const enabledRoles={...DEFAULT_ENABLED,...(value.data.enabledRoles&&typeof value.data.enabledRoles==='object'?value.data.enabledRoles:{})};
     ROLE_ORDER.forEach(role=>enabledRoles[role]=enabledRoles[role]!==false);
-    enabledRoles.aux=enabledRoles.mic;
     const hasMeetingDays=value.data.meetingDays&&typeof value.data.meetingDays==='object';
     const meetingDays=hasMeetingDays
       ?{midweek:value.data.meetingDays.midweek??null,weekend:value.data.meetingDays.weekend??null}
@@ -872,22 +836,21 @@ dialog h3{margin:0 0 8px}
       schedules,
       enabledRoles,
       meetingDays,
+      weeklyUnification:value.data.weeklyUnification===true,
       lastBackupAt:value.exportedAt||value.data.lastBackupAt||null
     };
   }
   async function readBackupFile(file){
     if(!file)return;
     try{
-      if(file.size>10*1024*1024)throw new Error('O arquivo selecionado tem mais de 10 MB e não pode ser importado como backup do Designa+.');
-      if(!/\.json$/i.test(file.name)&&file.type!=='application/json')throw new Error('Formato não suportado. Selecione o arquivo de backup em formato JSON (.json).');
+      if(file.size>10*1024*1024)throw new Error('O arquivo é muito grande para ser um backup do Designa+.');
       const parsed=JSON.parse(await file.text());
       pendingBackupData=validateBackup(parsed);
       $('importBackupDialog').showModal();
     }catch(error){
       pendingBackupData=null;
-      const message=error instanceof SyntaxError?'O arquivo não é um JSON válido ou está corrompido. Exporte um novo backup no Designa+ e tente novamente.':(error.message||'Não foi possível ler o arquivo de backup.');
-      setSettingsStatus(message);
-      alert(message);
+      setSettingsStatus(error.message||'Não foi possível ler o arquivo de backup.');
+      alert(error.message||'Não foi possível ler o arquivo de backup.');
     }finally{
       $('backupFileInput').value='';
     }
@@ -922,7 +885,87 @@ dialog h3{margin:0 0 8px}
     }
     walk(0,[]);return result;
   }
+  // Geração conjunta: usada exclusivamente quando a unificação semanal está ativada.
+  // Encontra uma combinação válida para as funções compartilhadas e as exclusivas do fim de semana.
+  function generateUnified(year,month){
+    const weeks=getWeeks(year,month);
+    const counts=Object.fromEntries(ROLE_ORDER.map(role=>[role,{}]));
+    data.people.forEach(person=>ROLE_ORDER.forEach(role=>counts[role][person.id]=0));
+    let previous=Object.fromEntries(ROLE_ORDER.map(role=>[role,[]]));
+    const result={year,month,weeks:[]};
+
+    for(const week of weeks){
+      const sharedRoles=ROLE_ORDER.filter(role=>enabledForMeeting(role,0)&&!WEEKEND_ONLY.includes(role));
+      const weekendOnlyRoles=ROLE_ORDER.filter(role=>enabledForMeeting(role,1)&&WEEKEND_ONLY.includes(role));
+      const rolesToGenerate=[...sharedRoles,...weekendOnlyRoles];
+      const groups=[];
+
+      for(const role of rolesToGenerate){
+        let candidates=[];
+        if(role==='mic'||role==='ind'){
+          candidates=combinations(eligible(role),2).map(pair=>{
+            const ids=pair.map(person=>person.id);
+            const score=pair.reduce((sum,person)=>sum+counts[role][person.id]+(previous[role].includes(person.id)?100:0),0);
+            return {role,ids,value:ids,score};
+          });
+        }else{
+          candidates=eligible(role).map(person=>({role,ids:[person.id],value:person.id,score:counts[role][person.id]+(previous[role].includes(person.id)?100:0)}));
+        }
+        if(!candidates.length)throw new Error(`Não há participantes suficientes e autorizados para ${roleLabel(role)}. Confira as permissões e a composição da escala.`);
+        groups.push({role,candidates});
+      }
+
+      groups.sort((a,b)=>a.candidates.length-b.candidates.length);
+      const chosen=[];
+      function search(index,occupied){
+        if(index===groups.length)return true;
+        const group=groups[index];
+        const ordered=group.candidates
+          .filter(candidate=>!candidate.ids.some(id=>occupied.has(id)))
+          .map(candidate=>({...candidate,sortScore:candidate.score+Math.random()*0.08}))
+          .sort((a,b)=>a.sortScore-b.sortScore);
+        for(const candidate of ordered){
+          const next=new Set(occupied);
+          candidate.ids.forEach(id=>next.add(id));
+          chosen.push(candidate);
+          if(search(index+1,next))return true;
+          chosen.pop();
+        }
+        return false;
+      }
+      if(!search(0,new Set())){
+        throw new Error('Não foi possível unificar as designações desta semana sem repetir uma pessoa em funções incompatíveis. Confira as permissões e a quantidade de participantes.');
+      }
+
+      const assigned={pres:'',reader:'',ind:['',''],av:'',mic:['',''],aux:''};
+      const used=Object.fromEntries(ROLE_ORDER.map(role=>[role,[]]));
+      chosen.forEach(candidate=>{
+        const role=candidate.role;
+        if(role==='mic'||role==='ind'){
+          assigned[role]=[...candidate.value];
+          used[role].push(...candidate.ids);
+          candidate.ids.forEach(id=>counts[role][id]+=(sharedRoles.includes(role)?2:1));
+        }else{
+          assigned[role]=candidate.value;
+          used[role].push(candidate.value);
+          counts[role][candidate.value]+=(sharedRoles.includes(role)?2:1);
+        }
+      });
+
+      const midweek=week.meetings[0], weekend=week.meetings[1];
+      const midweekAssigned={pres:'',reader:'',ind:[...assigned.ind],av:assigned.av,mic:[...assigned.mic],aux:assigned.aux};
+      const weekendAssigned={...assigned,ind:[...assigned.ind],mic:[...assigned.mic]};
+      result.weeks.push({start:dateKey(week.start),end:dateKey(week.end),meetings:[
+        {date:dateKey(midweek.date),...midweekAssigned},
+        {date:dateKey(weekend.date),...weekendAssigned}
+      ]});
+      previous=Object.fromEntries(ROLE_ORDER.map(role=>[role,[...used[role]]]));
+    }
+    return result;
+  }
+
   function generate(year,month){
+    if(data.weeklyUnification)return generateUnified(year,month);
     const weeks=getWeeks(year,month);
     const counts=Object.fromEntries(ROLE_ORDER.map(role=>[role,{}]));
     data.people.forEach(person=>ROLE_ORDER.forEach(role=>counts[role][person.id]=0));
@@ -934,25 +977,28 @@ dialog h3{margin:0 0 8px}
       for(const meeting of week.meetings){
         const meetingIndex=meeting.code==='weekend'?1:0;
         const active=ROLE_ORDER.filter(role=>enabledForMeeting(role,meetingIndex));
-        if(active.includes('aux')&&!active.includes('mic'))throw new Error('Auxiliar de Palco depende de Microfones Volantes. Ative Microfones Volantes em Configurações.');
         const assigned={pres:'',reader:'',ind:['',''],av:'',mic:['',''],aux:''};
-        if(!active.length){outWeek.meetings.push({date:dateKey(meeting.date),...assigned});continue;}
+        let rolesToGenerate=[...active];
+        const forcedIds=[];
+        if(meetingIndex===1&&data.weeklyUnification&&outWeek.meetings[0]){
+          const midweek=outWeek.meetings[0];
+          for(const role of active.filter(role=>!WEEKEND_ONLY.includes(role))){
+            const value=Array.isArray(midweek[role])?[...midweek[role]]:midweek[role]||'';
+            assigned[role]=value;
+            const ids=Array.isArray(value)?value.filter(Boolean):value?[value]:[];
+            ids.forEach(id=>{used[role].push(id);forcedIds.push(id);counts[role][id]=(counts[role][id]||0)+1;});
+          }
+          rolesToGenerate=active.filter(role=>WEEKEND_ONLY.includes(role));
+        }
+        if(!rolesToGenerate.length){outWeek.meetings.push({date:dateKey(meeting.date),...assigned});continue;}
         const groups=[];
-        for(const role of active.filter(role=>role!=='aux')){
+        for(const role of rolesToGenerate){
           let candidates=[];
           if(role==='mic'){
             const pairs=combinations(eligible('mic').filter(person=>!used.mic.includes(person.id)),2);
             for(const pair of pairs){
-              if(active.includes('aux')){
-                const auxOptions=pair.filter(person=>person.roles.includes('aux')&&!used.aux.includes(person.id));
-                for(const aux of auxOptions){
-                  const score=pair.reduce((sum,person)=>sum+counts.mic[person.id]+(previous.mic.includes(person.id)?100:0),0)+counts.aux[aux.id]+(previous.aux.includes(aux.id)?100:0);
-                  candidates.push({ids:pair.map(person=>person.id),value:{mic:pair.map(person=>person.id),aux:aux.id},score});
-                }
-              }else{
-                const score=pair.reduce((sum,person)=>sum+counts.mic[person.id]+(previous.mic.includes(person.id)?100:0),0);
-                candidates.push({ids:pair.map(person=>person.id),value:{mic:pair.map(person=>person.id)},score});
-              }
+              const score=pair.reduce((sum,person)=>sum+counts.mic[person.id]+(previous.mic.includes(person.id)?100:0),0);
+              candidates.push({ids:pair.map(person=>person.id),value:{mic:pair.map(person=>person.id)},score});
             }
           }else if(role==='ind'){
             const pairs=combinations(eligible(role).filter(person=>!used[role].includes(person.id)),2);
@@ -960,12 +1006,7 @@ dialog h3{margin:0 0 8px}
           }else{
             candidates=eligible(role).filter(person=>!used[role].includes(person.id)).map(person=>({ids:[person.id],value:{[role]:person.id},score:counts[role][person.id]+(previous[role].includes(person.id)?100:0)}));
           }
-          if(!candidates.length){
-            const needed=ROLE_COUNTS[role]||1;
-            const available=eligible(role).filter(person=>!used[role].includes(person.id)).length;
-            const extra=role==='mic'&&active.includes('aux')?' Além disso, pelo menos uma dessas pessoas também precisa ter permissão para Auxiliar de Palco.':'';
-            throw new Error(`Não foi possível gerar as designações: a função "${roleLabel(role)}" precisa de ${needed} ${needed===1?'participante':'participantes'} autorizado(s), mas há apenas ${available} disponível(is) para esta reunião.${extra} Acesse Participantes, confira as permissões e cadastre ou habilite mais pessoas para essa função.`);
-          }
+          if(!candidates.length)throw new Error(`Não há participantes suficientes e autorizados para ${roleLabel(role)}. Confira as permissões e a composição da escala.`);
           groups.push({role,candidates});
         }
         groups.sort((a,b)=>a.candidates.length-b.candidates.length);
@@ -976,8 +1017,7 @@ dialog h3{margin:0 0 8px}
             ordered:group.candidates.map(candidate=>{
               let score=candidate.score;
               if(!usePreviousPenalty){
-                if(group.role==='mic'&&active.includes('aux'))score=candidate.value.mic.reduce((sum,id)=>sum+counts.mic[id],0)+counts.aux[candidate.value.aux];
-                else if(group.role==='mic')score=candidate.value.mic.reduce((sum,id)=>sum+counts.mic[id],0);
+                if(group.role==='mic')score=candidate.value.mic.reduce((sum,id)=>sum+counts.mic[id],0);
                 else score=(Array.isArray(candidate.value[group.role])?candidate.value[group.role]:[candidate.value[group.role]]).reduce((sum,id)=>sum+counts[group.role][id],0);
               }
               return {...candidate,sortScore:score+Math.random()*0.08};
@@ -995,7 +1035,7 @@ dialog h3{margin:0 0 8px}
             }
             return null;
           }
-          return search(0,new Set(),[]);
+          return search(0,new Set(forcedIds),[]);
         }
         let picked=findCombination(true);
         if(!picked)picked=findCombination(false);
@@ -1004,7 +1044,6 @@ dialog h3{margin:0 0 8px}
           Object.assign(assigned,item.value);
           if(item.role==='mic'){
             item.value.mic.forEach(id=>{used.mic.push(id);counts.mic[id]++;});
-            if(item.value.aux){used.aux.push(item.value.aux);counts.aux[item.value.aux]++;}
           }else if(item.role==='ind'){
             item.value.ind.forEach(id=>{used.ind.push(id);counts.ind[id]++;});
           }else{
@@ -1035,7 +1074,7 @@ dialog h3{margin:0 0 8px}
     updateGenerateButton();
     if(!s){$('scaleOutput').innerHTML='<div class="empty">Escolha o mês e clique em <b>Gerar designações</b> para montar a escala.</div>';return;}
     if(!Number.isInteger(data.meetingDays.midweek)||!Number.isInteger(data.meetingDays.weekend)){
-      $('scaleOutput').innerHTML='<div class="empty">Selecione os dias das duas reuniões em <b>Configurações</b> para visualizar ou gerar as designações.</div>';
+      $('scaleOutput').innerHTML='<div class="empty">Selecione os dias das duas reuniões em <b>Configurações</b> para visualizar ou gerar a escala.</div>';
       return;
     }
     updateScheduleMeetingDates(s);
@@ -1072,15 +1111,15 @@ dialog h3{margin:0 0 8px}
     const daysSelected=Number.isInteger(data.meetingDays.midweek)&&Number.isInteger(data.meetingDays.weekend);
     $('generateBtn').disabled=!any||!daysSelected;
     $('generateBtn').title=!any
-      ?'Ative pelo menos uma função em Configurações para gerar as designações.'
+      ?'Ative pelo menos uma função em Configurações para gerar a escala.'
       :!daysSelected
-        ?'Selecione os dias das duas reuniões em Configurações para gerar as designações.'
+        ?'Selecione os dias das duas reuniões em Configurações para gerar a escala.'
         :'';
   }
   function otherAssignedIds(meeting,excludeRole){
     const ids=[];
     ROLE_ORDER.forEach(role=>{
-      if(role===excludeRole||role==='aux'||!isEnabled(role))return;
+      if(role===excludeRole||!isEnabled(role))return;
       const value=meeting[role];
       if(Array.isArray(value))ids.push(...value.filter(Boolean));
       else if(value)ids.push(value);
@@ -1091,6 +1130,7 @@ dialog h3{margin:0 0 8px}
     const schedule=data.schedules[key()],element=event.target;
     const weekIndex=Number(element.dataset.week),meetingIndex=Number(element.dataset.meeting),role=element.dataset.role;
     const meeting=schedule.weeks[weekIndex].meetings[meetingIndex],id=element.value;
+    const originalValue=Array.isArray(meeting[role])?[...meeting[role]]:meeting[role];
     if(!id){renderScale();return;}
     if(role==='mic'||role==='ind'){
       const index=Number(element.dataset.index),proposed=[...(meeting[role]||['',''])];
@@ -1098,18 +1138,24 @@ dialog h3{margin:0 0 8px}
       proposed[index]=id;
       const otherIds=otherAssignedIds(meeting,role);
       if(proposed.some(personId=>otherIds.includes(personId))){alert('A mesma pessoa não pode acumular funções diferentes na mesma reunião.');renderScale();return;}
-      if(role==='mic'&&isEnabled('aux')){
-        const valid=proposed.filter(personId=>data.people.find(person=>person.id===personId)?.roles.includes('aux'));
-        if(!valid.length){alert('Pelo menos uma das duas pessoas de Microfones Volantes precisa estar autorizada para Auxiliar de Palco.');renderScale();return;}
-        meeting.aux=proposed.includes(meeting.aux)&&valid.includes(meeting.aux)?meeting.aux:valid[0];
-      }
       meeting[role]=proposed;
     }else if(role==='aux'){
-      if(!meeting.mic.includes(id)){alert('O Auxiliar de Palco precisa ser uma das pessoas designadas para Microfones Volantes.');renderScale();return;}
+      if(otherAssignedIds(meeting,role).includes(id)){alert('A mesma pessoa não pode acumular funções diferentes na mesma reunião.');renderScale();return;}
       meeting.aux=id;
     }else{
       if(otherAssignedIds(meeting,role).includes(id)){alert('A mesma pessoa não pode acumular funções diferentes na mesma reunião.');renderScale();return;}
       meeting[role]=id;
+    }
+    if(data.weeklyUnification&&!WEEKEND_ONLY.includes(role)){
+      const counterpart=schedule.weeks[weekIndex].meetings[meetingIndex===0?1:0];
+      const value=Array.isArray(meeting[role])?[...meeting[role]]:meeting[role];
+      const ids=Array.isArray(value)?value.filter(Boolean):value?[value]:[];
+      if(counterpart&&ids.some(personId=>otherAssignedIds(counterpart,role).includes(personId))){
+        alert('Não foi possível manter a unificação: uma das pessoas já está em outra função na reunião correspondente.');
+        meeting[role]=originalValue;
+        renderScale();return;
+      }
+      if(counterpart)counterpart[role]=value;
     }
     save();renderScale();
   }
@@ -1131,8 +1177,7 @@ dialog h3{margin:0 0 8px}
     document.querySelectorAll('input[name="newRole"]').forEach(input=>input.checked=false);
   }
   function renderPeople(){
-    const query=normalizeName(peopleSearch);
-    const filteredPeople=data.people.filter(p=>normalizeName(p.name).includes(query)).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{sensitivity:'base',numeric:true}));
+    const filteredPeople=data.people.filter(p=>p.name.toLocaleLowerCase('pt-BR').includes(peopleSearch.toLocaleLowerCase('pt-BR')));
     const count=data.people.length;
     $('peopleCount').innerHTML=`<strong>${count}</strong> ${count===1?'participante cadastrado':'participantes cadastrados'}`;
     if(!count){
@@ -1147,7 +1192,7 @@ dialog h3{margin:0 0 8px}
       const tags=p.roles.filter(isEnabled).map(role=>`<span class="permission-tag ${role}">${roleLabels[role]}</span>`).join('');
       return `<div class="person">
         <div class="person-name">${escapeHtml(p.name)}</div>
-        <div class="permissions">${tags||'<span class="permission-none">Sem Permissões</span>'}</div>
+        <div class="permissions">${tags||'<span class="permission-none">Sem Permições</span>'}</div>
         <div class="person-actions">
           <button class="secondary small" data-edit="${p.id}" type="button">Editar</button>
           <button class="danger small" data-delete="${p.id}" type="button">Excluir</button>
@@ -1170,8 +1215,7 @@ dialog h3{margin:0 0 8px}
     const p=data.people.find(x=>x.id===editId),v=$('editName').value.trim();
     if(!p)return;
     if(!v){alert('Digite um nome para o participante.');return;}
-    const duplicate=data.people.find(x=>x.id!==editId&&normalizeName(x.name)===normalizeName(v));
-    if(duplicate){alert(`Já existe um participante chamado "${duplicate.name}". Escolha um nome diferente para evitar cadastros duplicados.`);return;}
+    if(data.people.some(x=>x.id!==editId&&normalizeName(x.name)===normalizeName(v))){alert('Já existe um participante com esse nome. Escolha outro nome para evitar duplicidade.');return;}
     p.name=v;
     const editIds={pres:'editRolePres',reader:'editRoleReader',ind:'editRoleInd',av:'editRoleAv',mic:'editRoleMic',aux:'editRoleAux'};
     const hiddenRoles=p.roles.filter(role=>!isEnabled(role));
@@ -1183,14 +1227,14 @@ dialog h3{margin:0 0 8px}
   function requestDeleteParticipant(id){
     const p=data.people.find(x=>x.id===id);if(!p)return;
     pendingDeleteId=id;
-    $('deleteParticipantText').textContent=`Você está prestes a excluir "${p.name}" da lista de participantes. As designações já geradas não serão apagadas, mas poderão mostrar o nome como indisponível. Essa ação não poderá ser desfeita automaticamente. Deseja continuar?`;
+    $('deleteParticipantText').textContent=`Deseja excluir ${p.name}? As escalas já geradas serão mantidas, mas o nome poderá aparecer como indisponível.`;
     $('deleteParticipantDialog').showModal();
   }
   $('cancelDeleteParticipant').onclick=()=>{$('deleteParticipantDialog').close();pendingDeleteId=null;};
   $('confirmDeleteParticipant').onclick=()=>{
     if(!pendingDeleteId)return;
     data.people=data.people.filter(x=>x.id!==pendingDeleteId);
-    pendingDeleteId=null;save();$('deleteParticipantDialog').close();renderPeople();renderScale();showPeopleToast('Participante excluído. As designações anteriores foram mantidas.');
+    pendingDeleteId=null;save();$('deleteParticipantDialog').close();renderPeople();renderScale();
   };
 
   function cloneWeekForPdfUnified(week){
@@ -1254,8 +1298,7 @@ dialog h3{margin:0 0 8px}
   function addPerson(){
     const v=$('newPerson').value.trim();
     if(!v){alert('Digite o nome do participante antes de adicionar.');$('newPerson').focus();return;}
-    const duplicate=data.people.find(p=>normalizeName(p.name)===normalizeName(v));
-    if(duplicate){alert(`O participante "${duplicate.name}" já está cadastrado. Não é possível adicionar o mesmo nome duas vezes. Pesquise pelo nome para localizar o cadastro existente.`);$('newPerson').focus();return;}
+    if(data.people.some(p=>normalizeName(p.name)===normalizeName(v))){alert('Esse participante já está cadastrado. Confira a lista ou pesquise pelo nome.');$('newPerson').focus();return;}
     const roles=[...document.querySelectorAll('input[name="newRole"]:checked')].map(input=>input.value).filter(isEnabled);
     if(!roles.length){alert('Selecione pelo menos uma atividade visível para a qual esta pessoa está autorizada.');document.querySelector('[data-permission-role]:not(.hidden) input')?.focus();return;}
     data.people.push({id:'p'+Date.now()+Math.random().toString(16).slice(2,6),name:v,roles});
@@ -1270,10 +1313,10 @@ dialog h3{margin:0 0 8px}
   $('clearPeopleSearch').onclick=()=>{$('peopleSearch').value='';peopleSearch='';updateSearchClearButton();renderPeople();$('peopleSearch').focus();};
   function requestGenerate(){
     if(!Number.isInteger(data.meetingDays.midweek)||!Number.isInteger(data.meetingDays.weekend)){
-      alert('Antes de gerar as designações, selecione em Configurações os dias das reuniões de meio e fim de semana.');
+      alert('Selecione os dias das reuniões de meio e fim de semana em Configurações antes de gerar a escala.');
       return;
     }
-    if(!ROLE_ORDER.some(isEnabled)){alert('Ative pelo menos uma função em Configurações antes de gerar as designações.');return;}
+    if(!ROLE_ORDER.some(isEnabled)){alert('Ative pelo menos uma função em Configurações antes de gerar a escala.');return;}
     pendingKey=key();
     if(data.schedules[pendingKey])$('confirmDialog').showModal();else doGenerate();
   }
@@ -1401,12 +1444,12 @@ dialog h3{margin:0 0 8px}
     renderSystemInfo();
     updateGenerateButton();
     setSettingsStatus('Backup importado com sucesso. Seus dados foram restaurados.');
-    alert('Backup importado com sucesso! Os dados anteriores deste dispositivo foram substituídos pelos dados do arquivo.');
+    alert('Backup importado com sucesso!');
   };
   $('deleteAllDataBtn').onclick=()=>$('deleteAllDataDialog').showModal();
   $('cancelDeleteAllData').onclick=()=>$('deleteAllDataDialog').close();
   $('confirmDeleteAllData').onclick=()=>{
-    data={people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},meetingDays:{midweek:null,weekend:null},lastBackupAt:null};
+    data={people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},meetingDays:{midweek:null,weekend:null},weeklyUnification:false,lastBackupAt:null};
     save();
     $('deleteAllDataDialog').close();
     renderComposition();
@@ -1419,13 +1462,75 @@ dialog h3{margin:0 0 8px}
     setSettingsStatus('Todos os dados foram apagados deste dispositivo.');
     alert('Todos os dados foram apagados.');
   };
-  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',String(x===b));});
-    ['scaleView','participantsView','settingsView'].forEach(view=>$(view).classList.toggle('hidden',b.dataset.view!==view));
-    b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
+  const tabButtons=[...document.querySelectorAll('.tab')];
+  const viewIds=['scaleView','participantsView','settingsView'];
+  const viewsTrack=$('viewsTrack'),viewsViewport=$('viewsViewport');
+  let activeViewIndex=0;
+  function setTrackPosition(index,animate=true){
+    if(!viewsTrack)return;
+    viewsTrack.classList.toggle('is-dragging',!animate);
+    viewsTrack.style.transition=animate?'':'none';
+    viewsTrack.style.transform=`translate3d(${-index*100}%,0,0)`;
+    if(!animate){void viewsTrack.offsetWidth;viewsTrack.style.transition='';}
+    const activeView=$(viewIds[index]);
+    if(activeView)viewsViewport.style.height=activeView.offsetHeight+'px';
+  }
+  function activateTab(button){
+    const nextIndex=tabButtons.indexOf(button);
+    if(nextIndex<0)return;
+    activeViewIndex=nextIndex;
+    tabButtons.forEach((x,i)=>{x.classList.toggle('active',i===nextIndex);x.setAttribute('aria-selected',String(i===nextIndex));});
+    if(window.innerWidth<=680){
+      setTrackPosition(nextIndex,true);
+    }else{
+      viewIds.forEach((view,i)=>$(view).classList.toggle('hidden',i!==nextIndex));
+    }
+    button.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
     document.querySelector('.tabs').classList.remove('hidden');
     $('menuBtn').setAttribute('aria-expanded','true');
-  }));
+  }
+  tabButtons.forEach(b=>b.addEventListener('click',()=>activateTab(b)));
+
+  let swipe=null;
+  viewsViewport.addEventListener('touchstart',event=>{
+    if(window.innerWidth>680||event.touches.length!==1)return;
+    const target=event.target;
+    if(target.closest('input,select,textarea,button,a,dialog,[contenteditable="true"]')){swipe=null;return;}
+    const t=event.touches[0];swipe={x:t.clientX,y:t.clientY,lastX:t.clientX,lastTime:Date.now(),dx:0,locked:false};
+  },{passive:true});
+  viewsViewport.addEventListener('touchmove',event=>{
+    if(!swipe||window.innerWidth>680||event.touches.length!==1)return;
+    const t=event.touches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;
+    if(!swipe.locked){
+      if(Math.abs(dy)>Math.abs(dx)*1.15){swipe=null;return;}
+      if(Math.abs(dx)<7)return;
+      swipe.locked=true;viewsTrack.classList.add('is-dragging');
+    }
+    if(swipe.locked){
+      const atEdge=(activeViewIndex===0&&dx>0)||(activeViewIndex===tabButtons.length-1&&dx<0);
+      const resisted=atEdge?dx*.28:dx;
+      viewsTrack.style.transform=`translate3d(calc(${-activeViewIndex*100}% + ${resisted}px),0,0)`;
+      swipe.dx=dx;swipe.lastX=t.clientX;swipe.lastTime=Date.now();
+      if(event.cancelable)event.preventDefault();
+    }
+  },{passive:false});
+  function finishSwipe(){
+    if(!swipe)return;
+    const dx=swipe.dx,elapsed=Math.max(1,Date.now()-swipe.lastTime),velocity=Math.abs(dx)/Math.max(1,Date.now()-swipe.startTime||elapsed);
+    if(swipe.locked){
+      let next=activeViewIndex;
+      if(Math.abs(dx)>viewsViewport.clientWidth*.22||Math.abs(dx)>35&&velocity>.45)next=Math.max(0,Math.min(tabButtons.length-1,activeViewIndex+(dx<0?1:-1)));
+      swipe=null;
+      activateTab(tabButtons[next]);
+    }else swipe=null;
+  }
+  viewsViewport.addEventListener('touchend',finishSwipe,{passive:true});
+  viewsViewport.addEventListener('touchcancel',finishSwipe,{passive:true});
+  window.addEventListener('resize',()=>{
+    if(window.innerWidth<=680){setTrackPosition(activeViewIndex,true);}
+    else{viewIds.forEach((view,i)=>$(view).classList.toggle('hidden',i!==activeViewIndex));viewsViewport.style.height='';}
+  });
+  if(window.innerWidth<=680){viewIds.forEach((view,i)=>$(view).classList.toggle('hidden',false));setTrackPosition(0,false);}
   $('menuBtn').setAttribute('aria-expanded','true');
   $('menuBtn').onclick=()=>{
     const tabs=document.querySelector('.tabs');
