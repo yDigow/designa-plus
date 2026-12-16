@@ -361,6 +361,25 @@ dialog h3{margin:0 0 8px}
   .unify-box{margin-top:14px;padding:12px 14px 13px;border:1px solid #d3dce8;border-radius:12px;background:#f3f6fa}
   .unify-box .role-row{min-height:40px;padding:0}
   .unify-box .note{margin:4px 0 0;max-width:52ch}
+  .chip{border:1px solid #cbd6e3;background:#fff;color:#435a75;border-radius:999px;padding:7px 13px;font-weight:700;font-size:12.5px;min-height:36px;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+  .chip:hover:not([aria-pressed="true"]){background:#eef2f7;border-color:#aebfd2}
+  .chip[aria-pressed="true"]{background:#405875;border-color:#405875;color:#fff}
+  .role-filter{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .person.paused{background:#f3f5f8}
+  .person.paused .person-name{opacity:.6}
+  .paused-tag{background:#eceff3;border-color:#d5dbe3;color:#5f6d7c}
+  .month-nav{display:flex;align-items:center;gap:8px;width:100%;max-width:420px}
+  .nav-arrow{flex:0 0 auto;width:46px;height:46px;border:1px solid #cbd6e3;border-radius:12px;background:#fff;color:#405875;font-size:24px;line-height:1;cursor:pointer;transition:background .18s,border-color .18s}
+  .nav-arrow:hover{background:#f3f6fa;border-color:#aebfd2}
+  .nav-label{flex:1;min-width:0;min-height:46px;border:1px solid #cbd6e3;border-radius:12px;background:#fff;color:#29384a;font-size:17px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .18s,border-color .18s}
+  .nav-label:hover{background:#f3f6fa;border-color:#aebfd2}
+  .nav-dot{display:none;width:8px;height:8px;border-radius:50%;background:#4f8a62}
+  .nav-dot.on{display:inline-block}
+  .picker-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:18px}
+  .month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .month-grid button{min-height:46px;border:1px solid #cbd6e3;border-radius:10px;background:#fff;color:#29384a;font-weight:600;cursor:pointer}
+  .month-grid button[aria-pressed="true"]{background:#405875;border-color:#405875;color:#fff}
+  .month-grid button.has::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#4f8a62;margin-left:6px;vertical-align:middle}
   .load-notice{margin:0 0 14px;padding:11px 14px;border:1px solid #e6d9b4;border-radius:12px;background:#fbf6e6;color:#6f5a22;font-size:13px;line-height:1.45}
   .load-notice-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
   .load-notice ul{margin:6px 0 0;padding-left:18px}
@@ -378,10 +397,15 @@ dialog h3{margin:0 0 8px}
   html[data-theme="dark"] .switch:checked{background:#91a9c7}
   html[data-theme="dark"] .switch::after{background:#e5eaf0}
   html[data-theme="dark"] .switch:checked::after{background:#142033}
+  html[data-theme="dark"] .chip,html[data-theme="dark"] .nav-arrow,html[data-theme="dark"] .nav-label,html[data-theme="dark"] .month-grid button{background:#263344;border-color:#46566a;color:#e5eaf0}
+  html[data-theme="dark"] .chip[aria-pressed="true"],html[data-theme="dark"] .month-grid button[aria-pressed="true"]{background:#91a9c7;border-color:#91a9c7;color:#142033}
+  html[data-theme="dark"] .person.paused{background:#202b39}
+  html[data-theme="dark"] .paused-tag{background:#354458;border-color:#4b5d73;color:#c0cad6}
+  html[data-theme="dark"] .nav-dot,html[data-theme="dark"] .month-grid button.has::after{background:#7fc397}
   html[data-theme="dark"] .load-notice{background:#3a3322;border-color:#6a5c35;color:#ecdcae}
   html[data-theme="dark"] .role-day-note{color:#9eafc2}
 }
-@media(max-width:680px){.meeting-day-fields{grid-template-columns:1fr}}
+@media(max-width:680px){.meeting-day-fields{grid-template-columns:1fr}.month-nav{max-width:none}}
 
 /* Tema escuro: restrito à interface em tela; cards de escala e PDFs permanecem intactos. */
 @media screen{
@@ -472,21 +496,18 @@ dialog h3{margin:0 0 8px}
     <div class="print-header" id="printHeader" style="display:none"><h1 id="printHeaderTitle"></h1><p id="printHeaderPeriod"></p></div>
     <section class="panel controls-panel no-print">
       <div class="controls">
-        <div class="date-fields">
-          <div class="field">
-            <label for="monthSelect">MÊS</label>
-            <select id="monthSelect"></select>
-          </div>
-          <div class="field">
-            <label for="yearSelect">ANO</label>
-            <select id="yearSelect"></select>
-          </div>
+        <div class="month-nav">
+          <button type="button" class="nav-arrow" id="prevMonthBtn" aria-label="Mês anterior">‹</button>
+          <button type="button" class="nav-label" id="monthLabelBtn" aria-haspopup="dialog"><span id="monthLabelText"></span><span class="nav-dot" id="monthDot" title="Este mês já tem escala"></span></button>
+          <button type="button" class="nav-arrow" id="nextMonthBtn" aria-label="Próximo mês">›</button>
         </div>
+        <div class="hidden"><select id="monthSelect"></select><select id="yearSelect"></select></div>
         <div class="action-buttons">
           <button class="primary" id="generateBtn">GERAR DESIGNAÇÕES</button>
           <button class="danger" id="clearBtn" disabled>LIMPAR DESIGNAÇÕES</button>
           <button class="secondary" id="printBtn">IMPRIMIR</button>
           <button class="secondary" id="shareBtn">COMPARTILHAR PDF</button>
+          <button class="secondary" id="shareImgBtn">COMPARTILHAR IMAGEM</button>
         </div>
       </div>
       <p class="hint">As semanas são organizadas de segunda-feira a domingo. Para manter a semana completa, a primeira ou a última pode incluir dias do mês vizinho.</p>
@@ -509,15 +530,16 @@ dialog h3{margin:0 0 8px}
           <label for="newPerson">NOME DO PARTICIPANTE</label>
           <input id="newPerson" type="text" placeholder="Digite o nome" autocomplete="off">
         </div>
+        <div class="unify-box" style="margin:0 0 12px"><label class="role-row"><span class="role-text"><span>Participante ativo</span><span class="role-day-note">Desative para afastar do sorteio sem excluir</span></span><input type="checkbox" class="switch" id="newActive" checked></label></div>
         <fieldset class="registration-permissions">
           <legend>Permissões para designação</legend>
-          <div class="permission-options" id="newPermissionOptions">
-            <label data-permission-role="pres"><input type="checkbox" name="newRole" value="pres"> Presidente da Reunião</label>
-            <label data-permission-role="reader"><input type="checkbox" name="newRole" value="reader"> Leitor da Sentinela</label>
-            <label data-permission-role="ind"><input type="checkbox" name="newRole" value="ind"> Indicadores</label>
-            <label data-permission-role="av"><input type="checkbox" name="newRole" value="av"> Áudio e Vídeo</label>
-            <label data-permission-role="mic"><input type="checkbox" name="newRole" value="mic"> Microfones Volantes</label>
-            <label data-permission-role="aux"><input type="checkbox" name="newRole" value="aux"> Auxiliar de Palco</label>
+          <div class="role-list" id="newPermissionOptions">
+            <label class="role-row" data-permission-role="pres"><span class="role-text"><span>Presidente da Reunião</span></span><input type="checkbox" class="switch" name="newRole" value="pres"></label>
+            <label class="role-row" data-permission-role="reader"><span class="role-text"><span>Leitor da Sentinela</span></span><input type="checkbox" class="switch" name="newRole" value="reader"></label>
+            <label class="role-row" data-permission-role="ind"><span class="role-text"><span>Indicadores</span></span><input type="checkbox" class="switch" name="newRole" value="ind"></label>
+            <label class="role-row" data-permission-role="av"><span class="role-text"><span>Áudio e Vídeo</span></span><input type="checkbox" class="switch" name="newRole" value="av"></label>
+            <label class="role-row" data-permission-role="mic"><span class="role-text"><span>Microfones Volantes</span></span><input type="checkbox" class="switch" name="newRole" value="mic"></label>
+            <label class="role-row" data-permission-role="aux"><span class="role-text"><span>Auxiliar de Palco</span></span><input type="checkbox" class="switch" name="newRole" value="aux"></label>
           </div>
         </fieldset>
         <div class="add-person-actions">
@@ -533,6 +555,7 @@ dialog h3{margin:0 0 8px}
           <button class="clear-search" id="clearPeopleSearch" type="button" aria-label="Limpar busca" title="Limpar busca">×</button>
         </div>
       </div>
+      <div class="role-filter" id="roleFilter" role="group" aria-label="Filtrar por função"></div>
       <div id="peopleList" class="people-list" aria-live="polite"></div>
     </section>
   </main>
@@ -606,6 +629,11 @@ dialog h3{margin:0 0 8px}
 <button class="back-top no-print" id="backTopBtn" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 <div class="people-toast" id="peopleToast" role="status" aria-live="polite"></div>
 
+<dialog id="monthDialog">
+  <div class="picker-head"><button type="button" class="nav-arrow" id="pickPrevYear" aria-label="Ano anterior">‹</button><strong id="pickYear"></strong><button type="button" class="nav-arrow" id="pickNextYear" aria-label="Próximo ano">›</button></div>
+  <div class="month-grid" id="monthGrid"></div>
+  <div class="dialog-actions"><button class="secondary" id="closeMonthDialog" type="button">Fechar</button></div>
+</dialog>
 <dialog id="confirmDialog">
   <h3>Substituir designações?</h3>
   <p>Este mês já possui uma escala. Deseja substituí-la por uma nova?</p>
@@ -644,15 +672,16 @@ dialog h3{margin:0 0 8px}
     <label for="editName">NOME</label>
     <input id="editName" type="text">
   </div>
+  <div class="unify-box"><label class="role-row"><span class="role-text"><span>Participante ativo</span><span class="role-day-note">Desative para afastar do sorteio sem excluir</span></span><input type="checkbox" class="switch" id="editActive" checked></label></div>
   <fieldset class="edit-permissions">
     <legend>Permissões para designação</legend>
-    <div class="permission-options" id="editPermissionOptions">
-      <label data-permission-role="pres"><input type="checkbox" id="editRolePres"> Presidente da Reunião</label>
-      <label data-permission-role="reader"><input type="checkbox" id="editRoleReader"> Leitor da Sentinela</label>
-      <label data-permission-role="ind"><input type="checkbox" id="editRoleInd"> Indicadores</label>
-      <label data-permission-role="av"><input type="checkbox" id="editRoleAv"> Áudio e Vídeo</label>
-      <label data-permission-role="mic"><input type="checkbox" id="editRoleMic"> Microfones Volantes</label>
-      <label data-permission-role="aux"><input type="checkbox" id="editRoleAux"> Auxiliar de Palco</label>
+    <div class="role-list" id="editPermissionOptions">
+      <label class="role-row" data-permission-role="pres"><span class="role-text"><span>Presidente da Reunião</span></span><input type="checkbox" class="switch" id="editRolePres"></label>
+      <label class="role-row" data-permission-role="reader"><span class="role-text"><span>Leitor da Sentinela</span></span><input type="checkbox" class="switch" id="editRoleReader"></label>
+      <label class="role-row" data-permission-role="ind"><span class="role-text"><span>Indicadores</span></span><input type="checkbox" class="switch" id="editRoleInd"></label>
+      <label class="role-row" data-permission-role="av"><span class="role-text"><span>Áudio e Vídeo</span></span><input type="checkbox" class="switch" id="editRoleAv"></label>
+      <label class="role-row" data-permission-role="mic"><span class="role-text"><span>Microfones Volantes</span></span><input type="checkbox" class="switch" id="editRoleMic"></label>
+      <label class="role-row" data-permission-role="aux"><span class="role-text"><span>Auxiliar de Palco</span></span><input type="checkbox" class="switch" id="editRoleAux"></label>
     </div>
   </fieldset>
   <div class="dialog-actions">
@@ -880,7 +909,7 @@ dialog h3{margin:0 0 8px}
     const schedules=value.data.schedules;
     Object.values(schedules).forEach(schedule=>updateScheduleMeetingDates(schedule,meetingDays));
     return {
-      people:value.data.people.map(p=>({id:p.id,name:p.name,roles:fixRoleDeps([...new Set(p.roles)])})),
+      people:value.data.people.map(p=>({id:p.id,name:p.name,active:p.active!==false,roles:fixRoleDeps([...new Set(p.roles)])})),
       schedules,
       enabledRoles,
       meetingDays,
@@ -908,7 +937,7 @@ dialog h3{margin:0 0 8px}
   function initDates(){
     $('monthSelect').innerHTML=months.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
     const now=new Date();$('monthSelect').value=now.getMonth();
-    const y=now.getFullYear();$('yearSelect').innerHTML=Array.from({length:6},(_,i)=>y+i).map(v=>`<option>${v}</option>`).join('');$('yearSelect').value=y;
+    const y=now.getFullYear();$('yearSelect').innerHTML=Array.from({length:9},(_,i)=>y-3+i).map(v=>`<option>${v}</option>`).join('');$('yearSelect').value=y;
   }
   function key(){return `${$('yearSelect').value}-${String(Number($('monthSelect').value)+1).padStart(2,'0')}`;}
   function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
@@ -924,7 +953,7 @@ dialog h3{margin:0 0 8px}
     }
     return weeks;
   }
-  function eligible(role){return data.people.filter(p=>p.roles.includes(role));}
+  function eligible(role){return data.people.filter(p=>p.active!==false&&p.roles.includes(role));}
   function choose(arr){return arr[Math.floor(Math.random()*arr.length)];}
   function combinations(items,count){
     const result=[];
@@ -1189,6 +1218,7 @@ dialog h3{margin:0 0 8px}
     box.querySelector('button').onclick=()=>{noticeKey=null;renderLoadNotice(null);};
   }
   function renderScale(){
+    updateMonthNav();
     const k=key(),s=data.schedules[k];
     $('clearBtn').disabled=!s;
     updateGenerateButton();
@@ -1311,7 +1341,14 @@ dialog h3{margin:0 0 8px}
     }
     save();renderScale();
   }
-  let peopleSearch='';
+  let peopleSearch='',roleFilter='all';
+  const FILTER_LABELS={pres:'Presidente',reader:'Leitor',ind:'Indicadores',av:'Áudio e Vídeo',mic:'Microfones',aux:'Auxiliar'};
+  function renderRoleFilter(){
+    if(roleFilter!=='all'&&!isEnabled(roleFilter))roleFilter='all';
+    const items=[['all','Todos'],...ROLE_ORDER.filter(isEnabled).map(r=>[r,FILTER_LABELS[r]])];
+    $('roleFilter').innerHTML=items.map(([v,l])=>`<button type="button" class="chip" data-filter="${v}" aria-pressed="${roleFilter===v}">${l}</button>`).join('');
+  }
+  $('roleFilter').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;roleFilter=b.dataset.filter;renderPeople();});
   const roleLabels=ROLE_LABELS;
   let peopleToastTimer=null;
   function showPeopleToast(message){
@@ -1332,14 +1369,15 @@ dialog h3{margin:0 0 8px}
   const syncNewAuxMic=linkAuxMic(document.querySelector('input[name="newRole"][value="aux"]'),document.querySelector('input[name="newRole"][value="mic"]'));
   const syncEditAuxMic=linkAuxMic($('editRoleAux'),$('editRoleMic'));
   function resetAddForm(){
-    $('newPerson').value='';
+    $('newPerson').value='';$('newActive').checked=true;
     document.querySelectorAll('input[name="newRole"]').forEach(input=>input.checked=false);
     syncNewAuxMic();
   }
   function renderPeople(){
-    const filteredPeople=data.people.filter(p=>p.name.toLocaleLowerCase('pt-BR').includes(peopleSearch.toLocaleLowerCase('pt-BR')));
+    renderRoleFilter();
+    const filteredPeople=data.people.filter(p=>p.name.toLocaleLowerCase('pt-BR').includes(peopleSearch.toLocaleLowerCase('pt-BR'))&&(roleFilter==='all'||p.roles.includes(roleFilter)));
     const count=data.people.length;
-    $('peopleCount').innerHTML=`<strong>${count}</strong> ${count===1?'participante cadastrado':'participantes cadastrados'}`;
+    $('peopleCount').innerHTML=(peopleSearch||roleFilter!=='all')&&count?`<strong>${filteredPeople.length}</strong> de <strong>${count}</strong> participantes`:`<strong>${count}</strong> ${count===1?'participante cadastrado':'participantes cadastrados'}`;
     if(!count){
       $('peopleList').innerHTML='<div class="people-empty">Nenhum participante cadastrado ainda. Toque em <b>Adicionar participante</b> para começar.</div>';
       return;
@@ -1350,9 +1388,10 @@ dialog h3{margin:0 0 8px}
     }
     $('peopleList').innerHTML=filteredPeople.map(p=>{
       const tags=p.roles.filter(isEnabled).map(role=>`<span class="permission-tag ${role}">${roleLabels[role]}</span>`).join('');
-      return `<div class="person">
+      const paused=p.active===false;
+      return `<div class="person${paused?' paused':''}">
         <div class="person-name">${escapeHtml(p.name)}</div>
-        <div class="permissions">${tags||'<span class="permission-none">Sem Permissões</span>'}</div>
+        <div class="permissions">${(paused?'<span class="permission-tag paused-tag">Pausado</span>':'')+(tags||'<span class="permission-none">Sem Permissões</span>')}</div>
         <div class="person-actions">
           <button class="secondary small" data-edit="${p.id}" type="button">Editar</button>
           <button class="danger small" data-delete="${p.id}" type="button">Excluir</button>
@@ -1365,7 +1404,7 @@ dialog h3{margin:0 0 8px}
   function openEdit(id){
     const p=data.people.find(p=>p.id===id);if(!p)return;
     editId=id;
-    $('editName').value=p.name;
+    $('editName').value=p.name;$('editActive').checked=p.active!==false;
     const editIds={pres:'editRolePres',reader:'editRoleReader',ind:'editRoleInd',av:'editRoleAv',mic:'editRoleMic',aux:'editRoleAux'};
     ROLE_ORDER.forEach(role=>$(editIds[role]).checked=p.roles.includes(role));
     syncEditAuxMic();
@@ -1378,7 +1417,7 @@ dialog h3{margin:0 0 8px}
     if(!p)return;
     if(!v){alert('Digite um nome para o participante.');return;}
     if(data.people.some(x=>x.id!==editId&&normalizeName(x.name)===normalizeName(v))){alert('Já existe um participante com esse nome. Escolha outro nome para evitar duplicidade.');return;}
-    p.name=v;
+    p.name=v;p.active=$('editActive').checked;
     const editIds={pres:'editRolePres',reader:'editRoleReader',ind:'editRoleInd',av:'editRoleAv',mic:'editRoleMic',aux:'editRoleAux'};
     const hiddenRoles=p.roles.filter(role=>!isEnabled(role));
     const visibleRoles=ROLE_ORDER.filter(role=>isEnabled(role)&&$(editIds[role]).checked);
@@ -1465,7 +1504,7 @@ dialog h3{margin:0 0 8px}
     if(data.people.some(p=>normalizeName(p.name)===normalizeName(v))){alert('Esse participante já está cadastrado. Confira a lista ou pesquise pelo nome.');$('newPerson').focus();return;}
     const roles=[...document.querySelectorAll('input[name="newRole"]:checked')].map(input=>input.value).filter(isEnabled);
     if(!roles.length){alert('Selecione pelo menos uma atividade visível para a qual esta pessoa está autorizada.');document.querySelector('[data-permission-role]:not(.hidden) input')?.focus();return;}
-    data.people.push({id:'p'+Date.now()+Math.random().toString(16).slice(2,6),name:v,roles});
+    data.people.push({id:'p'+Date.now()+Math.random().toString(16).slice(2,6),name:v,active:$('newActive').checked,roles});
     resetAddForm();setAddFormOpen(false);peopleSearch='';$('peopleSearch').value='';updateSearchClearButton();save();renderPeople();showPeopleToast('Participante adicionado com sucesso.');
   }
   $('toggleAddPersonBtn').onclick=()=>setAddFormOpen(true);
@@ -1522,7 +1561,7 @@ dialog h3{margin:0 0 8px}
     if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
     if(!window.jspdf?.jsPDF)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
   }
-  async function buildPdf(s){
+  async function buildPdf(s,collect){
     await ensurePdfLibraries();
     const {jsPDF}=window.jspdf;
     const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
@@ -1557,6 +1596,7 @@ dialog h3{margin:0 0 8px}
         if(box.scrollHeight>boxPx+1)box.style.height='auto';
         const rect=wrapper.getBoundingClientRect();
         const canvas=await html2canvas(wrapper,{scale:2,backgroundColor:'#ffffff',useCORS:true,width:rect.width,height:rect.height,windowWidth:rect.width,scrollX:0,scrollY:0});
+        if(collect)collect.push(canvas);
         const imageHeight=canvas.height*contentWidth/canvas.width;
         const img=canvas.toDataURL('image/jpeg',0.94);
         if(start>0)pdf.addPage();
@@ -1570,6 +1610,21 @@ dialog h3{margin:0 0 8px}
     return pdf;
   }
 
+  $('shareImgBtn').onclick=async()=>{
+    const s=data.schedules[key()];if(!s){alert('Gere as designações antes de compartilhar.');return;}
+    const btn=$('shareImgBtn');btn.disabled=true;const original=btn.textContent;btn.textContent='GERANDO IMAGEM…';
+    try{
+      const canvases=[];await buildPdf(s,canvases);
+      const base=`Designações_Mecânicas_${months[s.month]}_${s.year}`;
+      const files=await Promise.all(canvases.map((c,i)=>new Promise(res=>c.toBlob(b=>res(new File([b],`${base}_${i+1}.png`,{type:'image/png'})),'image/png'))));
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:`DESIGNAÇÕES MECÂNICAS - ${months[s.month].toLocaleUpperCase('pt-BR')}`});}
+      else{
+        files.forEach((f,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);},i*400));
+        alert('As imagens foram geradas e baixadas (uma por folha). Neste navegador, o compartilhamento direto não está disponível.');
+      }
+    }catch(e){if(e.name!=='AbortError')alert('Não foi possível gerar as imagens. Verifique sua conexão com a internet e tente novamente.');}
+    finally{btn.disabled=false;btn.textContent=original;}
+  };
   $('shareBtn').onclick=async()=>{
     const s=data.schedules[key()];if(!s){alert('Gere as designações antes de compartilhar.');return;}
     const btn=$('shareBtn');btn.disabled=true;const original=btn.textContent;btn.textContent='GERANDO PDF…';
@@ -1704,6 +1759,35 @@ dialog h3{margin:0 0 8px}
   $('backTopBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
   window.addEventListener('scroll',()=>$('backTopBtn').classList.toggle('visible',window.scrollY>420),{passive:true});
   $('monthSelect').onchange=renderScale;$('yearSelect').onchange=renderScale;
+  function updateMonthNav(){
+    $('monthLabelText').textContent=`${months[Number($('monthSelect').value)]} ${$('yearSelect').value}`;
+    $('monthDot').classList.toggle('on',Boolean(data.schedules[key()]));
+  }
+  function setMonth(m,y){
+    if(![...$('yearSelect').options].some(o=>Number(o.value)===y)){const o=document.createElement('option');o.textContent=y;$('yearSelect').appendChild(o);}
+    $('monthSelect').value=m;$('yearSelect').value=y;renderScale();
+  }
+  function shiftMonth(d){
+    let m=Number($('monthSelect').value)+d,y=Number($('yearSelect').value);
+    if(m<0){m=11;y--;}else if(m>11){m=0;y++;}
+    setMonth(m,y);
+  }
+  let pickerYear=0;
+  function renderMonthPicker(){
+    $('pickYear').textContent=pickerYear;
+    const cm=Number($('monthSelect').value),cy=Number($('yearSelect').value);
+    $('monthGrid').innerHTML=months.map((name,i)=>{
+      const has=data.schedules[`${pickerYear}-${String(i+1).padStart(2,'0')}`];
+      return `<button type="button" data-m="${i}" class="${has?'has':''}" aria-pressed="${cm===i&&cy===pickerYear}">${name.slice(0,3)}</button>`;
+    }).join('');
+  }
+  $('prevMonthBtn').onclick=()=>shiftMonth(-1);
+  $('nextMonthBtn').onclick=()=>shiftMonth(1);
+  $('monthLabelBtn').onclick=()=>{pickerYear=Number($('yearSelect').value);renderMonthPicker();$('monthDialog').showModal();};
+  $('pickPrevYear').onclick=()=>{pickerYear--;renderMonthPicker();};
+  $('pickNextYear').onclick=()=>{pickerYear++;renderMonthPicker();};
+  $('closeMonthDialog').onclick=()=>$('monthDialog').close();
+  $('monthGrid').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;setMonth(Number(b.dataset.m),pickerYear);$('monthDialog').close();});
   initDates();renderComposition();renderMeetingDayOptions();renderPermissionControls();renderPeople();renderScale();renderSystemInfo();updateGenerateButton();
 })();
 </script>
