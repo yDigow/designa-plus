@@ -186,6 +186,8 @@ dialog h3{margin:0 0 8px}
   .person-actions{grid-column:2;grid-row:1}
 }
 
+/* Em tela, os grupos de folha não alteram o layout. */
+.print-page{display:contents}
 @media print{
   @page{size:A4 portrait;margin:6mm 8mm}
   body{background:#fff;color:#222;font-family:Arial,Helvetica,sans-serif}
@@ -199,11 +201,13 @@ dialog h3{margin:0 0 8px}
   .print-header p{font-size:11pt;margin:0;font-weight:700;text-transform:uppercase}
   .panel{border:0;box-shadow:none;padding:0;margin:0}
   #scaleOutput{display:block;width:100%}
+  .print-page{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;box-sizing:border-box;break-inside:avoid;page-break-inside:avoid}
+  .print-page:not(:last-child){break-after:page;page-break-after:always}
   .week{
-    width:118mm;
-    max-width:118mm;
+    width:128mm;
+    max-width:128mm;
     padding:8px 10px 9px;
-    margin:0 auto 8mm;
+    margin:0 auto;
     border-radius:8px;
     border:0;
     break-inside:avoid;
@@ -222,7 +226,7 @@ dialog h3{margin:0 0 8px}
   }
   #printHeaderPeriod{display:none!important}
   .week h2{
-    font-size:12px;
+    font-size:13px;
     font-weight:700;
     text-align:center;
     margin:0 0 7px;
@@ -254,24 +258,24 @@ dialog h3{margin:0 0 8px}
     print-color-adjust:exact;
   }
   table{font-size:11px;border-collapse:collapse;width:100%;margin:0}
-  td,td.assignment-cell{border:1px solid var(--line);padding:0;height:25px;vertical-align:middle}
+  td,td.assignment-cell{border:1px solid var(--line);padding:0;height:var(--row-h,25px);vertical-align:middle}
   .meeting.wed,.meeting.midweek{border-color:var(--wed-head)}
   .meeting.sat,.meeting.weekend{border-color:var(--sat-head)}
   .meeting.wed td,.meeting.midweek td{border-color:var(--wed-head)!important}
   .meeting.sat td,.meeting.weekend td{border-color:var(--sat-head)!important}
-  td.role{width:39%;padding:4px 6px;font-size:11px;font-weight:700;letter-spacing:.15px;color:#2b343e;vertical-align:middle;text-align:center}
+  td.role{width:39%;padding:4px 6px;font-size:11.5px;font-weight:700;letter-spacing:.15px;color:#2b343e;vertical-align:middle;text-align:center}
   tbody tr:nth-child(odd){background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   tbody tr:nth-child(even){background:#f0f3f6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .names,.names.single{height:25px}
+  .names,.names.single{height:var(--row-h,25px)}
   .names select{
     appearance:none;
     -webkit-appearance:none;
     color:#222;
-    font-size:10.5px;
+    font-size:11.5px;
     font-weight:700;
-    height:25px;
-    min-height:25px;
-    line-height:25px;
+    height:var(--row-h,25px);
+    min-height:var(--row-h,25px);
+    line-height:var(--row-h,25px);
     padding:0 3px;
     vertical-align:middle;
     text-align:center;
@@ -339,22 +343,45 @@ dialog h3{margin:0 0 8px}
 
 @media screen{
   .composition-card{grid-column:1/-1}
-  .composition-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px;margin-top:2px}
-  .composition-options label{display:flex;align-items:center;gap:8px;min-height:34px;color:#536477;font-size:13px;letter-spacing:0}
-  .composition-options input{width:17px;height:17px;accent-color:#405875;flex:0 0 auto}
-  .composition-mic-label{grid-column:1/-1}
   .role-day-note{font-size:11px;font-weight:500;color:#8290a0}
-  .composition-options label:has(input:disabled){opacity:.55}
+  .role-list{display:flex;flex-direction:column;margin-top:2px}
+  .role-list>*+*{border-top:1px solid #e3e9f0}
+  .role-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:6px 2px;cursor:pointer;color:var(--ink);font-size:14px;font-weight:600;letter-spacing:0}
+  .role-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .role-nest{margin:0 0 8px 12px;padding-left:18px;border-left:2px solid #d3dce8}
+  .role-nest .role-row{position:relative;min-height:44px;font-size:13px}
+  .role-nest .role-row::before{content:"";position:absolute;left:-18px;top:50%;width:14px;border-top:2px solid #d3dce8}
+  .role-row:has(.switch:disabled){opacity:.5;cursor:not-allowed}
+  .switch{appearance:none;-webkit-appearance:none;position:relative;flex:0 0 auto;width:44px;height:26px;margin:0;border:0;border-radius:999px;background:#c3cddb;cursor:pointer;transition:background .18s}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .18s}
+  .switch:checked{background:#405875}
+  .switch:checked::after{transform:translateX(18px)}
+  .switch:disabled{cursor:not-allowed}
+  @media(prefers-reduced-motion:reduce){.switch,.switch::after{transition:none}}
+  .unify-box{margin-top:14px;padding:12px 14px 13px;border:1px solid #d3dce8;border-radius:12px;background:#f3f6fa}
+  .unify-box .role-row{min-height:40px;padding:0}
+  .unify-box .note{margin:4px 0 0;max-width:52ch}
+  .load-notice{margin:0 0 14px;padding:11px 14px;border:1px solid #e6d9b4;border-radius:12px;background:#fbf6e6;color:#6f5a22;font-size:13px;line-height:1.45}
+  .load-notice-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .load-notice ul{margin:6px 0 0;padding-left:18px}
+  .load-notice-close{border:0;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer;width:32px;height:32px;border-radius:50%}
   .meeting-days-card{grid-column:1/-1}
   .meeting-day-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .meeting-day-fields .field{min-width:0}
   .meeting-day-fields select{width:100%}
   .composition-hint{font-size:11px!important;flex:0 0 auto!important}
-  html[data-theme="dark"] .composition-options label{color:#d2dbe6}
+  html[data-theme="dark"] .role-row{color:#e5eaf0}
+  html[data-theme="dark"] .role-list>*+*{border-top-color:#3a4a5e}
+  html[data-theme="dark"] .role-nest,html[data-theme="dark"] .role-nest .role-row::before{border-color:#4a5b70}
+  html[data-theme="dark"] .unify-box{background:#1d2836;border-color:#46566a}
+  html[data-theme="dark"] .switch{background:#4a5b70}
+  html[data-theme="dark"] .switch:checked{background:#91a9c7}
+  html[data-theme="dark"] .switch::after{background:#e5eaf0}
+  html[data-theme="dark"] .switch:checked::after{background:#142033}
+  html[data-theme="dark"] .load-notice{background:#3a3322;border-color:#6a5c35;color:#ecdcae}
   html[data-theme="dark"] .role-day-note{color:#9eafc2}
-  html[data-theme="dark"] .composition-options input{accent-color:#91a9c7}
 }
-@media(max-width:680px){.composition-options{grid-template-columns:1fr}.meeting-day-fields{grid-template-columns:1fr}}
+@media(max-width:680px){.meeting-day-fields{grid-template-columns:1fr}}
 
 /* Tema escuro: restrito à interface em tela; cards de escala e PDFs permanecem intactos. */
 @media screen{
@@ -464,6 +491,7 @@ dialog h3{margin:0 0 8px}
       </div>
       <p class="hint">As semanas são organizadas de segunda-feira a domingo. Para manter a semana completa, a primeira ou a última pode incluir dias do mês vizinho.</p>
     </section>
+    <div id="loadNotice" class="load-notice no-print hidden" role="status"></div>
     <section id="scaleOutput">
       <div class="empty">Escolha o mês e toque em <b>Gerar designações</b> para montar a escala.</div>
     </section>
@@ -516,18 +544,20 @@ dialog h3{margin:0 0 8px}
         <article class="setting-card composition-card">
           <h3>Composição da escala</h3>
           <p>Ative as funções que deseja incluir nas tabelas. As escolhas ficam salvas neste dispositivo e também são incluídas no backup.</p>
-          <div class="permission-options composition-options" id="compositionOptions">
-            <label><input type="checkbox" data-config-role="pres"> Presidente da Reunião <span class="role-day-note">(fim de semana)</span></label>
-            <label><input type="checkbox" data-config-role="reader"> Leitor da Sentinela <span class="role-day-note">(fim de semana)</span></label>
-            <label><input type="checkbox" data-config-role="ind"> Indicadores</label>
-            <label><input type="checkbox" data-config-role="av"> Áudio e Vídeo</label>
-            <label class="composition-mic-label"><input type="checkbox" data-config-role="mic"> Microfones Volantes</label>
-            <label><input type="checkbox" data-config-role="aux"> Auxiliar de Palco <span class="role-day-note">(requer microfone)</span></label>
+          <div class="role-list" id="compositionOptions">
+            <label class="role-row"><span class="role-text"><span>Presidente da Reunião</span><span class="role-day-note">somente fim de semana</span></span><input type="checkbox" class="switch" data-config-role="pres"></label>
+            <label class="role-row"><span class="role-text"><span>Leitor da Sentinela</span><span class="role-day-note">somente fim de semana</span></span><input type="checkbox" class="switch" data-config-role="reader"></label>
+            <label class="role-row"><span class="role-text"><span>Indicadores</span></span><input type="checkbox" class="switch" data-config-role="ind"></label>
+            <label class="role-row"><span class="role-text"><span>Áudio e Vídeo</span></span><input type="checkbox" class="switch" data-config-role="av"></label>
+            <div class="role-group">
+              <label class="role-row"><span class="role-text"><span>Microfones Volantes</span></span><input type="checkbox" class="switch" data-config-role="mic"></label>
+              <div class="role-nest"><label class="role-row"><span class="role-text"><span>Auxiliar de Palco</span><span class="role-day-note">uma das pessoas do microfone</span></span><input type="checkbox" class="switch" data-config-role="aux"></label></div>
+            </div>
           </div>
           <p class="composition-hint" id="compositionHint">Todas as funções começam ativadas. Desative somente as que não deseja utilizar.</p>
-          <div class="weekly-unification-option" style="margin-top:12px;padding-top:12px;border-top:1px solid #dce2e7">
-            <label style="display:flex;align-items:flex-start;gap:8px;line-height:1.4;color:var(--ink)"><input type="checkbox" id="weeklyUnificationToggle" style="margin-top:2px"> Unificar designações da semana</label>
-            <p class="note" style="margin:5px 0 0 25px">As mesmas pessoas manterão as funções nas reuniões de meio e fim de semana. Presidente e Leitor continuam somente no fim de semana.</p>
+          <div class="unify-box">
+            <label class="role-row"><span class="role-text"><span>Unificar designações da semana</span></span><input type="checkbox" class="switch" id="weeklyUnificationToggle"></label>
+            <p class="note">As mesmas pessoas manterão as funções nas reuniões de meio e fim de semana. Presidente e Leitor continuam somente no fim de semana.</p>
           </div>
         </article>
         <article class="setting-card meeting-days-card">
@@ -1119,27 +1149,64 @@ dialog h3{margin:0 0 8px}
     const selects=values.map((value,index)=>`<select data-week="${weekIndex}" data-meeting="${meetingIndex}" data-role="${role}" ${multi?`data-index="${index}"`:''}>${optionsFor(role,value,allowed)}</select>`).join('');
     return `<tr><td class="role">${roleLabel(role).toLocaleUpperCase('pt-BR')}</td><td class="assignment-cell"><div class="names${multi?'':' single'}">${selects}</div></td></tr>`;
   }
+  let noticeKey=null;
+  function printMetrics(){
+    const n=ROLE_ORDER.filter(isEnabled).length<=4?3:2;
+    const mid=ROLE_ORDER.filter(r=>enabledForMeeting(r,0)).length,wk=ROLE_ORDER.filter(r=>enabledForMeeting(r,1)).length;
+    const meetings=(mid?1:0)+(wk?1:0),rows=mid+wk,firstH=264,otherH=282,gap=8;
+    const fixed=14+6*meetings+(meetings>1?1.6:0);
+    let rowMm=6.6;
+    if(rows)rowMm=Math.max(6.6,Math.min(9,((firstH-(n-1)*gap)/n-fixed)/rows));
+    return {n,rowMm:Math.round(rowMm*10)/10,firstH,otherH};
+  }
+  function computeLoadNotes(sch){
+    const notes=[];
+    ROLE_ORDER.filter(isEnabled).forEach(role=>{
+      const people=eligible(role);if(people.length<2)return;
+      const counts=Object.fromEntries(people.map(p=>[p.id,0]));
+      sch.weeks.forEach(week=>{
+        const seen=new Set();
+        week.meetings.forEach((meeting,mi)=>{
+          if(!enabledForMeeting(role,mi))return;
+          const v=meeting[role];
+          (Array.isArray(v)?v:[v]).filter(Boolean).forEach(id=>{
+            if(data.weeklyUnification){if(seen.has(id))return;seen.add(id);}
+            if(id in counts)counts[id]++;
+          });
+        });
+      });
+      const avg=Object.values(counts).reduce((a,b)=>a+b,0)/people.length;
+      people.forEach(p=>{if(counts[p.id]-avg>=2)notes.push(`${p.name}: ${counts[p.id]} em ${ROLE_LABELS[role]} (média ${avg.toLocaleString('pt-BR',{maximumFractionDigits:1})})`);});
+    });
+    return notes;
+  }
+  function renderLoadNotice(sch){
+    const box=$('loadNotice');
+    const notes=(sch&&noticeKey===key())?computeLoadNotes(sch):[];
+    if(!notes.length){box.classList.add('hidden');box.innerHTML='';return;}
+    box.classList.remove('hidden');
+    box.innerHTML=`<div class="load-notice-head"><strong>Alguém aparece bem mais que os outros</strong><button type="button" class="load-notice-close" aria-label="Fechar aviso">×</button></div><ul>${notes.map(n=>`<li>${escapeHtml(n)}</li>`).join('')}</ul>`;
+    box.querySelector('button').onclick=()=>{noticeKey=null;renderLoadNotice(null);};
+  }
   function renderScale(){
     const k=key(),s=data.schedules[k];
     $('clearBtn').disabled=!s;
     updateGenerateButton();
-    if(!s){$('scaleOutput').innerHTML='<div class="empty">Escolha o mês e clique em <b>Gerar designações</b> para montar a escala.</div>';return;}
+    if(!s){renderLoadNotice(null);$('scaleOutput').innerHTML='<div class="empty">Escolha o mês e clique em <b>Gerar designações</b> para montar a escala.</div>';return;}
     if(!Number.isInteger(data.meetingDays.midweek)||!Number.isInteger(data.meetingDays.weekend)){
       $('scaleOutput').innerHTML='<div class="empty">Selecione os dias das duas reuniões em <b>Configurações</b> para visualizar ou gerar a escala.</div>';
       return;
     }
     updateScheduleMeetingDates(s);
-    const totalWeeks=s.weeks.length;
-    const activeFunctionCount=ROLE_ORDER.filter(isEnabled).length;
-    const weeksPerPage=activeFunctionCount<=4?3:2;
-    $('scaleOutput').innerHTML=s.weeks.map((week,weekIndex)=>{
+    const m=printMetrics(),weeksPerPage=m.n;
+    $('scaleOutput').style.setProperty('--row-h',m.rowMm+'mm');
+    const weekHtml=s.weeks.map((week,weekIndex)=>{
       const start=new Date(week.start+'T12:00:00'),end=new Date(week.end+'T12:00:00');
       const color=['blue','green','peach'][weekIndex%3];
-      const breakClass=((weekIndex+1)%weeksPerPage===0&&weekIndex<totalWeeks-1)?' page-break-after':'';
       const title=start.getMonth()===end.getMonth()&&start.getFullYear()===end.getFullYear()
         ?`SEMANA DE ${start.getDate()}–${end.getDate()} DE ${months[end.getMonth()].toUpperCase()}`
         :`SEMANA DE ${start.getDate()} DE ${months[start.getMonth()].toUpperCase()}–${end.getDate()} DE ${months[end.getMonth()].toUpperCase()}`;
-      return `<article class="week ${color}${breakClass}">
+      return `<article class="week ${color}">
         <h2>${title}</h2>
         <div class="meetings">${week.meetings.map((meeting,meetingIndex)=>{
           const date=new Date(meeting.date+'T12:00:00');
@@ -1154,7 +1221,11 @@ dialog h3{margin:0 0 8px}
           </section>`;
         }).join('')}</div>
       </article>`;
-    }).join('');
+    });
+    const pages=[];
+    for(let i=0;i<weekHtml.length;i+=weeksPerPage)pages.push(weekHtml.slice(i,i+weeksPerPage));
+    $('scaleOutput').innerHTML=pages.map((group,pi)=>`<div class="print-page" style="height:${((pi===0?m.firstH:m.otherH)*group.length/weeksPerPage).toFixed(1)}mm">${group.join('')}</div>`).join('');
+    renderLoadNotice(s);
     $('scaleOutput').querySelectorAll('select').forEach(select=>select.addEventListener('change',onAssignmentChange));
   }
   function updateGenerateButton(){
@@ -1187,7 +1258,18 @@ dialog h3{margin:0 0 8px}
     const snap=m=>({mic:[...(m.mic||['',''])],aux:m.aux,[role]:Array.isArray(m[role])?[...m[role]]:m[role]});
     const backup=snap(meeting);
     const syncRoles=[role];
-    if(!id){renderScale();return;}
+    if(!id){
+      const cleared=[role];
+      if(role==='mic'||role==='ind'){
+        const next=[...(meeting[role]||['','']) ];next[Number(element.dataset.index)]='';meeting[role]=next;
+        if(role==='mic'&&comboActive&&meeting.aux&&!next.includes(meeting.aux)){meeting.aux='';cleared.push('aux');}
+      }else meeting[role]='';
+      if(data.weeklyUnification&&!WEEKEND_ONLY.includes(role)){
+        const counterpart=schedule.weeks[weekIndex].meetings[meetingIndex===0?1:0];
+        if(counterpart)cleared.forEach(r=>{counterpart[r]=Array.isArray(meeting[r])?[...meeting[r]]:meeting[r];});
+      }
+      save();renderScale();return;
+    }
     if(role==='mic'||role==='ind'){
       const index=Number(element.dataset.index),proposed=[...(meeting[role]||['',''])];
       if(proposed[1-index]===id){alert(`A mesma pessoa não pode ocupar os dois lugares de ${roleLabel(role)} na reunião.`);renderScale();return;}
@@ -1319,12 +1401,12 @@ dialog h3{margin:0 0 8px}
     pendingDeleteId=null;save();$('deleteParticipantDialog').close();renderPeople();renderScale();
   };
 
-  function cloneWeekForPdfUnified(week){
+  function cloneWeekForPdfUnified(week,rowPx){
     const clone=week.cloneNode(true);
     clone.classList.remove('page-break-after');
     const pdfWeekBg=week.classList.contains('blue')?'#cfdbe6':week.classList.contains('green')?'#d2e2d7':'#e5d3c5';
-    clone.style.cssText='width:118mm;max-width:118mm;padding:8px 10px 9px;margin:0 auto 8mm;border:0;border-radius:8px;background:'+pdfWeekBg+';break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;';
-    clone.querySelector('h2').style.cssText='font-size:12px;font-weight:700;text-align:center;margin:0 0 6px;letter-spacing:.35px;color:#2b343e;text-transform:uppercase;line-height:normal;';
+    clone.style.cssText='width:128mm;max-width:128mm;padding:8px 10px 9px;margin:0 auto;border:0;border-radius:8px;background:'+pdfWeekBg+';break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;';
+    clone.querySelector('h2').style.cssText='font-size:13px;font-weight:700;text-align:center;margin:0 0 6px;letter-spacing:.35px;color:#2b343e;text-transform:uppercase;line-height:normal;';
     clone.querySelectorAll('.meeting').forEach(meeting=>{
       const isWed=meeting.classList.contains('midweek')||meeting.classList.contains('wed');
       const border=isWed?'#3e5161':'#46564f';
@@ -1338,9 +1420,9 @@ dialog h3{margin:0 0 8px}
         td.style.borderColor=border;
         td.style.borderWidth='1px';
         td.style.borderStyle='solid';
-        td.style.fontSize='11px';
+        td.style.fontSize='11.5px';
         td.style.verticalAlign='middle';
-        td.style.height='25px';
+        td.style.height=rowPx+'px';
         if(td.classList.contains('role')){
           td.style.width='39%';
           td.style.padding='4px 6px';
@@ -1358,15 +1440,15 @@ dialog h3{margin:0 0 8px}
     clone.querySelectorAll('select').forEach(sel=>{
       const span=document.createElement('span');
       span.textContent=(sel.options[sel.selectedIndex]?.text||'—').replace(/ \(excluído\)$/,'');
-      span.style.cssText='display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;font-weight:700;line-height:25px;padding:0 4px;color:#222;width:100%;height:25px;min-width:0;overflow:hidden;white-space:nowrap;';
+      span.style.cssText=`display:flex;align-items:center;justify-content:center;text-align:center;font-size:11.5px;font-weight:700;line-height:${rowPx}px;padding:0 4px;color:#222;width:100%;height:${rowPx}px;min-width:0;overflow:hidden;white-space:nowrap;`;
       sel.replaceWith(span);
     });
 
     clone.querySelectorAll('.names').forEach(namesDiv=>{
       const isSingle=namesDiv.classList.contains('single');
       namesDiv.style.cssText=isSingle
-        ?'display:grid;grid-template-columns:1fr;width:100%;height:25px;align-items:stretch;'
-        :'display:grid;grid-template-columns:1fr 1fr;width:100%;height:25px;align-items:stretch;';
+        ?`display:grid;grid-template-columns:1fr;width:100%;height:${rowPx}px;align-items:stretch;`
+        :`display:grid;grid-template-columns:1fr 1fr;width:100%;height:${rowPx}px;align-items:stretch;`;
       const spans=namesDiv.querySelectorAll('span');
       if(spans.length===2){
         const meetingElement=namesDiv.closest('.meeting');
@@ -1403,7 +1485,7 @@ dialog h3{margin:0 0 8px}
     if(data.schedules[pendingKey])$('confirmDialog').showModal();else doGenerate();
   }
   function doGenerate(){
-    try{const year=Number($('yearSelect').value),month=Number($('monthSelect').value);data.schedules[key()]=generate(year,month);save();renderScale();}
+    try{const year=Number($('yearSelect').value),month=Number($('monthSelect').value);data.schedules[key()]=generate(year,month);noticeKey=key();save();renderScale();}
     catch(e){alert(e.message);}
   }
   $('generateBtn').onclick=requestGenerate;
@@ -1448,10 +1530,10 @@ dialog h3{margin:0 0 8px}
     const pageWidth=210,pageHeight=297,sideMargin=8,topMargin=6,bottomMargin=6;
     const contentWidth=pageWidth-sideMargin*2;
     const contentHeight=pageHeight-topMargin-bottomMargin;
-    const activeFunctionCount=ROLE_ORDER.filter(isEnabled).length;
-    const weeksPerPage=activeFunctionCount<=4?3:2;
+    const m=printMetrics(),weeksPerPage=m.n,MM=96/25.4,rowPx=m.rowMm*MM,contentPx=contentHeight*MM;
 
     for(let start=0;start<sourceWeeks.length;start+=weeksPerPage){
+      const chunk=sourceWeeks.slice(start,start+weeksPerPage);
       const wrapper=document.createElement('div');
       wrapper.style.cssText=`position:fixed;left:-12000px;top:0;width:${contentWidth}mm;padding:0;margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;`;
       if(start===0){
@@ -1460,36 +1542,26 @@ dialog h3{margin:0 0 8px}
         const h=document.createElement('h1');
         h.textContent=`DESIGNAÇÕES MECÂNICAS - ${months[s.month].toLocaleUpperCase('pt-BR')}`;
         h.style.cssText='font-family:Arial,Helvetica,sans-serif;font-size:17pt;line-height:normal;white-space:nowrap;width:max-content;max-width:none;margin:0 0 2mm;font-weight:700;text-align:center;';
-        const period=document.createElement('p');
-        period.textContent='';
-        period.style.cssText='display:none;font-family:Arial,Helvetica,sans-serif;font-size:11pt;line-height:normal;margin:0;font-weight:700;text-transform:uppercase;';
-        header.append(h,period);
+        header.appendChild(h);
         wrapper.appendChild(header);
       }
-      const chunk=sourceWeeks.slice(start,start+weeksPerPage);
-      chunk.forEach((w,idx)=>{
-        const cloned=cloneWeekForPdfUnified(w);
-        if(idx===chunk.length-1)cloned.style.marginBottom='0';
-        wrapper.appendChild(cloned);
-      });
+      const box=document.createElement('div');
+      box.style.cssText='display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;width:100%;box-sizing:border-box;';
+      chunk.forEach(w=>box.appendChild(cloneWeekForPdfUnified(w,rowPx)));
+      wrapper.appendChild(box);
       document.body.appendChild(wrapper);
       try{
-        const captureWidth=wrapper.getBoundingClientRect().width;
-        const canvas=await html2canvas(wrapper,{
-          scale:2,
-          backgroundColor:'#ffffff',
-          useCORS:true,
-          width:captureWidth,
-          windowWidth:captureWidth,
-          scrollX:0,
-          scrollY:0
-        });
+        const headerPx=start===0?wrapper.firstChild.getBoundingClientRect().height+6*MM:0;
+        const boxPx=(contentPx-headerPx)/weeksPerPage*chunk.length;
+        box.style.height=boxPx+'px';
+        if(box.scrollHeight>boxPx+1)box.style.height='auto';
+        const rect=wrapper.getBoundingClientRect();
+        const canvas=await html2canvas(wrapper,{scale:2,backgroundColor:'#ffffff',useCORS:true,width:rect.width,height:rect.height,windowWidth:rect.width,scrollX:0,scrollY:0});
         const imageHeight=canvas.height*contentWidth/canvas.width;
         const img=canvas.toDataURL('image/jpeg',0.94);
         if(start>0)pdf.addPage();
         const fitScale=Math.min(1,contentHeight/imageHeight);
-        const finalWidth=contentWidth*fitScale;
-        const finalHeight=imageHeight*fitScale;
+        const finalWidth=contentWidth*fitScale,finalHeight=imageHeight*fitScale;
         pdf.addImage(img,'JPEG',sideMargin+(contentWidth-finalWidth)/2,topMargin,finalWidth,finalHeight,undefined,'FAST');
       }finally{
         wrapper.remove();
