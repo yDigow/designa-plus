@@ -226,7 +226,7 @@ dialog h3{margin:0 0 8px}
   }
   #printHeaderPeriod{display:none!important}
   .week h2{
-    font-size:13px;
+    font-size:var(--f-week,13px);
     font-weight:700;
     text-align:center;
     margin:0 0 7px;
@@ -246,7 +246,7 @@ dialog h3{margin:0 0 8px}
   }
   .meeting-title{
     color:#fff;
-    font-size:11.5px;
+    font-size:var(--f-meet,11.5px);
     font-weight:700;
     letter-spacing:.35px;
     padding:4.5px 6px;
@@ -263,7 +263,7 @@ dialog h3{margin:0 0 8px}
   .meeting.sat,.meeting.weekend{border-color:var(--sat-head)}
   .meeting.wed td,.meeting.midweek td{border-color:var(--wed-head)!important}
   .meeting.sat td,.meeting.weekend td{border-color:var(--sat-head)!important}
-  td.role{width:39%;padding:4px 6px;font-size:11.5px;font-weight:700;letter-spacing:.15px;color:#2b343e;vertical-align:middle;text-align:center}
+  td.role{width:39%;padding:4px 6px;font-size:var(--f-body,11.5px);font-weight:700;letter-spacing:.15px;color:#2b343e;vertical-align:middle;text-align:center}
   tbody tr:nth-child(odd){background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   tbody tr:nth-child(even){background:#f0f3f6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .names,.names.single{height:var(--row-h,25px)}
@@ -271,7 +271,7 @@ dialog h3{margin:0 0 8px}
     appearance:none;
     -webkit-appearance:none;
     color:#222;
-    font-size:11.5px;
+    font-size:var(--f-body,11.5px);
     font-weight:700;
     height:var(--row-h,25px);
     min-height:var(--row-h,25px);
@@ -488,6 +488,104 @@ dialog h3{margin:0 0 8px}
 @media print{
   html[data-theme="dark"] body{background:#fff!important;color:#222!important;color-scheme:light}
 }
+
+/* ====== ABA ESCALA — visual próprio da tela (PDF, imagem e impressão não usam estas regras) ====== */
+@media screen{
+  #scaleOutput{display:none}
+  #scaleScreen{--sc-ink:#29384a;--sc-muted:#68788b;--sc-card:#fff;--sc-line:#e1e8f0;--sc-chip:#eef3f8;--sc-chip-line:#cfd9e5;--sc-chip-hover:#aebfd2;--sc-warn-bg:#fff7e6;--sc-warn-line:#e0bd72;--sc-warn-ink:#8a5f12;--sc-ok:#3f7a53;--sc-mid:#3e5161;--sc-wk:#46564f;--sc-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%2368788b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  html[data-theme="dark"] #scaleScreen{--sc-ink:#edf2f7;--sc-muted:#aebccc;--sc-card:#202b39;--sc-line:#35455a;--sc-chip:#2b3a4d;--sc-chip-line:#4a5b70;--sc-chip-hover:#6a7f98;--sc-warn-bg:#3a3322;--sc-warn-line:#6a5c35;--sc-warn-ink:#ecdcae;--sc-ok:#7fc397;--sc-mid:#4f6a85;--sc-wk:#4f7468;--sc-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23aebccc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+  /* botões de ação */
+  .action-buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .share-group{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 13px;border:1px solid #d7e0ea;border-radius:12px;background:#f3f6fa}
+  .share-label{font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#7b899a;margin-right:4px}
+  .share-group .secondary{background:#fff;min-height:38px;padding:8px 13px}
+  #clearBtn{margin-left:auto;background:transparent;border-color:transparent;color:#99505a}
+  #clearBtn:hover:not(:disabled){background:#fbefef;border-color:#efd6d8}
+  html[data-theme="dark"] .share-group{background:#263344;border-color:#46566a}
+  html[data-theme="dark"] .share-label{color:#9eafc2}
+  html[data-theme="dark"] .share-group .secondary{background:#354458}
+  html[data-theme="dark"] #clearBtn{background:transparent;border-color:transparent;color:#f0b4ba}
+  html[data-theme="dark"] #clearBtn:hover:not(:disabled){background:#482f36;border-color:#70454e}
+
+  /* resumo do mês */
+  #scaleScreen .sc-summary{display:flex;align-items:center;justify-content:flex-end;margin:0 0 12px}
+  #scaleScreen .sc-toggleall{margin-left:auto;border:1px solid var(--sc-chip-line);background:var(--sc-card);color:var(--sc-ink);border-radius:999px;padding:8px 14px;min-height:38px;font-size:12px;font-weight:700;cursor:pointer;transition:background .18s,border-color .18s}
+  #scaleScreen .sc-toggleall:hover{background:var(--sc-chip);border-color:var(--sc-chip-hover)}
+
+  /* card da semana */
+  #scaleScreen .sw{--sw-bg:#dbe5ef;--sw-ink:#2b343e;--sw-line:#c0cfdd;margin:0 0 14px;border:1px solid var(--sw-line);border-radius:17px;background:var(--sc-card);overflow:hidden;box-shadow:0 4px 14px #263b550d}
+  html[data-theme="dark"] #scaleScreen .sw{--sw-bg:#263b52;--sw-ink:#edf2f7;--sw-line:#3d5875;box-shadow:none}
+  #scaleScreen .sw-head{list-style:none;position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 46px;min-height:56px;background:var(--sw-bg);color:var(--sw-ink);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+  #scaleScreen .sw-head::-webkit-details-marker{display:none}
+  #scaleScreen .sw-head:focus-visible{outline:3px solid #9bb4ca;outline-offset:-3px}
+  #scaleScreen .sw-main{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;text-align:center}
+  #scaleScreen .sw-title{font-size:15.5px;font-weight:800;letter-spacing:.1px;text-align:center}
+  #scaleScreen .sw-pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+  #scaleScreen .sw-pill{flex:0 0 auto;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.2px;white-space:nowrap;background:#ffffffb0;color:#2b343e}
+  #scaleScreen .sw-pill.now{background:#405875;color:#fff}
+  #scaleScreen .sw-pill.warn{background:var(--sc-warn-bg);color:var(--sc-warn-ink);border:1px solid var(--sc-warn-line)}
+  html[data-theme="dark"] #scaleScreen .sw-pill{background:#ffffff1c;color:#edf2f7}
+  html[data-theme="dark"] #scaleScreen .sw-pill.now{background:#91a9c7;color:#142033}
+  html[data-theme="dark"] #scaleScreen .sw-pill.warn{background:var(--sc-warn-bg);color:var(--sc-warn-ink)}
+  #scaleScreen .sw-chev{position:absolute;right:15px;top:50%;width:18px;height:18px;transform:translateY(-50%);transition:transform .2s}
+  #scaleScreen details[open]>.sw-head .sw-chev{transform:translateY(-50%) rotate(180deg)}
+  #scaleScreen .sw-body{padding:14px}
+
+  /* reuniões */
+  #scaleScreen .sm-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  #scaleScreen .sm-grid.one{grid-template-columns:1fr}
+  #scaleScreen .sm{--sm-c:var(--sc-mid);border:1px solid var(--sm-c);border-radius:13px;overflow:hidden;background:var(--sc-card);min-width:0}
+  #scaleScreen .sm.weekend{--sm-c:var(--sc-wk)}
+  #scaleScreen .sm-head{display:flex;align-items:center;justify-content:center;padding:11px 14px;background:var(--sm-c);color:#fff;text-align:center}
+  #scaleScreen .sm-name{display:block;font-size:14.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+  #scaleScreen .sm-rows{padding:4px 14px 8px}
+  #scaleScreen .sr{display:grid;grid-template-columns:minmax(118px,38%) minmax(0,1fr);gap:6px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--sc-line)}
+  #scaleScreen .sr:first-child{border-top:0}
+  #scaleScreen .sr-role{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;font-weight:700;color:var(--sc-ink);line-height:1.25}
+  #scaleScreen .ri{flex:0 0 18px;width:18px;height:18px;color:var(--sm-c)}
+  html[data-theme="dark"] #scaleScreen .ri{color:#b8c8da}
+  #scaleScreen .sr-names{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+  #scaleScreen .sr.two .sr-names{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  /* etiquetas (listas de seleção) */
+  #scaleScreen .chip-select{appearance:none;-webkit-appearance:none;display:block;width:100%;min-width:0;min-height:42px;margin:0;padding:8px 30px 8px 14px;border:1px solid var(--sc-chip-line);border-radius:999px;background:var(--sc-chip) var(--sc-chev) no-repeat right 12px center/12px;color:var(--sc-ink);font:inherit;font-size:13.5px;font-weight:700;text-align:center;text-align-last:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:border-color .18s,background-color .18s,box-shadow .18s}
+  #scaleScreen .chip-select:hover{border-color:var(--sc-chip-hover)}
+  #scaleScreen .chip-select:focus-visible{outline:none;border-color:#7895b5;box-shadow:0 0 0 3px #7895b533}
+  #scaleScreen .chip-select.empty{background-color:var(--sc-warn-bg);border:1.5px dashed var(--sc-warn-line);color:var(--sc-warn-ink)}
+  html[data-theme="dark"] #scaleScreen .chip-select{color-scheme:dark}
+  html[data-theme="dark"] #scaleScreen .chip-select option{background:#263547;color:#f0f4f8}
+
+  /* estado vazio */
+  #scaleScreen .sc-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 20px;text-align:center;border:1.5px dashed var(--sc-chip-line);border-radius:18px;background:var(--sc-card);color:var(--sc-muted)}
+  #scaleScreen .sc-empty svg{width:44px;height:44px;color:var(--sc-muted);opacity:.8}
+  #scaleScreen .sc-empty h3{margin:4px 0 0;font-size:17px;color:var(--sc-ink)}
+  #scaleScreen .sc-empty p{margin:0;font-size:13.5px;line-height:1.5;max-width:42ch}
+}
+@media screen and (max-width:680px){
+  .action-buttons{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .action-buttons button{width:100%;min-height:46px}
+  .share-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}
+  .share-label{grid-column:1/-1;margin:0 0 -2px}
+  .share-group .secondary{width:100%;min-height:44px;padding:8px 6px}
+  #clearBtn{margin-left:0;border-color:#efd6d8}
+  html[data-theme="dark"] #clearBtn{border-color:#70454e}
+  #scaleScreen .sc-summary{gap:8px}
+  #scaleScreen .sc-toggleall{width:100%;margin-left:0;min-height:42px}
+  #scaleScreen .sw{border-radius:15px}
+  #scaleScreen .sw-head{padding:12px 40px}
+  #scaleScreen .sw-chev{right:12px}
+  #scaleScreen .sw-title{font-size:14.5px}
+  #scaleScreen .sw-body{padding:10px}
+  #scaleScreen .sm-grid{grid-template-columns:1fr}
+  #scaleScreen .sm-rows{padding:2px 12px 6px}
+  #scaleScreen .sr{grid-template-columns:minmax(104px,36%) minmax(0,1fr)}
+  #scaleScreen .sr.two{grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:400px){
+  #scaleScreen .chip-select{padding:8px 24px 8px 10px;font-size:13px;background-position:right 9px center}
+}
+@media screen and (prefers-reduced-motion:reduce){#scaleScreen .sw-chev,#scaleScreen .chip-select{transition:none}}
 </style>
 </head>
 <body>
@@ -520,18 +618,20 @@ dialog h3{margin:0 0 8px}
         <div class="hidden"><select id="monthSelect"></select><select id="yearSelect"></select></div>
         <div class="action-buttons">
           <button class="primary" id="generateBtn">GERAR DESIGNAÇÕES</button>
+          <div class="share-group" role="group" aria-label="Exportar a escala">
+            <span class="share-label">Exportar</span>
+            <button class="secondary" id="printBtn">IMPRIMIR</button>
+            <button class="secondary" id="shareBtn">PDF</button>
+            <button class="secondary" id="shareImgBtn">IMAGEM</button>
+          </div>
           <button class="danger" id="clearBtn" disabled>LIMPAR DESIGNAÇÕES</button>
-          <button class="secondary" id="printBtn">IMPRIMIR</button>
-          <button class="secondary" id="shareBtn">COMPARTILHAR PDF</button>
-          <button class="secondary" id="shareImgBtn">COMPARTILHAR IMAGEM</button>
         </div>
       </div>
       <p class="hint">As semanas vão de segunda-feira a domingo. Cada semana pertence ao mês que tiver mais dias dela e aparece somente nesse mês.</p>
     </section>
     <div id="loadNotice" class="load-notice no-print hidden" role="status"></div>
-    <section id="scaleOutput">
-      <div class="empty">Escolha o mês e toque em <b>Gerar designações</b> para montar a escala.</div>
-    </section>
+    <section id="scaleScreen" class="no-print" aria-live="polite"></section>
+    <section id="scaleOutput" aria-hidden="true"></section>
   </main>
 
   <main id="participantsView" class="hidden">
@@ -733,10 +833,10 @@ dialog h3{margin:0 0 8px}
   const DAY_NAMES=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
   const DEFAULT_MEETING_DAYS={midweek:3,weekend:6};
   const CARD_LAYOUTS={
-    padrao:{label:'PADRÃO',width:128,radius:8,desc:'Cantos arredondados · largura atual'},
-    alt1:{label:'ALTERNATIVA 1',width:128,radius:0,desc:'Cantos retos · largura atual'},
-    alt2:{label:'ALTERNATIVA 2',width:165,radius:8,desc:'Cantos arredondados · mais largo'},
-    alt3:{label:'ALTERNATIVA 3',width:165,radius:0,desc:'Cantos retos · mais largo'}
+    padrao:{label:'PADRÃO',width:128,radius:8,body:12.4,meet:14,week:16,desc:'Cantos arredondados · largura atual'},
+    alt1:{label:'ALTERNATIVA 1',width:128,radius:0,body:12.4,meet:14,week:16,desc:'Cantos retos · largura atual'},
+    alt2:{label:'ALTERNATIVA 2',width:165,radius:8,body:14.5,meet:16.5,week:19,desc:'Cantos arredondados · mais largo'},
+    alt3:{label:'ALTERNATIVA 3',width:165,radius:0,body:14.5,meet:16.5,week:19,desc:'Cantos retos · mais largo'}
   };
   function validLayout(v){return Object.prototype.hasOwnProperty.call(CARD_LAYOUTS,v)?v:'padrao';}
   function applyTheme(theme,persist=true){
@@ -843,6 +943,9 @@ dialog h3{margin:0 0 8px}
     const l=CARD_LAYOUTS[validLayout(data.cardLayout)];
     document.documentElement.style.setProperty('--card-w',l.width+'mm');
     document.documentElement.style.setProperty('--card-r',l.radius+'px');
+    document.documentElement.style.setProperty('--f-body',l.body+'px');
+    document.documentElement.style.setProperty('--f-meet',l.meet+'px');
+    document.documentElement.style.setProperty('--f-week',l.week+'px');
   }
   function renderCardLayoutOptions(){
     const current=validLayout(data.cardLayout);
@@ -1211,7 +1314,7 @@ dialog h3{margin:0 0 8px}
     const n=data.deletedPeople&&data.deletedPeople[id];
     return n?{name:n,deleted:true}:null;
   }
-  function optionsFor(role,selected,allowedIds){
+  function optionsFor(role,selected,allowedIds,emptyLabel='—'){
     let list=eligible(role);
     if(allowedIds)list=list.filter(person=>allowedIds.includes(person.id));
     const options=list.map(person=>`<option value="${person.id}" ${person.id===selected?'selected':''}>${escapeHtml(person.name)}</option>`).join('');
@@ -1220,14 +1323,29 @@ dialog h3{margin:0 0 8px}
       const info=personInfo(selected);
       if(info)current=`<option value="${selected}" selected>${escapeHtml(info.name)}${info.deleted?' (excluído)':''}</option>`;
     }
-    return `<option value="" ${selected?'':'selected'}>—</option>${current}${options}`;
+    return `<option value="" ${selected?'':'selected'}>${emptyLabel}</option>${current}${options}`;
   }
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  let nameMeasureCtx=null;
+  function fitNameFont(text,multi){
+    const L=CARD_LAYOUTS[validLayout(data.cardLayout)];
+    if(!text)return null;
+    nameMeasureCtx=nameMeasureCtx||document.createElement('canvas').getContext('2d');
+    nameMeasureCtx.font=`700 ${L.body}px Arial`;
+    const need=nameMeasureCtx.measureText(text).width;
+    const inner=L.width*96/25.4-24;
+    const usable=inner*0.61/(multi?2:1)-9;
+    if(need<=usable)return null;
+    return Math.max(8,Math.floor(L.body*usable/need*10)/10);
+  }
   function assignmentRow(role,weekIndex,meetingIndex,meeting){
     const multi=role==='mic'||role==='ind';
     const values=multi?(meeting[role]||['','']):[meeting[role]||''];
     const allowed=(role==='aux'&&isEnabled('mic'))?(meeting.mic||[]).filter(Boolean):null;
-    const selects=values.map((value,index)=>`<select data-week="${weekIndex}" data-meeting="${meetingIndex}" data-role="${role}" ${multi?`data-index="${index}"`:''}>${optionsFor(role,value,allowed)}</select>`).join('');
+    const selects=values.map((value,index)=>{
+      const info=value?personInfo(value):null,fs=info?fitNameFont(info.name,multi):null;
+      return `<select data-week="${weekIndex}" data-meeting="${meetingIndex}" data-role="${role}" ${multi?`data-index="${index}"`:''}${fs?` style="font-size:${fs}px"`:''}>${optionsFor(role,value,allowed)}</select>`;
+    }).join('');
     return `<tr><td class="role">${roleLabel(role).toLocaleUpperCase('pt-BR')}</td><td class="assignment-cell"><div class="names${multi?'':' single'}">${selects}</div></td></tr>`;
   }
   let noticeKey=null;
@@ -1239,9 +1357,11 @@ dialog h3{margin:0 0 8px}
   }
   function printMetrics(){
     const mid=ROLE_ORDER.filter(r=>enabledForMeeting(r,0)).length,wk=ROLE_ORDER.filter(r=>enabledForMeeting(r,1)).length;
-    const meetings=(mid?1:0)+(wk?1:0),rows=mid+wk,firstH=264,otherH=282,gap=8,minRow=6.6,maxRow=9;
+    const meetings=(mid?1:0)+(wk?1:0),rows=mid+wk,firstH=264,otherH=282,gap=6,minRow=6.2,maxRow=9;
     // altura fixa de um card (faixa de cor, título da semana, títulos das reuniões), em mm
-    const fixed=15.1+6*meetings+(meetings>1?1.6:0);
+    const L=CARD_LAYOUTS[validLayout(data.cardLayout)];
+    const extraWeek=(L.week-13)*1.15*0.2646,extraMeet=(L.meet-11.5)*1.15*0.2646;
+    const fixed=15.1+extraWeek+meetings*(6+extraMeet)+(meetings>1?1.6:0);
     let n=3;
     if(rows){
       // quantos cards cabem na folha com a altura mínima de linha; entre 2 e 6 semanas por folha
@@ -1286,9 +1406,14 @@ dialog h3{margin:0 0 8px}
     const k=key(),s=data.schedules[k];
     $('clearBtn').disabled=!s;
     updateGenerateButton();
-    if(!s){renderLoadNotice(null);$('scaleOutput').innerHTML='<div class="empty">Escolha o mês e clique em <b>Gerar designações</b> para montar a escala.</div>';return;}
+    if(!s){
+      renderLoadNotice(null);$('scaleOutput').innerHTML='';
+      $('scaleScreen').innerHTML=`<div class="sc-empty">${CAL_ICON}<h3>Nenhuma escala em ${months[Number($('monthSelect').value)]} de ${$('yearSelect').value}</h3><p>Toque em <b>Gerar designações</b> para montar a escala deste mês.</p></div>`;
+      return;
+    }
     if(!Number.isInteger(data.meetingDays.midweek)||!Number.isInteger(data.meetingDays.weekend)){
-      $('scaleOutput').innerHTML='<div class="empty">Selecione os dias das duas reuniões em <b>Configurações</b> para visualizar ou gerar a escala.</div>';
+      $('scaleOutput').innerHTML='';
+      $('scaleScreen').innerHTML=`<div class="sc-empty">${CAL_ICON}<h3>Falta definir os dias das reuniões</h3><p>Escolha os dias do meio e do fim de semana em <b>Configurações</b> para ver e gerar a escala.</p></div>`;
       return;
     }
     updateScheduleMeetingDates(s);
@@ -1317,8 +1442,88 @@ dialog h3{margin:0 0 8px}
     for(let i=0;i<weekHtml.length;i+=weeksPerPage)pages.push(weekHtml.slice(i,i+weeksPerPage));
     $('scaleOutput').innerHTML=pages.map((group,pi)=>`<div class="print-page" style="height:${((pi===0?m.firstH:m.otherH)*group.length/weeksPerPage).toFixed(1)}mm">${group.join('')}</div>`).join('');
     renderLoadNotice(s);
-    $('scaleOutput').querySelectorAll('select').forEach(select=>select.addEventListener('change',onAssignmentChange));
+    renderScreen(s);
   }
+
+  // ===== Visual da aba Escala na tela (a cópia em #scaleOutput continua servindo só para imagem e impressão) =====
+  const CAL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>';
+  const CHEV_ICON='<svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const ROLE_ICONS={
+    pres:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+    reader:'<path d="M2 4.5h6a4 4 0 0 1 4 4V21a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V21a3 3 0 0 1 3-3h7z"/>',
+    ind:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+    av:'<rect x="2" y="3.5" width="20" height="13" rx="2.5"/><path d="M8 21h8M12 16.5V21"/>',
+    mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>',
+    aux:'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>'
+  };
+  function roleIcon(role){return `<svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ROLE_ICONS[role]||''}</svg>`;}
+  let weekOpenState={};
+  function countEmpty(meeting,mi){
+    let n=0;
+    ROLE_ORDER.filter(role=>enabledForMeeting(role,mi)).forEach(role=>{
+      const v=meeting[role];
+      if(Array.isArray(v))n+=v.filter(x=>!x).length;else if(!v)n++;
+    });
+    return n;
+  }
+  function weekEmpty(week){return week.meetings.reduce((sum,meeting,mi)=>sum+countEmpty(meeting,mi),0);}
+  function weekTitleHuman(week){
+    const a=new Date(week.start+'T12:00:00'),b=new Date(week.end+'T12:00:00');
+    const mn=i=>months[i].toLocaleLowerCase('pt-BR');
+    return a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()
+      ?`Semana de ${a.getDate()} a ${b.getDate()} de ${mn(b.getMonth())}`
+      :`Semana de ${a.getDate()} de ${mn(a.getMonth())} a ${b.getDate()} de ${mn(b.getMonth())}`;
+  }
+  function screenRow(role,weekIndex,meetingIndex,meeting){
+    const multi=role==='mic'||role==='ind';
+    const values=multi?(meeting[role]||['','']):[meeting[role]||''];
+    const allowed=(role==='aux'&&isEnabled('mic'))?(meeting.mic||[]).filter(Boolean):null;
+    const selects=values.map((value,index)=>`<select class="chip-select${value?'':' empty'}" aria-label="${roleLabel(role)}${multi?' '+(index+1):''}" data-week="${weekIndex}" data-meeting="${meetingIndex}" data-role="${role}" ${multi?`data-index="${index}"`:''}>${optionsFor(role,value,allowed,value?'Limpar designação':'+ Escolher')}</select>`).join('');
+    return `<div class="sr${multi?' two':''}"><div class="sr-role">${roleIcon(role)}<span>${roleLabel(role)}</span></div><div class="sr-names">${selects}</div></div>`;
+  }
+  function renderScreen(s){
+    const k=key(),today=dateKey(new Date()),mobile=window.innerWidth<=680;
+    const empties=s.weeks.map(weekEmpty);
+    let focus=s.weeks.findIndex(w=>w.start<=today&&today<=w.end);
+    if(focus<0)focus=empties.findIndex(n=>n>0);
+    if(focus<0)focus=0;
+    const state=weekOpenState[k]||(weekOpenState[k]={});
+    const isOpen=i=>(i in state)?state[i]:(mobile?i===focus:true);
+    const allOpen=s.weeks.every((w,i)=>isOpen(i));
+    const summary=`<div class="sc-summary"><button type="button" class="sc-toggleall" id="toggleAllWeeks">${allOpen?'Recolher todas':'Abrir todas'}</button></div>`;
+    const nowIndex=s.weeks.findIndex(w=>w.start<=today&&today<=w.end);
+    const weeks=s.weeks.map((week,weekIndex)=>{
+      const meetings=week.meetings.map((meeting,mi)=>{
+        const roles=ROLE_ORDER.filter(role=>enabledForMeeting(role,mi));
+        if(!roles.length)return '';
+        const type=mi===0?'midweek':'weekend';
+        const date=new Date(meeting.date+'T12:00:00');
+        return `<section class="sm ${type}"><header class="sm-head"><span class="sm-name">Reunião de ${meetingName(type)} · ${fmt(date)}</span></header><div class="sm-rows">${roles.map(role=>screenRow(role,weekIndex,mi,meeting)).join('')}</div></section>`;
+      }).filter(Boolean);
+      const e=empties[weekIndex];
+      const pills=(weekIndex===nowIndex?'<span class="sw-pill now">Esta semana</span>':'')+(e?`<span class="sw-pill warn">${e} ${e===1?'vaga':'vagas'}</span>`:'');
+      return `<details class="sw" data-i="${weekIndex}" ${isOpen(weekIndex)?'open':''}>
+        <summary class="sw-head"><span class="sw-main"><span class="sw-title">${weekTitleHuman(week)}</span>${pills?`<span class="sw-pills">${pills}</span>`:''}</span>${CHEV_ICON}</summary>
+        <div class="sw-body"><div class="sm-grid${meetings.length===1?' one':''}">${meetings.join('')}</div></div>
+      </details>`;
+    }).join('');
+    $('scaleScreen').innerHTML=summary+weeks;
+  }
+  $('scaleScreen').addEventListener('change',e=>{if(e.target.matches('select[data-role]'))onAssignmentChange(e);});
+  $('scaleScreen').addEventListener('toggle',e=>{
+    const d=e.target;
+    if(!d.matches||!d.matches('details.sw'))return;
+    const k=key();(weekOpenState[k]||(weekOpenState[k]={}))[d.dataset.i]=d.open;
+    const all=[...$('scaleScreen').querySelectorAll('details.sw')],btn=$('toggleAllWeeks');
+    if(btn)btn.textContent=all.every(x=>x.open)?'Recolher todas':'Abrir todas';
+  },true);
+  $('scaleScreen').addEventListener('click',e=>{
+    if(!e.target.closest('#toggleAllWeeks'))return;
+    const all=[...$('scaleScreen').querySelectorAll('details.sw')],open=!all.every(x=>x.open);
+    const k=key(),state=weekOpenState[k]||(weekOpenState[k]={});
+    all.forEach(d=>{d.open=open;state[d.dataset.i]=open;});
+    $('toggleAllWeeks').textContent=open?'Recolher todas':'Abrir todas';
+  });
   function updateGenerateButton(){
     const any=ROLE_ORDER.some(isEnabled);
     const daysSelected=Number.isInteger(data.meetingDays.midweek)&&Number.isInteger(data.meetingDays.weekend);
@@ -1507,13 +1712,13 @@ dialog h3{margin:0 0 8px}
     const pdfWeekBg=week.classList.contains('blue')?'#cfdbe6':week.classList.contains('green')?'#d2e2d7':'#e5d3c5';
     const L=CARD_LAYOUTS[validLayout(data.cardLayout)];
     clone.style.cssText='width:'+L.width+'mm;max-width:'+L.width+'mm;padding:10px 12px 11px;margin:0 auto;border:0;border-radius:'+L.radius+'px;background:'+pdfWeekBg+';break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;';
-    clone.querySelector('h2').style.cssText='font-size:13px;font-weight:700;text-align:center;margin:0 0 6px;letter-spacing:.35px;color:#2b343e;text-transform:uppercase;line-height:normal;';
+    clone.querySelector('h2').style.cssText='font-size:'+L.week+'px;font-weight:700;text-align:center;margin:0 0 6px;letter-spacing:.35px;color:#2b343e;text-transform:uppercase;line-height:normal;';
     clone.querySelectorAll('.meeting').forEach(meeting=>{
       const isWed=meeting.classList.contains('midweek')||meeting.classList.contains('wed');
       const border=isWed?'#3e5161':'#46564f';
       meeting.style.cssText=`background:#fff;border:1px solid ${border};border-radius:0;overflow:visible;break-inside:avoid;page-break-inside:avoid;margin:0;width:100%;`;
       const title=meeting.querySelector('.meeting-title');
-      if(title)title.style.cssText=`color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.35px;padding:4.5px 6px;border:0;display:block;margin:0;background:${border};text-align:center;line-height:normal;-webkit-print-color-adjust:exact;print-color-adjust:exact;`;
+      if(title)title.style.cssText=`color:#fff;font-size:${L.meet}px;font-weight:700;letter-spacing:.35px;padding:4.5px 6px;border:0;display:block;margin:0;background:${border};text-align:center;line-height:normal;-webkit-print-color-adjust:exact;print-color-adjust:exact;`;
       const table=meeting.querySelector('table');
       if(table)table.style.cssText='font-size:11px;border-collapse:collapse;width:100%;margin:0;table-layout:fixed;';
       meeting.querySelectorAll('tbody tr').forEach((tr,i)=>tr.style.background=i%2?'#f0f3f6':'#fff');
@@ -1521,7 +1726,7 @@ dialog h3{margin:0 0 8px}
         td.style.borderColor=border;
         td.style.borderWidth='1px';
         td.style.borderStyle='solid';
-        td.style.fontSize='11.5px';
+        td.style.fontSize=L.body+'px';
         td.style.verticalAlign='middle';
         td.style.height=rowPx+'px';
         if(td.classList.contains('role')){
@@ -1541,7 +1746,7 @@ dialog h3{margin:0 0 8px}
     clone.querySelectorAll('select').forEach(sel=>{
       const span=document.createElement('span');
       span.textContent=(sel.options[sel.selectedIndex]?.text||'—').replace(/ \(excluído\)$/,'');
-      span.style.cssText=`display:flex;align-items:center;justify-content:center;text-align:center;font-size:11.5px;font-weight:700;line-height:${rowPx}px;padding:0 4px;color:#222;width:100%;height:${rowPx}px;min-width:0;overflow:hidden;white-space:nowrap;`;
+      span.style.cssText=`display:flex;align-items:center;justify-content:center;text-align:center;font-size:${sel.style.fontSize||L.body+'px'};font-weight:700;line-height:${rowPx}px;padding:0 4px;color:#222;width:100%;height:${rowPx}px;min-width:0;overflow:hidden;white-space:nowrap;`;
       sel.replaceWith(span);
     });
 
@@ -1685,7 +1890,7 @@ dialog h3{margin:0 0 8px}
     const m=printMetrics(),n=m.n,rowH=m.rowMm;
     const sideM=8,topM=6,contentW=210-sideM*2,contentH=297-topM-6;
     const cardW=L.width,cardX=sideM+(contentW-cardW)/2;
-    const padX=12*PX,padTop=10*PX,padBot=11*PX,h2H=21*PX,titleH=22*PX,meetGap=6*PX,line=1*PX;
+    const padX=12*PX,padTop=10*PX,padBot=11*PX,h2H=(L.week*1.15+6)*PX,titleH=(L.meet*1.15+9)*PX,meetGap=6*PX,line=1*PX;
     const headerH=15;
     const rgb=h=>{const v=parseInt(h.slice(1),16);return [v>>16&255,v>>8&255,v&255];};
     const fill=h=>pdf.setFillColor(...rgb(h));
@@ -1714,7 +1919,7 @@ dialog h3{margin:0 0 8px}
       const blocks=meetingBlocks(week),h=cardHeight(week);
       fill(BG[weekIndex%3]);
       if(L.radius)pdf.roundedRect(cardX,y,cardW,h,L.radius*PX,L.radius*PX,'F');else pdf.rect(cardX,y,cardW,h,'F');
-      drawText(weekTitleText(week),cardX+cardW/2,y+padTop+h2H/2-1.2*PX,cardW-padX*2,13,'#2b343e');
+      drawText(weekTitleText(week),cardX+cardW/2,y+padTop+h2H/2-1.2*PX,cardW-padX*2,L.week,'#2b343e');
       const x0=cardX+padX,w=cardW-padX*2;
       let cy=y+padTop+h2H;
       blocks.forEach(b=>{
@@ -1723,18 +1928,18 @@ dialog h3{margin:0 0 8px}
         const date=new Date(b.meeting.date+'T12:00:00');
         // título da reunião
         fill(border);pdf.rect(x0,cy,w,titleH+line,'F');
-        drawText(`REUNIÃO DE ${meetingName(type).toLocaleUpperCase('pt-BR')} · ${fmt(date)}`,x0+w/2,cy+(titleH+line)/2,w-4,11.5,'#ffffff');
+        drawText(`REUNIÃO DE ${meetingName(type).toLocaleUpperCase('pt-BR')} · ${fmt(date)}`,x0+w/2,cy+(titleH+line)/2,w-4,L.meet,'#ffffff');
         let ry=cy+titleH+line;
         const roleW=w*0.39;
         b.roles.forEach((role,i)=>{
           fill(i%2?'#f0f3f6':'#ffffff');pdf.rect(x0,ry,w,rowH,'F');
-          drawText(roleLabel(role).toLocaleUpperCase('pt-BR'),x0+roleW/2,ry+rowH/2,roleW-3,11.5,'#2b343e');
+          drawText(roleLabel(role).toLocaleUpperCase('pt-BR'),x0+roleW/2,ry+rowH/2,roleW-3,L.body,'#2b343e');
           const multi=role==='mic'||role==='ind';
           const ids=multi?(b.meeting[role]||['','']):[b.meeting[role]||''];
           const nw=w-roleW;
           ids.forEach((id,k)=>{
             const cw=nw/ids.length;
-            drawText(nameOf(id),x0+roleW+cw*k+cw/2,ry+rowH/2,cw-3,11.5,'#222222');
+            drawText(nameOf(id),x0+roleW+cw*k+cw/2,ry+rowH/2,cw-3,L.body,'#222222');
           });
           ry+=rowH;
         });
