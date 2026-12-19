@@ -204,11 +204,11 @@ dialog h3{margin:0 0 8px}
   .print-page{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;box-sizing:border-box;break-inside:avoid;page-break-inside:avoid}
   .print-page:not(:last-child){break-after:page;page-break-after:always}
   .week{
-    width:128mm;
-    max-width:128mm;
-    padding:8px 10px 9px;
+    width:var(--card-w,128mm);
+    max-width:var(--card-w,128mm);
+    padding:10px 12px 11px;
     margin:0 auto;
-    border-radius:8px;
+    border-radius:var(--card-r,8px);
     border:0;
     break-inside:avoid;
     page-break-inside:avoid;
@@ -385,6 +385,22 @@ dialog h3{margin:0 0 8px}
   .load-notice ul{margin:6px 0 0;padding-left:18px}
   .load-notice-close{border:0;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer;width:32px;height:32px;border-radius:50%}
   .meeting-days-card{grid-column:1/-1}
+  .layout-card{grid-column:1/-1}
+  .layout-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:4px}
+  .layout-option{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:10px;border:1.5px solid #cbd6e3;border-radius:12px;background:#fff;color:#29384a;cursor:pointer;text-align:center;font:inherit;transition:border-color .18s,background .18s,box-shadow .18s}
+  .layout-option:hover:not([aria-pressed="true"]){background:#f3f6fa;border-color:#aebfd2}
+  .layout-option[aria-pressed="true"]{border-color:#405875;background:#eef3f9;box-shadow:0 0 0 2px #40587528}
+  .lo-prev{display:flex;align-items:center;justify-content:center;height:62px;border-radius:7px;background:#e6ecf3;border:1px solid #d3dce8}
+  .lo-card{height:78%;width:var(--lo-w,60%);border-radius:var(--lo-r,8px);background:#cfdbe6;border:1px solid #9fb2c6;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 9%}
+  .lo-card i{display:block;height:5px;border-radius:1px;background:#fff;border:1px solid #8fa3b8}
+  .lo-name{font-size:12.5px;font-weight:800;letter-spacing:.3px}
+  .lo-desc{font-size:11px;color:#68788b;line-height:1.3}
+  html[data-theme="dark"] .layout-option{background:#263344;border-color:#46566a;color:#e5eaf0}
+  html[data-theme="dark"] .layout-option:hover:not([aria-pressed="true"]){background:#2f3f53;border-color:#60748d}
+  html[data-theme="dark"] .layout-option[aria-pressed="true"]{background:#33465c;border-color:#91a9c7;box-shadow:0 0 0 2px #91a9c733}
+  html[data-theme="dark"] .lo-prev{background:#1d2836;border-color:#3a4a5e}
+  html[data-theme="dark"] .lo-desc{color:#9eafc2}
+  @media(max-width:680px){.layout-options{grid-template-columns:1fr 1fr}}
   .meeting-day-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .meeting-day-fields .field{min-width:0}
   .meeting-day-fields select{width:100%}
@@ -510,7 +526,7 @@ dialog h3{margin:0 0 8px}
           <button class="secondary" id="shareImgBtn">COMPARTILHAR IMAGEM</button>
         </div>
       </div>
-      <p class="hint">As semanas são organizadas de segunda-feira a domingo. Para manter a semana completa, a primeira ou a última pode incluir dias do mês vizinho.</p>
+      <p class="hint">As semanas vão de segunda-feira a domingo. Cada semana pertence ao mês que tiver mais dias dela e aparece somente nesse mês.</p>
     </section>
     <div id="loadNotice" class="load-notice no-print hidden" role="status"></div>
     <section id="scaleOutput">
@@ -599,6 +615,11 @@ dialog h3{margin:0 0 8px}
             <button class="secondary theme-choice" id="darkThemeBtn" type="button" aria-pressed="false">☾ Modo escuro</button>
           </div>
         </article>
+        <article class="setting-card layout-card">
+          <h3>Formato dos cards</h3>
+          <p>Escolha como os cards de cada semana aparecem no PDF, na imagem e na impressão. As cores não mudam; só o formato dos cantos e a largura.</p>
+          <div class="layout-options" id="cardLayoutOptions" role="group" aria-label="Escolher formato dos cards"></div>
+        </article>
         <article class="setting-card backup-card">
           <h3>Fazer backup</h3>
           <p>Faça uma cópia de segurança para levar seus participantes, permissões, configurações e escalas para outro aparelho.</p>
@@ -612,7 +633,7 @@ dialog h3{margin:0 0 8px}
         </article>
         <article class="setting-card">
           <h3>Informações do sistema</h3>
-          <p>Versão instalada: <strong id="appVersion">1.0.2</strong></p>
+          <p>Versão instalada: <strong id="appVersion">1.0.3</strong></p>
           <p>Último backup: <strong id="lastBackupDate">Ainda não realizado</strong></p>
         </article>
         <article class="setting-card danger-card">
@@ -701,7 +722,7 @@ dialog h3{margin:0 0 8px}
 <script>
 (() => {
   const KEY='designacoesMecanicas_v2_instalacao_limpa';
-  const APP_VERSION='1.0.2';
+  const APP_VERSION='1.0.3';
   const $=id=>document.getElementById(id);
   const THEME_KEY='designaMatrix_theme';
   const ROLE_ORDER=['pres','reader','ind','av','mic','aux'];
@@ -711,6 +732,13 @@ dialog h3{margin:0 0 8px}
   const WEEKEND_ONLY=['pres','reader'];
   const DAY_NAMES=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
   const DEFAULT_MEETING_DAYS={midweek:3,weekend:6};
+  const CARD_LAYOUTS={
+    padrao:{label:'PADRÃO',width:128,radius:8,desc:'Cantos arredondados · largura atual'},
+    alt1:{label:'ALTERNATIVA 1',width:128,radius:0,desc:'Cantos retos · largura atual'},
+    alt2:{label:'ALTERNATIVA 2',width:165,radius:8,desc:'Cantos arredondados · mais largo'},
+    alt3:{label:'ALTERNATIVA 3',width:165,radius:0,desc:'Cantos retos · mais largo'}
+  };
+  function validLayout(v){return Object.prototype.hasOwnProperty.call(CARD_LAYOUTS,v)?v:'padrao';}
   function applyTheme(theme,persist=true){
     const selected=theme==='dark'?'dark':'light';
     document.documentElement.dataset.theme=selected;
@@ -745,13 +773,13 @@ dialog h3{margin:0 0 8px}
           meeting.av=typeof meeting.av==='string'?meeting.av:'';
           meeting.aux=typeof meeting.aux==='string'?meeting.aux:'';
         })));
-        const normalized={...d,people,schedules:d.schedules,enabledRoles,meetingDays,weeklyUnification:d.weeklyUnification===true,deletedPeople:cleanDeleted(d.deletedPeople),lastBackupAt:d.lastBackupAt||null};
+        const normalized={...d,people,schedules:d.schedules,enabledRoles,meetingDays,weeklyUnification:d.weeklyUnification===true,cardLayout:validLayout(d.cardLayout),deletedPeople:cleanDeleted(d.deletedPeople),lastBackupAt:d.lastBackupAt||null};
         Object.values(normalized.schedules).forEach(schedule=>updateScheduleMeetingDates(schedule,meetingDays));
         return normalized;
       }
     }catch(e){}
     // Uma instalação nova começa vazia, com todas as funções ativadas.
-    return {people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},meetingDays:{midweek:null,weekend:null},weeklyUnification:false,deletedPeople:{},lastBackupAt:null};
+    return {people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},meetingDays:{midweek:null,weekend:null},weeklyUnification:false,cardLayout:'padrao',deletedPeople:{},lastBackupAt:null};
   }
   let saveWarned=false;
   function save(){
@@ -811,6 +839,24 @@ dialog h3{margin:0 0 8px}
     save();renderComposition();renderPermissionControls();renderPeople();renderScale();updateGenerateButton();
   }));
   $('weeklyUnificationToggle').addEventListener('change',e=>{data.weeklyUnification=e.target.checked;save();});
+  function applyCardLayout(){
+    const l=CARD_LAYOUTS[validLayout(data.cardLayout)];
+    document.documentElement.style.setProperty('--card-w',l.width+'mm');
+    document.documentElement.style.setProperty('--card-r',l.radius+'px');
+  }
+  function renderCardLayoutOptions(){
+    const current=validLayout(data.cardLayout);
+    $('cardLayoutOptions').innerHTML=Object.entries(CARD_LAYOUTS).map(([id,l])=>{
+      const w=l.width>128?'86%':'60%';
+      return `<button type="button" class="layout-option" data-layout="${id}" aria-pressed="${id===current}"><span class="lo-prev"><span class="lo-card" style="--lo-w:${w};--lo-r:${l.radius?'6px':'0'}"><i></i><i></i><i></i></span></span><span class="lo-name">${l.label}</span><span class="lo-desc">${l.desc}</span></button>`;
+    }).join('');
+  }
+  $('cardLayoutOptions').addEventListener('click',e=>{
+    const b=e.target.closest('[data-layout]');if(!b)return;
+    data.cardLayout=validLayout(b.dataset.layout);
+    save();applyCardLayout();renderCardLayoutOptions();
+    setSettingsStatus(`Formato dos cards: ${CARD_LAYOUTS[data.cardLayout].label}.`);
+  });
   $('midweekDaySelect').addEventListener('change',e=>changeMeetingDay('midweek',e.target.value));
   $('weekendDaySelect').addEventListener('change',e=>changeMeetingDay('weekend',e.target.value));
   let pendingBackupData=null;
@@ -843,6 +889,7 @@ dialog h3{margin:0 0 8px}
         enabledRoles:data.enabledRoles,
         meetingDays:data.meetingDays,
         weeklyUnification:data.weeklyUnification===true,
+        cardLayout:validLayout(data.cardLayout),
         deletedPeople:data.deletedPeople||{},
         lastBackupAt:data.lastBackupAt
       }
@@ -914,6 +961,7 @@ dialog h3{margin:0 0 8px}
       enabledRoles,
       meetingDays,
       weeklyUnification:value.data.weeklyUnification===true,
+      cardLayout:validLayout(value.data.cardLayout),
       deletedPeople:cleanDeleted(value.data.deletedPeople),
       lastBackupAt:value.exportedAt||value.data.lastBackupAt||null
     };
@@ -946,6 +994,10 @@ dialog h3{margin:0 0 8px}
   function getWeeks(year,month){
     const first=monday(new Date(year,month,1)), last=new Date(year,month+1,0), weeks=[];
     for(let start=new Date(first);start<=last;start.setDate(start.getDate()+7)){
+      // A semana (segunda a domingo) pertence ao mês que tiver mais dias dela: 4 ou mais.
+      let daysInMonth=0;
+      for(let i=0;i<7;i++){const d=new Date(start);d.setDate(d.getDate()+i);if(d.getMonth()===month&&d.getFullYear()===year)daysInMonth++;}
+      if(daysInMonth<4)continue;
       const s=new Date(start), e=new Date(start);e.setDate(e.getDate()+6);
       const midweek=new Date(s);midweek.setDate(midweek.getDate()+weekdayOffset(data.meetingDays.midweek));
       const weekend=new Date(s);weekend.setDate(weekend.getDate()+weekdayOffset(data.meetingDays.weekend));
@@ -1179,13 +1231,25 @@ dialog h3{margin:0 0 8px}
     return `<tr><td class="role">${roleLabel(role).toLocaleUpperCase('pt-BR')}</td><td class="assignment-cell"><div class="names${multi?'':' single'}">${selects}</div></td></tr>`;
   }
   let noticeKey=null;
+  function weekTitleText(week){
+    const start=new Date(week.start+'T12:00:00'),end=new Date(week.end+'T12:00:00');
+    return start.getMonth()===end.getMonth()&&start.getFullYear()===end.getFullYear()
+      ?`SEMANA DE ${start.getDate()}–${end.getDate()} DE ${months[end.getMonth()].toUpperCase()}`
+      :`SEMANA DE ${start.getDate()} DE ${months[start.getMonth()].toUpperCase()}–${end.getDate()} DE ${months[end.getMonth()].toUpperCase()}`;
+  }
   function printMetrics(){
-    const n=ROLE_ORDER.filter(isEnabled).length<=4?3:2;
     const mid=ROLE_ORDER.filter(r=>enabledForMeeting(r,0)).length,wk=ROLE_ORDER.filter(r=>enabledForMeeting(r,1)).length;
-    const meetings=(mid?1:0)+(wk?1:0),rows=mid+wk,firstH=264,otherH=282,gap=8;
-    const fixed=14+6*meetings+(meetings>1?1.6:0);
-    let rowMm=6.6;
-    if(rows)rowMm=Math.max(6.6,Math.min(9,((firstH-(n-1)*gap)/n-fixed)/rows));
+    const meetings=(mid?1:0)+(wk?1:0),rows=mid+wk,firstH=264,otherH=282,gap=8,minRow=6.6,maxRow=9;
+    // altura fixa de um card (faixa de cor, título da semana, títulos das reuniões), em mm
+    const fixed=15.1+6*meetings+(meetings>1?1.6:0);
+    let n=3;
+    if(rows){
+      // quantos cards cabem na folha com a altura mínima de linha; entre 2 e 6 semanas por folha
+      n=Math.floor((firstH+gap)/(fixed+rows*minRow+gap));
+      n=Math.max(2,Math.min(6,n));
+    }
+    let rowMm=minRow;
+    if(rows)rowMm=Math.max(minRow,Math.min(maxRow,((firstH-(n-1)*gap)/n-fixed)/rows));
     return {n,rowMm:Math.round(rowMm*10)/10,firstH,otherH};
   }
   function computeLoadNotes(sch){
@@ -1231,11 +1295,8 @@ dialog h3{margin:0 0 8px}
     const m=printMetrics(),weeksPerPage=m.n;
     $('scaleOutput').style.setProperty('--row-h',m.rowMm+'mm');
     const weekHtml=s.weeks.map((week,weekIndex)=>{
-      const start=new Date(week.start+'T12:00:00'),end=new Date(week.end+'T12:00:00');
       const color=['blue','green','peach'][weekIndex%3];
-      const title=start.getMonth()===end.getMonth()&&start.getFullYear()===end.getFullYear()
-        ?`SEMANA DE ${start.getDate()}–${end.getDate()} DE ${months[end.getMonth()].toUpperCase()}`
-        :`SEMANA DE ${start.getDate()} DE ${months[start.getMonth()].toUpperCase()}–${end.getDate()} DE ${months[end.getMonth()].toUpperCase()}`;
+      const title=weekTitleText(week);
       return `<article class="week ${color}">
         <h2>${title}</h2>
         <div class="meetings">${week.meetings.map((meeting,meetingIndex)=>{
@@ -1444,7 +1505,8 @@ dialog h3{margin:0 0 8px}
     const clone=week.cloneNode(true);
     clone.classList.remove('page-break-after');
     const pdfWeekBg=week.classList.contains('blue')?'#cfdbe6':week.classList.contains('green')?'#d2e2d7':'#e5d3c5';
-    clone.style.cssText='width:128mm;max-width:128mm;padding:8px 10px 9px;margin:0 auto;border:0;border-radius:8px;background:'+pdfWeekBg+';break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;';
+    const L=CARD_LAYOUTS[validLayout(data.cardLayout)];
+    clone.style.cssText='width:'+L.width+'mm;max-width:'+L.width+'mm;padding:10px 12px 11px;margin:0 auto;border:0;border-radius:'+L.radius+'px;background:'+pdfWeekBg+';break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;';
     clone.querySelector('h2').style.cssText='font-size:13px;font-weight:700;text-align:center;margin:0 0 6px;letter-spacing:.35px;color:#2b343e;text-transform:uppercase;line-height:normal;';
     clone.querySelectorAll('.meeting').forEach(meeting=>{
       const isWed=meeting.classList.contains('midweek')||meeting.classList.contains('wed');
@@ -1610,6 +1672,101 @@ dialog h3{margin:0 0 8px}
     return pdf;
   }
 
+  // PDF com texto e formas desenhados de verdade (não é uma foto da página).
+  async function buildVectorPdf(s){
+    if(!window.jspdf?.jsPDF)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    const {jsPDF}=window.jspdf;
+    const title=`DESIGNAÇÕES MECÂNICAS - ${months[s.month].toLocaleUpperCase('pt-BR')}`;
+    const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    pdf.setProperties({title});
+    updateScheduleMeetingDates(s);
+    const PX=25.4/96,PT=0.75;
+    const L=CARD_LAYOUTS[validLayout(data.cardLayout)];
+    const m=printMetrics(),n=m.n,rowH=m.rowMm;
+    const sideM=8,topM=6,contentW=210-sideM*2,contentH=297-topM-6;
+    const cardW=L.width,cardX=sideM+(contentW-cardW)/2;
+    const padX=12*PX,padTop=10*PX,padBot=11*PX,h2H=21*PX,titleH=22*PX,meetGap=6*PX,line=1*PX;
+    const headerH=15;
+    const rgb=h=>{const v=parseInt(h.slice(1),16);return [v>>16&255,v>>8&255,v&255];};
+    const fill=h=>pdf.setFillColor(...rgb(h));
+    const stroke=h=>pdf.setDrawColor(...rgb(h));
+    const color=h=>pdf.setTextColor(...rgb(h));
+    const BG=['#cfdbe6','#d2e2d7','#e5d3c5'];
+    function drawText(txt,cx,cy,maxW,sizePx,col){
+      let size=sizePx*PT;
+      pdf.setFont('helvetica','bold');pdf.setFontSize(size);
+      while(size>5&&pdf.getTextWidth(txt)>maxW){size-=.4;pdf.setFontSize(size);}
+      color(col);pdf.text(txt,cx,cy,{align:'center',baseline:'middle'});
+    }
+    function nameOf(id){if(!id)return '—';const i=personInfo(id);return i?i.name:'—';}
+    function meetingBlocks(week){
+      return week.meetings.map((meeting,mi)=>{
+        const roles=ROLE_ORDER.filter(role=>enabledForMeeting(role,mi));
+        if(!roles.length)return null;
+        return {meeting,mi,roles,h:titleH+roles.length*rowH+line*2};
+      }).filter(Boolean);
+    }
+    function cardHeight(week){
+      const blocks=meetingBlocks(week);
+      return padTop+h2H+blocks.reduce((a,b)=>a+b.h,0)+meetGap*Math.max(0,blocks.length-1)+padBot;
+    }
+    function drawCard(week,weekIndex,y){
+      const blocks=meetingBlocks(week),h=cardHeight(week);
+      fill(BG[weekIndex%3]);
+      if(L.radius)pdf.roundedRect(cardX,y,cardW,h,L.radius*PX,L.radius*PX,'F');else pdf.rect(cardX,y,cardW,h,'F');
+      drawText(weekTitleText(week),cardX+cardW/2,y+padTop+h2H/2-1.2*PX,cardW-padX*2,13,'#2b343e');
+      const x0=cardX+padX,w=cardW-padX*2;
+      let cy=y+padTop+h2H;
+      blocks.forEach(b=>{
+        const weekend=b.mi===1,border=weekend?'#46564f':'#3e5161';
+        const type=weekend?'weekend':'midweek';
+        const date=new Date(b.meeting.date+'T12:00:00');
+        // título da reunião
+        fill(border);pdf.rect(x0,cy,w,titleH+line,'F');
+        drawText(`REUNIÃO DE ${meetingName(type).toLocaleUpperCase('pt-BR')} · ${fmt(date)}`,x0+w/2,cy+(titleH+line)/2,w-4,11.5,'#ffffff');
+        let ry=cy+titleH+line;
+        const roleW=w*0.39;
+        b.roles.forEach((role,i)=>{
+          fill(i%2?'#f0f3f6':'#ffffff');pdf.rect(x0,ry,w,rowH,'F');
+          drawText(roleLabel(role).toLocaleUpperCase('pt-BR'),x0+roleW/2,ry+rowH/2,roleW-3,11.5,'#2b343e');
+          const multi=role==='mic'||role==='ind';
+          const ids=multi?(b.meeting[role]||['','']):[b.meeting[role]||''];
+          const nw=w-roleW;
+          ids.forEach((id,k)=>{
+            const cw=nw/ids.length;
+            drawText(nameOf(id),x0+roleW+cw*k+cw/2,ry+rowH/2,cw-3,11.5,'#222222');
+          });
+          ry+=rowH;
+        });
+        // linhas da tabela
+        stroke(border);pdf.setLineWidth(line);
+        const bottom=ry+line;
+        pdf.rect(x0,cy,w,bottom-cy,'S');
+        pdf.line(x0+roleW,cy+titleH+line,x0+roleW,bottom);
+        let ly=cy+titleH+line;
+        b.roles.forEach((role,i)=>{
+          if(i>0)pdf.line(x0,ly,x0+w,ly);
+          if(role==='mic'||role==='ind')pdf.line(x0+roleW+(w-roleW)/2,ly,x0+roleW+(w-roleW)/2,ly+rowH);
+          ly+=rowH;
+        });
+        cy=bottom+meetGap;
+      });
+      return h;
+    }
+    for(let start=0,page=0;start<s.weeks.length;start+=n,page++){
+      if(page>0)pdf.addPage();
+      const chunk=s.weeks.slice(start,start+n);
+      const hdr=page===0?headerH:0;
+      if(page===0)drawText(title,105,topM+4,contentW,17/PT*1,'#222222');
+      const heights=chunk.map(cardHeight);
+      const regionH=(contentH-hdr)/n*chunk.length;
+      const gap=Math.max(0,(regionH-heights.reduce((a,b)=>a+b,0))/(chunk.length+1));
+      let y=topM+hdr+gap;
+      chunk.forEach((week,i)=>{drawCard(week,start+i,y);y+=heights[i]+gap;});
+    }
+    return pdf;
+  }
+
   $('shareImgBtn').onclick=async()=>{
     const s=data.schedules[key()];if(!s){alert('Gere as designações antes de compartilhar.');return;}
     const btn=$('shareImgBtn');btn.disabled=true;const original=btn.textContent;btn.textContent='GERANDO IMAGEM…';
@@ -1629,7 +1786,9 @@ dialog h3{margin:0 0 8px}
     const s=data.schedules[key()];if(!s){alert('Gere as designações antes de compartilhar.');return;}
     const btn=$('shareBtn');btn.disabled=true;const original=btn.textContent;btn.textContent='GERANDO PDF…';
     try{
-      const pdf=await buildPdf(s);const blob=pdf.output('blob');const file=new File([blob],pdfName(s),{type:'application/pdf'});
+      let pdf;
+      try{pdf=await buildVectorPdf(s);}catch(err){console.warn('PDF vetorial indisponível, usando versão em imagem.',err);pdf=await buildPdf(s);}
+      const blob=pdf.output('blob');const file=new File([blob],pdfName(s),{type:'application/pdf'});
       if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:`DESIGNAÇÕES MECÂNICAS - ${months[s.month].toLocaleUpperCase('pt-BR')}`});}
       else{pdf.save(pdfName(s));alert('O PDF foi gerado e baixado. Neste navegador, o compartilhamento direto de arquivos não está disponível. Você pode anexar o PDF baixado no aplicativo desejado.');}
     }catch(e){if(e.name!=='AbortError')alert('Não foi possível gerar ou compartilhar o PDF. Verifique sua conexão com a internet e tente novamente.');}
@@ -1646,6 +1805,7 @@ dialog h3{margin:0 0 8px}
     save();
     $('importBackupDialog').close();
     renderComposition();
+    applyCardLayout();renderCardLayoutOptions();
     renderMeetingDayOptions();
     renderPermissionControls();
     renderPeople();
@@ -1658,10 +1818,11 @@ dialog h3{margin:0 0 8px}
   $('deleteAllDataBtn').onclick=()=>$('deleteAllDataDialog').showModal();
   $('cancelDeleteAllData').onclick=()=>$('deleteAllDataDialog').close();
   $('confirmDeleteAllData').onclick=()=>{
-    data={people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},meetingDays:{midweek:null,weekend:null},weeklyUnification:false,deletedPeople:{},lastBackupAt:null};
+    data={people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED},meetingDays:{midweek:null,weekend:null},weeklyUnification:false,cardLayout:'padrao',deletedPeople:{},lastBackupAt:null};
     save();
     $('deleteAllDataDialog').close();
     renderComposition();
+    applyCardLayout();renderCardLayoutOptions();
     renderMeetingDayOptions();
     renderPermissionControls();
     renderPeople();
@@ -1788,7 +1949,7 @@ dialog h3{margin:0 0 8px}
   $('pickNextYear').onclick=()=>{pickerYear++;renderMonthPicker();};
   $('closeMonthDialog').onclick=()=>$('monthDialog').close();
   $('monthGrid').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;setMonth(Number(b.dataset.m),pickerYear);$('monthDialog').close();});
-  initDates();renderComposition();renderMeetingDayOptions();renderPermissionControls();renderPeople();renderScale();renderSystemInfo();updateGenerateButton();
+  initDates();applyCardLayout();renderCardLayoutOptions();renderComposition();renderMeetingDayOptions();renderPermissionControls();renderPeople();renderScale();renderSystemInfo();updateGenerateButton();
 })();
 </script>
 </body>
