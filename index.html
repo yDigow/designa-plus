@@ -44,14 +44,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .permission-options label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#53606d;min-height:34px}
 .permission-options input{width:16px;height:16px;accent-color:#536a80}
 .permission-tags{display:flex;flex-wrap:wrap;gap:6px}
-.permission-tag{display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;border-radius:999px;padding:5px 9px;font-size:11px;line-height:1.2;font-weight:700;letter-spacing:.1px;white-space:nowrap;box-shadow:inset 0 1px 0 #ffffff80}
-.permission-tag.pres{background:#f7e2e8;border-color:#edc6d2;color:#91465d}
-.permission-tag.reader{background:#e8e2f8;border-color:#d3c8ef;color:#62518f}
-.permission-tag.ind{background:#dcecf7;border-color:#bfdced;color:#3f6683}
-.permission-tag.av{background:#dff0f1;border-color:#bfe0e2;color:#3f7074}
-.permission-tag.mic{background:#deefe5;border-color:#c2dfcd;color:#416d52}
-.permission-tag.aux{background:#f8edcf;border-color:#e9dba9;color:#80652e}
-.permission-none{font-size:12px;color:#8a6670;background:#f8eff0;border:1px dashed #e7cfd3;border-radius:999px;padding:5px 9px}
+.permission-tag{display:inline-flex;align-items:center;gap:5px;border:1px solid #cddae8;border-radius:999px;padding:5px 10px 5px 8px;font-size:11px;line-height:1.2;font-weight:700;letter-spacing:.1px;white-space:nowrap;background:#e8eff6;color:#405875}
+.permission-tag .ri{flex:0 0 13px;width:13px;height:13px}
+.permission-none{font-size:12px;color:#6b7b8e;background:transparent;border:1px dashed #cbd6e3;border-radius:999px;padding:5px 9px}
 .edit-permissions{border:1px solid #dce2e7;border-radius:10px;padding:12px;margin-top:14px}
 .edit-permissions legend{font-size:12px;font-weight:700;color:var(--muted);padding:0 5px}
 .back-top{position:fixed;right:18px;bottom:18px;z-index:20;width:44px;height:44px;border:1px solid #cbd5de;border-radius:50%;background:#536a80;color:#fff;font-size:20px;font-weight:700;box-shadow:0 4px 14px #24384b30;cursor:pointer;display:none}
@@ -672,6 +667,112 @@ dialog h3{margin:0 0 8px}
   .cfg-row:has(.seg){flex-direction:row;align-items:center}
   .cfg-row:has(.seg) .seg{flex:0 0 auto}
 }
+
+/* ====== Ajustes de interface (somente tela; PDF, imagem e impressão não usam estas regras) ====== */
+@media screen{
+  /* Aviso pequeno na tela */
+  .people-toast{text-align:center;line-height:1.35}
+  .people-toast.warn{background:#fbf6e6;border-color:#e6d9b4;color:#6f5a22}
+  .people-toast.warn::before{content:"!";background:#f3e8c4;color:#7a6322}
+  html[data-theme="dark"] .people-toast.warn{background:#312c20;border-color:#554b30;color:#e0d3a9}
+  html[data-theme="dark"] .people-toast.warn::before{background:#463e27;color:#e0d3a9}
+
+  /* Etiquetas de permissão: um só tom */
+  .paused-tag{padding:5px 10px}
+  html[data-theme="dark"] .permission-tag{background:#2a3849;border-color:#3b4b5f;color:#c3cfdd}
+  html[data-theme="dark"] .permission-tag.paused-tag{background:#2f3a49;border-color:#435165;color:#b3bfcc}
+  html[data-theme="dark"] .permission-none{background:transparent;border-color:#44536a;color:#98a6b8}
+
+  /* Lembrete de backup */
+  .cfg-notice{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px;padding:10px 14px;border:1px solid #e6d9b4;border-radius:12px;background:#fbf6e6;color:#6f5a22;font-size:12.5px;line-height:1.45}
+  .cfg-notice::before{content:"!";flex:0 0 18px;width:18px;height:18px;margin-top:1px;border-radius:50%;background:#f3e8c4;color:#7a6322;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+  html[data-theme="dark"] .cfg-notice{background:#312c20;border-color:#554b30;color:#dccfa6}
+  html[data-theme="dark"] .cfg-notice::before{background:#463e27;color:#dccfa6}
+
+  /* Aba Participantes: mesmo estilo de cards e seções de Configurações */
+  #participantsView .cfg{max-width:760px;margin:0 auto;padding:2px 0 8px}
+  .pp-bar{display:flex;flex-direction:column;gap:12px}
+  .pp-searchrow{display:flex;gap:10px;align-items:stretch}
+  .pp-search{flex:1;min-width:0}
+  .pp-add{flex:0 0 auto;min-height:46px;padding:11px 18px;white-space:nowrap}
+  .pp-bar .role-filter{margin:0}
+  .pp-listhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 4px 10px}
+  .pp-listhead .cfg-group-title{margin:0}
+  .pp-listhead .people-count{margin:0}
+  #participantsView .add-person-form{margin:0;padding:17px 18px;border:0;border-top:1px solid var(--k-e1e8f0);border-radius:0;background:transparent;box-shadow:none}
+  #peopleList.people-list{gap:0}
+  #peopleList .person{background:transparent;border:0;border-top:1px solid var(--k-e1e8f0);border-radius:0;box-shadow:none;padding:14px 18px}
+  #peopleList .person:first-child{border-top:0}
+  #peopleList .people-empty{border:0;border-radius:0;background:transparent;padding:28px 20px}
+  @media (hover:hover){#peopleList .person:hover{background:var(--k-f8fafd);box-shadow:none}}
+  html[data-theme="dark"] #participantsView .add-person-form{background:transparent;border-top-color:var(--k-35455a);box-shadow:none}
+  html[data-theme="dark"] #peopleList .person{background:transparent;border-color:var(--k-35455a);box-shadow:none}
+  html[data-theme="dark"] #peopleList .person.paused{background:transparent}
+  html[data-theme="dark"] #peopleList .people-empty{background:transparent;color:var(--k-b9c5d3)}
+  @media (hover:hover){html[data-theme="dark"] #peopleList .person:hover{background:#222d3a}}
+}
+@media screen and (max-width:680px){
+  .pp-searchrow{flex-direction:column}
+  .pp-add{width:100%}
+  #participantsView .add-person-form{padding:16px 15px}
+  #peopleList .person{padding:13px 15px}
+}
+@media screen and (min-width:681px){
+  .people-toast{width:max-content;max-width:460px}
+}
+
+/* Escala em duas colunas no computador: reunião de meio e de fim de semana lado a lado */
+@media screen and (min-width:900px){
+  #scaleScreen .sm-grid:not(.one){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+  #scaleScreen .sm-grid:not(.one) .sr,
+  #scaleScreen .sm-grid:not(.one) .sr.two{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+
+/* Modo escuro mais calmo: superfícies e textos um pouco menos contrastados e cores de aviso mais suaves.
+   Vale só para o escuro; o modo claro não muda. */
+@media screen{
+  html[data-theme="dark"] body{background:#141a22;color:#d6dde6}
+  html[data-theme="dark"] .topbar h1{color:#e2e8ef}
+  html[data-theme="dark"] .brand-kicker{color:#8497ae}
+  html[data-theme="dark"] .brand-subtitle{color:#8b9aae}
+  html[data-theme="dark"] .people-toast{background:#233329;border-color:#3d5a49;color:#c9e4d3;box-shadow:0 8px 26px #00000038}
+  html[data-theme="dark"] .people-toast::before{background:#2f4a3b;color:#c9e4d3}
+  html[data-theme="dark"] .menu{background:#212b38;border-color:#364354;color:#d6dde6}
+  html[data-theme="dark"] .tabs{background:#1a222d;border-color:#2d3948;box-shadow:none}
+  html[data-theme="dark"] .tab{color:#a6b3c3}
+  html[data-theme="dark"] .panel{background:#1b2430;border-color:#2f3b4a;box-shadow:none}
+  html[data-theme="dark"] .controls-panel{background:#1b2430}
+  html[data-theme="dark"] .section-title,html[data-theme="dark"] .setting-card h3{color:#e2e8ef}
+  html[data-theme="dark"] label,html[data-theme="dark"] .note,html[data-theme="dark"] .hint,html[data-theme="dark"] .status,html[data-theme="dark"] .people-count{color:#9dabbc}
+  html[data-theme="dark"] .people-count strong{color:#e2e8ef}
+  html[data-theme="dark"] .setting-card,html[data-theme="dark"] .person,html[data-theme="dark"] .add-person-form,html[data-theme="dark"] .registration-permissions,html[data-theme="dark"] .edit-permissions{background:#222d3a;border-color:#364354}
+  html[data-theme="dark"] .setting-card p{color:#aab6c5}
+  html[data-theme="dark"] .person-name{color:#e2e8ef}
+  html[data-theme="dark"] .field select,html[data-theme="dark"] input[type="text"],html[data-theme="dark"] .search-wrap input{background:#151c25;border-color:#3b4858;color:#e2e8ef}
+  html[data-theme="dark"] .secondary,html[data-theme="dark"] .person-actions .secondary{background:#2a3646;border-color:#3b4858;color:#d6dde6}
+  html[data-theme="dark"] .danger,html[data-theme="dark"] .person-actions .danger{background:#3a2c33;border-color:#5a424a;color:#efcfd3}
+  html[data-theme="dark"] .people-empty,html[data-theme="dark"] .empty{background:#222d3a;border-color:#3b4858;color:#aab6c5}
+  html[data-theme="dark"] dialog{background:#1b2430;color:#d6dde6;border-color:#3b4858}
+  html[data-theme="dark"] dialog p{color:#b3beca}
+  html[data-theme="dark"] .role-row{color:#d3dae3}
+  html[data-theme="dark"] .chip,html[data-theme="dark"] .nav-arrow,html[data-theme="dark"] .nav-label,html[data-theme="dark"] .month-grid button{background:#222d3a;border-color:#3b4858;color:#d6dde6}
+  html[data-theme="dark"] .load-notice{background:#312c20;border-color:#554b30;color:#dccfa6}
+  html[data-theme="dark"] .cfg-head .section-title,html[data-theme="dark"] .cfg-title,html[data-theme="dark"] .cfg-stat strong{color:#e2e8ef}
+  html[data-theme="dark"] .cfg-head p,html[data-theme="dark"] .cfg-desc,html[data-theme="dark"] .cfg-block .composition-hint,html[data-theme="dark"] .cfg-card .unify-box .note,html[data-theme="dark"] .cfg-stat{color:#9dabbc}
+  html[data-theme="dark"] .cfg-group-title{color:#8c9bad}
+  html[data-theme="dark"] .cfg-card{background:#1b2430;border-color:#2f3b4a}
+  html[data-theme="dark"] .cfg-block+.cfg-block,html[data-theme="dark"] .cfg-row+.cfg-block,html[data-theme="dark"] .cfg-block+.cfg-row,html[data-theme="dark"] .cfg-row+.cfg-row,html[data-theme="dark"] .cfg-row+.cfg-stats{border-top-color:#2c3745}
+  html[data-theme="dark"] .cfg-stats{background:#18202a}
+  html[data-theme="dark"] .cfg-card.is-danger{background:#251f24;border-color:#4a353b}
+  html[data-theme="dark"] .cfg-card.is-danger .cfg-title{color:#dbb0b6}
+  html[data-theme="dark"] .cfg select{background:#151c25}
+  html[data-theme="dark"] .seg{background:#151c25;border-color:#2f3b4a}
+  html[data-theme="dark"] .share-group{background:#212b38;border-color:#364354}
+  html[data-theme="dark"] .share-group .secondary{background:#2a3646}
+  html[data-theme="dark"] #scaleScreen{--sc-ink:#e2e8ef;--sc-muted:#9dabbc;--sc-card:#1b2430;--sc-line:#2c3745;--sc-chip:#243040;--sc-chip-line:#3b4858;--sc-chip-hover:#5b6e86;--sc-warn-bg:#312c20;--sc-warn-line:#5a4f31;--sc-warn-ink:#dccfa4;--sc-ok:#7fb592;--sc-mid:#475f78;--sc-wk:#4a6c61}
+  html[data-theme="dark"] #scaleScreen .sw{--sw-bg:#233347;--sw-ink:#e2e8ef;--sw-line:#33475c}
+  html[data-theme="dark"] #scaleScreen .ri{color:#a9b9cc}
+}
 </style>
 </head>
 <body>
@@ -721,13 +822,25 @@ dialog h3{margin:0 0 8px}
   </main>
 
   <main id="participantsView" class="hidden">
-    <section class="panel">
-      <h2 class="section-title">Participantes</h2>
-      <p class="note">Cadastre cada pessoa e selecione as atividades para as quais ela está autorizada. As informações ficam salvas neste dispositivo.</p>
-      <div class="people-toolbar">
-        <button class="primary" id="toggleAddPersonBtn" type="button" aria-expanded="false" aria-controls="addPersonForm">+ ADICIONAR PARTICIPANTE</button>
-      </div>
-      <div class="add-person-form hidden" id="addPersonForm">
+    <div class="cfg">
+      <header class="cfg-head">
+        <h2 class="section-title">Participantes</h2>
+        <p>Cadastre cada pessoa e selecione as atividades para as quais ela está autorizada. Tudo fica salvo neste dispositivo.</p>
+      </header>
+
+      <section class="cfg-group" aria-label="Buscar e cadastrar participantes">
+        <div class="cfg-card">
+          <div class="cfg-block pp-bar">
+            <div class="pp-searchrow">
+              <div class="search-wrap pp-search">
+                <input id="peopleSearch" type="text" placeholder="Buscar pelo nome..." autocomplete="off" aria-label="Buscar participante pelo nome">
+                <button class="clear-search" id="clearPeopleSearch" type="button" aria-label="Limpar busca" title="Limpar busca">×</button>
+              </div>
+              <button class="primary pp-add" id="toggleAddPersonBtn" type="button" aria-expanded="false" aria-controls="addPersonForm">+ ADICIONAR PARTICIPANTE</button>
+            </div>
+            <div class="role-filter" id="roleFilter" role="group" aria-label="Filtrar por função"></div>
+          </div>
+          <div class="cfg-block add-person-form hidden" id="addPersonForm">
         <div class="field">
           <label for="newPerson">NOME DO PARTICIPANTE</label>
           <input id="newPerson" type="text" placeholder="Digite o nome" autocomplete="off">
@@ -749,17 +862,19 @@ dialog h3{margin:0 0 8px}
           <button class="primary" id="addPersonBtn" type="button">Salvar participante</button>
         </div>
       </div>
-      <p class="people-count" id="peopleCount" aria-live="polite"></p>
-      <div class="field people-search">
-        <label for="peopleSearch">LOCALIZAR PARTICIPANTE</label>
-        <div class="search-wrap">
-          <input id="peopleSearch" type="text" placeholder="Buscar pelo nome..." autocomplete="off" aria-label="Buscar participante pelo nome">
-          <button class="clear-search" id="clearPeopleSearch" type="button" aria-label="Limpar busca" title="Limpar busca">×</button>
         </div>
-      </div>
-      <div class="role-filter" id="roleFilter" role="group" aria-label="Filtrar por função"></div>
-      <div id="peopleList" class="people-list" aria-live="polite"></div>
-    </section>
+      </section>
+
+      <section class="cfg-group" aria-labelledby="ppListTitle">
+        <div class="pp-listhead">
+          <h3 class="cfg-group-title" id="ppListTitle">Lista</h3>
+          <p class="people-count" id="peopleCount" aria-live="polite"></p>
+        </div>
+        <div class="cfg-card pp-list">
+          <div id="peopleList" class="people-list" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <main id="settingsView" class="hidden">
@@ -830,6 +945,7 @@ dialog h3{margin:0 0 8px}
 
       <section class="cfg-group" aria-labelledby="cfgDados">
         <h3 class="cfg-group-title" id="cfgDados">Dados</h3>
+        <div class="cfg-notice hidden" id="backupReminder" role="status"></div>
         <div class="cfg-card">
           <div class="cfg-row">
             <div class="cfg-text"><h4 class="cfg-title">Fazer backup</h4><p class="cfg-desc">Cópia de segurança com participantes, permissões, configurações e escalas, para levar a outro aparelho.</p></div>
@@ -1000,7 +1116,7 @@ dialog h3{margin:0 0 8px}
   function save(){
     try{localStorage.setItem(KEY,JSON.stringify(data));saveWarned=false;return true;}
     catch(e){
-      if(!saveWarned){saveWarned=true;alert('Não foi possível salvar os dados neste aparelho. O armazenamento pode estar cheio ou bloqueado pelo navegador. Faça um backup assim que possível.');}
+      if(!saveWarned){saveWarned=true;notifyWarn('Não foi possível salvar os dados neste aparelho. O armazenamento pode estar cheio ou bloqueado pelo navegador. Faça um backup assim que possível.');}
       return false;
     }
   }
@@ -1028,7 +1144,7 @@ dialog h3{margin:0 0 8px}
   function changeMeetingDay(type,value){
     const day=Number(value),other=type==='midweek'?'weekend':'midweek';
     if(!value||!Number.isInteger(day)||day<0||day>6){renderMeetingDayOptions();return;}
-    if(day===data.meetingDays[other]){alert('As duas reuniões precisam acontecer em dias diferentes.');renderMeetingDayOptions();return;}
+    if(day===data.meetingDays[other]){notifyWarn('As duas reuniões precisam acontecer em dias diferentes.');renderMeetingDayOptions();return;}
     data.meetingDays[type]=day;
     if(Number.isInteger(data.meetingDays.midweek)&&Number.isInteger(data.meetingDays.weekend)){
       Object.values(data.schedules).forEach(schedule=>updateScheduleMeetingDates(schedule));
@@ -1085,8 +1201,25 @@ dialog h3{margin:0 0 8px}
   $('lightThemeBtn').onclick=()=>applyTheme('light');
   $('darkThemeBtn').onclick=()=>applyTheme('dark');
   applyTheme(document.documentElement.dataset.theme||'light',false);
+  function renderBackupReminder(){
+    const box=$('backupReminder');if(!box)return;
+    const hasData=data.people.length>0||Object.keys(data.schedules).length>0;
+    let message='';
+    if(hasData){
+      if(!data.lastBackupAt){
+        message='Você ainda não fez nenhum backup. Os dados ficam salvos só neste aparelho e podem se perder se o navegador limpar o armazenamento.';
+      }else{
+        const time=new Date(data.lastBackupAt).getTime();
+        const days=Number.isNaN(time)?0:Math.floor((Date.now()-time)/86400000);
+        if(days>30)message=`O último backup foi há ${days} dias. Os dados ficam salvos só neste aparelho; faça um novo backup para não perder a escala.`;
+      }
+    }
+    box.textContent=message;
+    box.classList.toggle('hidden',!message);
+  }
   function renderSystemInfo(){
     $('appVersion').textContent=APP_VERSION;
+    renderBackupReminder();
     const value=data.lastBackupAt;
     if(!value){$('lastBackupDate').textContent='Ainda não realizado';return;}
     const date=new Date(value);
@@ -1194,7 +1327,7 @@ dialog h3{margin:0 0 8px}
     }catch(error){
       pendingBackupData=null;
       setSettingsStatus(error.message||'Não foi possível ler o arquivo de backup.');
-      alert(error.message||'Não foi possível ler o arquivo de backup.');
+      notifyWarn(error.message||'Não foi possível ler o arquivo de backup.');
     }finally{
       $('backupFileInput').value='';
     }
@@ -1676,25 +1809,25 @@ dialog h3{margin:0 0 8px}
     }
     if(role==='mic'||role==='ind'){
       const index=Number(element.dataset.index),proposed=[...(meeting[role]||['',''])];
-      if(proposed[1-index]===id){alert(`A mesma pessoa não pode ocupar os dois lugares de ${roleLabel(role)} na reunião.`);renderScale();return;}
+      if(proposed[1-index]===id){notifyWarn(`A mesma pessoa não pode ocupar os dois lugares de ${roleLabel(role)} na reunião.`);renderScale();return;}
       proposed[index]=id;
       const otherIds=otherAssignedIds(meeting,role);
-      if(proposed.some(personId=>otherIds.includes(personId))){alert('A mesma pessoa não pode acumular funções diferentes na mesma reunião.');renderScale();return;}
+      if(proposed.some(personId=>otherIds.includes(personId))){notifyWarn('A mesma pessoa não pode acumular funções diferentes na mesma reunião.');renderScale();return;}
       meeting[role]=proposed;
       if(role==='mic'&&comboActive){
         const auxOptions=proposed.filter(personId=>personId&&hasRole(personId,'aux'));
         if(!auxOptions.length){
-          alert('Pelo menos uma das duas pessoas do microfone precisa ter permissão de Auxiliar de Palco.');
+          notifyWarn('Pelo menos uma das duas pessoas do microfone precisa ter permissão de Auxiliar de Palco.');
           Object.assign(meeting,backup);renderScale();return;
         }
         if(!auxOptions.includes(meeting.aux)){meeting.aux=auxOptions[0];syncRoles.push('aux');}
       }
     }else if(role==='aux'){
-      if(comboActive&&!(meeting.mic||[]).includes(id)){alert('O Auxiliar de Palco precisa ser uma das pessoas designadas para os microfones.');renderScale();return;}
-      if(otherAssignedIds(meeting,role).includes(id)){alert('A mesma pessoa não pode acumular funções diferentes na mesma reunião.');renderScale();return;}
+      if(comboActive&&!(meeting.mic||[]).includes(id)){notifyWarn('O Auxiliar de Palco precisa ser uma das pessoas designadas para os microfones.');renderScale();return;}
+      if(otherAssignedIds(meeting,role).includes(id)){notifyWarn('A mesma pessoa não pode acumular funções diferentes na mesma reunião.');renderScale();return;}
       meeting.aux=id;
     }else{
-      if(otherAssignedIds(meeting,role).includes(id)){alert('A mesma pessoa não pode acumular funções diferentes na mesma reunião.');renderScale();return;}
+      if(otherAssignedIds(meeting,role).includes(id)){notifyWarn('A mesma pessoa não pode acumular funções diferentes na mesma reunião.');renderScale();return;}
       meeting[role]=id;
     }
     if(data.weeklyUnification&&!WEEKEND_ONLY.includes(role)){
@@ -1705,7 +1838,7 @@ dialog h3{margin:0 0 8px}
           const value=Array.isArray(meeting[r])?[...meeting[r]]:meeting[r];
           const ids=Array.isArray(value)?value.filter(Boolean):value?[value]:[];
           if(ids.some(personId=>otherAssignedIds(counterpart,r).includes(personId))){
-            alert('Não foi possível manter a unificação: uma das pessoas já está em outra função na reunião correspondente.');
+            notifyWarn('Não foi possível manter a unificação: uma das pessoas já está em outra função na reunião correspondente.');
             Object.assign(meeting,backup);Object.assign(counterpart,counterBackup);
             renderScale();return;
           }
@@ -1724,14 +1857,30 @@ dialog h3{margin:0 0 8px}
   }
   $('roleFilter').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;roleFilter=b.dataset.filter;renderPeople();});
   const roleLabels=ROLE_LABELS;
-  let peopleToastTimer=null;
-  function showPeopleToast(message){
-    const toast=$('peopleToast');toast.textContent=message;toast.classList.add('visible');
-    clearTimeout(peopleToastTimer);peopleToastTimer=setTimeout(()=>toast.classList.remove('visible'),2400);
+  let toastTimer=null;
+  // Aviso pequeno na própria tela (substitui as caixas do navegador). Dentro de um diálogo aberto,
+  // o aviso passa para dentro dele para não ficar escondido atrás do fundo escurecido.
+  function notify(message,kind='ok'){
+    const toast=$('peopleToast');
+    const host=document.querySelector('dialog[open]')||document.body;
+    if(toast.parentNode!==host)host.appendChild(toast);
+    toast.classList.remove('visible');
+    toast.classList.toggle('warn',kind==='warn');
+    toast.setAttribute('role',kind==='warn'?'alert':'status');
+    toast.textContent=message;
+    void toast.offsetWidth;
+    toast.classList.add('visible');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>toast.classList.remove('visible'),Math.min(9000,2600+String(message).length*45));
   }
+  function notifyWarn(message){notify(message,'warn');}
+  function showPeopleToast(message){notify(message,'ok');}
+  document.addEventListener('close',e=>{
+    const toast=$('peopleToast');
+    if(e.target&&e.target.tagName==='DIALOG'&&toast.parentNode===e.target)document.body.appendChild(toast);
+  },true);
   function setAddFormOpen(open){
     $('addPersonForm').classList.toggle('hidden',!open);
-    $('toggleAddPersonBtn').classList.toggle('hidden',open);
     $('toggleAddPersonBtn').setAttribute('aria-expanded',String(open));
     if(open)$('newPerson').focus();
   }
@@ -1761,7 +1910,7 @@ dialog h3{margin:0 0 8px}
       return;
     }
     $('peopleList').innerHTML=filteredPeople.map(p=>{
-      const tags=p.roles.filter(isEnabled).map(role=>`<span class="permission-tag ${role}">${roleLabels[role]}</span>`).join('');
+      const tags=p.roles.filter(isEnabled).map(role=>`<span class="permission-tag ${role}">${roleIcon(role)}<span>${roleLabels[role]}</span></span>`).join('');
       const paused=p.active===false;
       return `<div class="person${paused?' paused':''}">
         <div class="person-name">${escapeHtml(p.name)}</div>
@@ -1789,8 +1938,8 @@ dialog h3{margin:0 0 8px}
   $('saveEdit').onclick=()=>{
     const p=data.people.find(x=>x.id===editId),v=$('editName').value.trim();
     if(!p)return;
-    if(!v){alert('Digite um nome para o participante.');return;}
-    if(data.people.some(x=>x.id!==editId&&normalizeName(x.name)===normalizeName(v))){alert('Já existe um participante com esse nome. Escolha outro nome para evitar duplicidade.');return;}
+    if(!v){notifyWarn('Digite um nome para o participante.');return;}
+    if(data.people.some(x=>x.id!==editId&&normalizeName(x.name)===normalizeName(v))){notifyWarn('Já existe um participante com esse nome. Escolha outro nome para evitar duplicidade.');return;}
     p.name=v;p.active=$('editActive').checked;
     const editIds={pres:'editRolePres',reader:'editRoleReader',ind:'editRoleInd',av:'editRoleAv',mic:'editRoleMic',aux:'editRoleAux'};
     const hiddenRoles=p.roles.filter(role=>!isEnabled(role));
@@ -1875,10 +2024,10 @@ dialog h3{margin:0 0 8px}
 
   function addPerson(){
     const v=$('newPerson').value.trim();
-    if(!v){alert('Digite o nome do participante antes de adicionar.');$('newPerson').focus();return;}
-    if(data.people.some(p=>normalizeName(p.name)===normalizeName(v))){alert('Esse participante já está cadastrado. Confira a lista ou pesquise pelo nome.');$('newPerson').focus();return;}
+    if(!v){notifyWarn('Digite o nome do participante antes de adicionar.');$('newPerson').focus();return;}
+    if(data.people.some(p=>normalizeName(p.name)===normalizeName(v))){notifyWarn('Esse participante já está cadastrado. Confira a lista ou pesquise pelo nome.');$('newPerson').focus();return;}
     const roles=[...document.querySelectorAll('input[name="newRole"]:checked')].map(input=>input.value).filter(isEnabled);
-    if(!roles.length){alert('Selecione pelo menos uma atividade visível para a qual esta pessoa está autorizada.');document.querySelector('[data-permission-role]:not(.hidden) input')?.focus();return;}
+    if(!roles.length){notifyWarn('Selecione pelo menos uma atividade visível para a qual esta pessoa está autorizada.');document.querySelector('[data-permission-role]:not(.hidden) input')?.focus();return;}
     data.people.push({id:'p'+Date.now()+Math.random().toString(16).slice(2,6),name:v,active:$('newActive').checked,roles});
     resetAddForm();setAddFormOpen(false);peopleSearch='';$('peopleSearch').value='';updateSearchClearButton();save();renderPeople();showPeopleToast('Participante adicionado com sucesso.');
   }
@@ -1891,16 +2040,16 @@ dialog h3{margin:0 0 8px}
   $('clearPeopleSearch').onclick=()=>{$('peopleSearch').value='';peopleSearch='';updateSearchClearButton();renderPeople();$('peopleSearch').focus();};
   function requestGenerate(){
     if(!Number.isInteger(data.meetingDays.midweek)||!Number.isInteger(data.meetingDays.weekend)){
-      alert('Selecione os dias das reuniões de meio e fim de semana em Configurações antes de gerar a escala.');
+      notifyWarn('Selecione os dias das reuniões de meio e fim de semana em Configurações antes de gerar a escala.');
       return;
     }
-    if(!ROLE_ORDER.some(isEnabled)){alert('Ative pelo menos uma função em Configurações antes de gerar a escala.');return;}
+    if(!ROLE_ORDER.some(isEnabled)){notifyWarn('Ative pelo menos uma função em Configurações antes de gerar a escala.');return;}
     pendingKey=key();
     if(data.schedules[pendingKey])$('confirmDialog').showModal();else doGenerate();
   }
   function doGenerate(){
     try{const year=Number($('yearSelect').value),month=Number($('monthSelect').value);data.schedules[key()]=generate(year,month);weekOpenState[key()]={};noticeKey=key();save();renderScale();}
-    catch(e){alert(e.message);}
+    catch(e){notifyWarn(e.message);}
   }
   $('generateBtn').onclick=requestGenerate;
   $('confirmGenerate').onclick=()=>{$('confirmDialog').close();doGenerate();};
@@ -1931,7 +2080,7 @@ dialog h3{margin:0 0 8px}
     $('printHeaderPeriod').textContent='';
   }
   $('printBtn').onclick=async()=>{
-    const s=data.schedules[key()];if(!s){alert('Gere as designações antes de imprimir ou salvar em PDF.');return;}
+    const s=data.schedules[key()];if(!s){notifyWarn('Gere as designações antes de imprimir ou salvar em PDF.');return;}
     await ensurePrintFont();
     setPrintHeader(s);window.print();
   };
@@ -2100,7 +2249,7 @@ dialog h3{margin:0 0 8px}
   }
 
   $('shareImgBtn').onclick=async()=>{
-    const s=data.schedules[key()];if(!s){alert('Gere as designações antes de compartilhar.');return;}
+    const s=data.schedules[key()];if(!s){notifyWarn('Gere as designações antes de compartilhar.');return;}
     const btn=$('shareImgBtn');btn.disabled=true;const original=btn.textContent;btn.textContent='GERANDO IMAGEM…';
     try{
       const canvases=[];await buildPdf(s,canvases);
@@ -2109,21 +2258,21 @@ dialog h3{margin:0 0 8px}
       if(navigator.share&&navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:titleOf(s)});}
       else{
         files.forEach((f,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);},i*400));
-        alert('As imagens foram geradas e baixadas (uma por folha). Neste navegador, o compartilhamento direto não está disponível.');
+        notify('As imagens foram geradas e baixadas (uma por folha). Neste navegador, o compartilhamento direto não está disponível.','ok');
       }
-    }catch(e){if(e.name!=='AbortError')alert('Não foi possível gerar as imagens. Verifique sua conexão com a internet e tente novamente.');}
+    }catch(e){if(e.name!=='AbortError')notifyWarn('Não foi possível gerar as imagens. Verifique sua conexão com a internet e tente novamente.');}
     finally{btn.disabled=false;btn.textContent=original;}
   };
   $('shareBtn').onclick=async()=>{
-    const s=data.schedules[key()];if(!s){alert('Gere as designações antes de compartilhar.');return;}
+    const s=data.schedules[key()];if(!s){notifyWarn('Gere as designações antes de compartilhar.');return;}
     const btn=$('shareBtn');btn.disabled=true;const original=btn.textContent;btn.textContent='GERANDO PDF…';
     try{
       let pdf;
       try{pdf=await buildVectorPdf(s);}catch(err){console.warn('PDF vetorial indisponível, usando versão em imagem.',err);pdf=await buildPdf(s);}
       const blob=pdf.output('blob');const file=new File([blob],pdfName(s),{type:'application/pdf'});
       if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:titleOf(s)});}
-      else{pdf.save(pdfName(s));alert('O PDF foi gerado e baixado. Neste navegador, o compartilhamento direto de arquivos não está disponível. Você pode anexar o PDF baixado no aplicativo desejado.');}
-    }catch(e){if(e.name!=='AbortError')alert('Não foi possível gerar ou compartilhar o PDF. Verifique sua conexão com a internet e tente novamente.');}
+      else{pdf.save(pdfName(s));notify('O PDF foi gerado e baixado. Neste navegador, o compartilhamento direto de arquivos não está disponível. Você pode anexar o PDF baixado no aplicativo desejado.','ok');}
+    }catch(e){if(e.name!=='AbortError')notifyWarn('Não foi possível gerar ou compartilhar o PDF. Verifique sua conexão com a internet e tente novamente.');}
     finally{btn.disabled=false;btn.textContent=original;}
   };
   $('exportBackupBtn').onclick=exportBackup;
@@ -2145,7 +2294,7 @@ dialog h3{margin:0 0 8px}
     renderSystemInfo();
     updateGenerateButton();
     setSettingsStatus('Backup importado com sucesso. Seus dados foram restaurados.');
-    alert('Backup importado com sucesso!');
+    showPeopleToast('Backup importado com sucesso.');
   };
   $('deleteAllDataBtn').onclick=()=>$('deleteAllDataDialog').showModal();
   $('cancelDeleteAllData').onclick=()=>$('deleteAllDataDialog').close();
@@ -2162,7 +2311,7 @@ dialog h3{margin:0 0 8px}
     renderSystemInfo();
     updateGenerateButton();
     setSettingsStatus('Todos os dados foram apagados deste dispositivo.');
-    alert('Todos os dados foram apagados.');
+    showPeopleToast('Todos os dados foram apagados.');
   };
   const tabButtons=[...document.querySelectorAll('.tab')];
   const viewIds=['scaleView','participantsView','settingsView'];
