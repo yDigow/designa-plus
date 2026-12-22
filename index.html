@@ -2534,5 +2534,10 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   ensurePrintFont().then(()=>{nameMeasureCtx=null;if(data.schedules[key()])renderScale();});renderMeetingDayOptions();renderPermissionControls();renderPeople();renderScale();renderSystemInfo();updateGenerateButton();
 })();
 </script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
 </body>
 </html>
