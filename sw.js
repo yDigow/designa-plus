@@ -1,12 +1,12 @@
-const CACHE_NAME = "designa-plus-shell-v2";
+const CACHE_NAME = "designa-plus-shell-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icons/icon-192.png?v=2",
-  "./icons/icon-512.png?v=2",
-  "./icons/icon-512-maskable.png?v=2",
-  "./icons/apple-touch-icon.png?v=2"
+  "./icons/icon-192.png?v=3",
+  "./icons/icon-512.png?v=3",
+  "./icons/icon-512-maskable.png?v=3",
+  "./icons/apple-touch-icon.png?v=3"
 ];
 
 self.addEventListener("install", event => {
