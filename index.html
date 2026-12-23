@@ -847,6 +847,11 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   #settingsView .layout-option{padding:7px;gap:3px}
   #settingsView .layout-option>:first-child{zoom:.8}
 }
+/* Aviso no centro da tela, no PC e no celular */
+.people-toast.visible{pointer-events:auto;cursor:pointer}
+#loadNotice:not(.hidden){cursor:pointer}
+#loadNotice:not(.hidden){position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 32px));max-height:80vh;overflow:auto;box-sizing:border-box;margin:0;z-index:900;box-shadow:0 14px 44px #00000059}
+.people-toast{top:50%!important;bottom:auto!important;left:50%!important;transform:translate(-50%,-50%)!important;width:max-content!important;max-width:min(460px,calc(100vw - 32px))!important;box-sizing:border-box;z-index:1000;padding:18px 20px!important;font-size:15px!important;line-height:1.4;text-align:center;border-width:2px!important;box-shadow:0 14px 44px #00000059!important}
 </style>
 </head>
 <body>
@@ -1129,7 +1134,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
 <script>
 (() => {
   const KEY='designacoesMecanicas_v2_instalacao_limpa';
-  const APP_VERSION='1.0.11';
+  const APP_VERSION='1.0.12';
   const $=id=>document.getElementById(id);
   const THEME_KEY='designaMatrix_theme';
   const ROLE_ORDER=['pres','reader','ind','av','mic','aux'];
@@ -1165,6 +1170,17 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     $('darkThemeBtn')?.setAttribute('aria-pressed',String(selected==='dark'));
     if(persist){try{localStorage.setItem(THEME_KEY,selected);}catch(e){}}
   }
+  const DAMAGED_KEY=KEY+'_copia_com_defeito';
+  let loadFailed=false,blockSave=false;
+  // Guarda o registro que não pôde ser lido, antes que um novo salvamento passe por cima.
+  function keepDamagedCopy(){
+    let raw=null;
+    try{raw=localStorage.getItem(KEY);}catch(e){return;}
+    if(!raw)return;
+    loadFailed=true;
+    try{if(localStorage.getItem(DAMAGED_KEY)===null)localStorage.setItem(DAMAGED_KEY,raw);else if(localStorage.getItem(DAMAGED_KEY)!==raw)localStorage.setItem(DAMAGED_KEY+'_'+Date.now(),raw);}
+    catch(e){blockSave=true;}
+  }
   let data=load(), editId=null, pendingKey=null, pendingDeleteId=null;
 
   function load(){
@@ -1195,11 +1211,13 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         return normalized;
       }
     }catch(e){}
+    keepDamagedCopy();
     // Uma instalação nova começa vazia, com todas as funções ativadas.
     return {people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED,pres:false,reader:false,aux:false},meetingDays:{midweek:null,weekend:null},weeklyUnification:false,cardLayout:'padrao',deletedPeople:{},lastBackupAt:null};
   }
   let saveWarned=false;
   function save(){
+    if(blockSave){notifyWarn('Nada foi salvo, para não apagar os dados antigos que não puderam ser lidos.');return false;}
     try{localStorage.setItem(KEY,JSON.stringify(data));saveWarned=false;return true;}
     catch(e){
       if(!saveWarned){saveWarned=true;notifyWarn('Não foi possível salvar os dados neste aparelho. O armazenamento pode estar cheio ou bloqueado pelo navegador. Faça um backup assim que possível.');}
@@ -1283,7 +1301,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   let pendingBackupData=null;
 
   function setSettingsStatus(message){
-    $('settingsStatus').textContent=message;
+    notify(message);
   }
   $('lightThemeBtn').onclick=()=>applyTheme('light');
   $('darkThemeBtn').onclick=()=>applyTheme('dark');
@@ -1303,6 +1321,14 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     }
     box.textContent=message;
     box.classList.toggle('hidden',!message);
+    let damaged=null;
+    try{damaged=localStorage.getItem(DAMAGED_KEY)||(blockSave?localStorage.getItem(KEY):null);}catch(e){}
+    if(damaged){
+      box.textContent='Os dados antigos não puderam ser lidos, mas há uma cópia deles neste aparelho. Baixe a cópia e guarde o arquivo. '+message;
+      const b=document.createElement('button');b.type='button';b.className='secondary small';b.textContent='Baixar cópia';
+      b.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([damaged],{type:'application/json'}));a.download='Designa+_dados_antigos.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+      box.appendChild(b);box.classList.remove('hidden');
+    }
   }
   function renderSystemInfo(){
     $('appVersion').textContent=APP_VERSION;
@@ -1352,7 +1378,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     }
     const ids=new Set();
     for(const person of value.data.people){
-      if(!person||typeof person.id!=='string'||!person.id.trim()||
+      if(!person||typeof person.id!=='string'||!/^[A-Za-z0-9_-]+$/.test(person.id)||
          typeof person.name!=='string'||!person.name.trim()||!Array.isArray(person.roles)||
          person.roles.some(role=>!ROLE_ORDER.includes(role))||ids.has(person.id)){
         throw new Error('O backup contém um participante com dados inválidos.');
@@ -1468,6 +1494,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       const combo=sharedRoles.includes('mic')&&sharedRoles.includes('aux');
       const rolesToGenerate=[...sharedRoles.filter(role=>!(combo&&(role==='mic'||role==='aux'))),...(combo?['micaux']:[]),...weekendOnlyRoles];
       const groups=[];
+      let short=false;
 
       for(const role of rolesToGenerate){
         let candidates=[];
@@ -1488,7 +1515,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         }else{
           candidates=eligible(role).map(person=>({role,ids:[person.id],value:person.id,score:counts[role][person.id]+(previous[role].includes(person.id)?100:0)}));
         }
-        if(!candidates.length)throw new Error(`Não há participantes suficientes e autorizados para ${roleLabel(role)}. Confira as permissões e a composição da tabela.`);
+        if(!candidates.length){short=true;continue;}
         groups.push({role,candidates});
       }
 
@@ -1514,9 +1541,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         }
         return false;
       }
-      if(!search(0,new Set())){
-        throw new Error('Não foi possível unificar as designações desta semana sem repetir uma pessoa em funções incompatíveis. Confira as permissões e a quantidade de participantes.');
-      }
+      if(short||!search(0,new Set())){short=true;chosen.length=0;}
 
       const assigned={pres:'',reader:'',ind:['',''],av:'',mic:['',''],aux:''};
       const used=Object.fromEntries(ROLE_ORDER.map(role=>[role,[]]));
@@ -1537,6 +1562,11 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         }
       });
 
+      if(short){
+        const active=ROLE_ORDER.filter(role=>enabledForMeeting(role,1));
+        Object.assign(assigned,fillWithAvailable(active,counts,previous,used));
+        active.forEach(role=>[].concat(assigned[role]).filter(Boolean).forEach(id=>{used[role].push(id);counts[role][id]+=(WEEKEND_ONLY.includes(role)?1:2);}));
+      }
       const midweek=week.meetings[0], weekend=week.meetings[1];
       const midweekAssigned={pres:'',reader:'',ind:[...assigned.ind],av:assigned.av,mic:[...assigned.mic],aux:assigned.aux};
       const weekendAssigned={...assigned,ind:[...assigned.ind],mic:[...assigned.mic]};
@@ -1549,6 +1579,47 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     return result;
   }
 
+  // Quando falta gente: preenche o máximo de vagas. Pode repetir na semana, nunca na mesma reunião.
+  function fillWithAvailable(active,counts,previous,used){
+    const combo=active.includes('mic')&&active.includes('aux');
+    const cost=(role,id)=>counts[role][id]+(used[role].includes(id)?1000:0)+(previous[role].includes(id)?100:0);
+    const slots=[];
+    active.filter(role=>!(combo&&role==='aux')).forEach(role=>{
+      const options=eligible(role).map(p=>({id:p.id,cost:cost(role,p.id)+Math.random()*0.08})).sort((a,b)=>a.cost-b.cost);
+      for(let i=0;i<(role==='mic'||role==='ind'?2:1);i++)slots.push({role,index:i,options});
+    });
+    slots.sort((a,b)=>a.options.length-b.options.length);
+    const picked=[],taken=new Set();
+    let best=null,bestCost=Infinity,nodes=0;
+    function search(i,total){
+      if(total>=bestCost||(best&&nodes>200000))return;
+      nodes++;
+      if(i===slots.length){
+        let aux='',extra=0;
+        if(combo){
+          const mics=picked.filter((id,k)=>id&&slots[k].role==='mic'&&hasRole(id,'aux')).sort((a,b)=>cost('aux',a)-cost('aux',b));
+          if(mics.length){aux=mics[0];extra=cost('aux',aux);}else extra=100000;
+        }
+        if(total+extra<bestCost){bestCost=total+extra;best={picked:[...picked],aux};}
+        return;
+      }
+      for(const o of slots[i].options){
+        if(taken.has(o.id))continue;
+        taken.add(o.id);picked[i]=o.id;
+        search(i+1,total+o.cost);
+        taken.delete(o.id);
+      }
+      picked[i]='';
+      search(i+1,total+1000000);
+    }
+    search(0,0);
+    const out={pres:'',reader:'',ind:['',''],av:'',mic:['',''],aux:best.aux};
+    slots.forEach((slot,k)=>{
+      if(slot.role==='mic'||slot.role==='ind')out[slot.role][slot.index]=best.picked[k];
+      else out[slot.role]=best.picked[k];
+    });
+    return out;
+  }
   function generate(year,month){
     if(data.weeklyUnification)return generateUnified(year,month);
     const weeks=getWeeks(year,month);
@@ -1569,6 +1640,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         const forcedIds=[];
         if(!rolesToGenerate.length){outWeek.meetings.push({date:dateKey(meeting.date),...assigned});continue;}
         const groups=[];
+        let short=false;
         for(const role of rolesToGenerate){
           let candidates=[];
           if(role==='micaux'){
@@ -1592,7 +1664,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
           }else{
             candidates=eligible(role).filter(person=>!used[role].includes(person.id)).map(person=>({ids:[person.id],value:{[role]:person.id},score:counts[role][person.id]+(previous[role].includes(person.id)?100:0)}));
           }
-          if(!candidates.length)throw new Error(`Não há participantes suficientes e autorizados para ${roleLabel(role)}. Confira as permissões e a composição da tabela.`);
+          if(!candidates.length){short=true;continue;}
           groups.push({role,candidates});
         }
         groups.sort((a,b)=>a.candidates.length-b.candidates.length);
@@ -1624,9 +1696,14 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
           }
           return search(0,new Set(forcedIds),[]);
         }
-        let picked=findCombination(true);
-        if(!picked)picked=findCombination(false);
-        if(!picked)throw new Error('Não foi possível montar esta reunião sem repetir uma pessoa em funções incompatíveis. Confira as permissões e a quantidade de participantes.');
+        let picked=short?null:findCombination(true);
+        if(!picked&&!short)picked=findCombination(false);
+        if(!picked){
+          const filled=fillWithAvailable(active,counts,previous,used);
+          active.forEach(role=>[].concat(filled[role]).filter(Boolean).forEach(id=>{used[role].push(id);counts[role][id]++;}));
+          outWeek.meetings.push({date:dateKey(meeting.date),...filled});
+          continue;
+        }
         picked.forEach(item=>{
           Object.assign(assigned,item.value);
           if(item.role==='micaux'){
@@ -1747,6 +1824,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     const box=$('loadNotice');
     const notes=(sch&&noticeKey===key())?computeLoadNotes(sch):[];
     if(!notes.length){box.classList.add('hidden');box.innerHTML='';return;}
+    if(box.classList.contains('hidden'))noticeShownAt=Date.now();
     box.classList.remove('hidden');
     box.innerHTML=`<div class="load-notice-head"><strong>Alguém aparece bem mais que os outros</strong><button type="button" class="load-notice-close" aria-label="Fechar aviso">×</button></div><ul>${notes.map(n=>`<li>${escapeHtml(n)}</li>`).join('')}</ul>`;
     box.querySelector('button').onclick=()=>{noticeKey=null;renderLoadNotice(null);};
@@ -1909,11 +1987,11 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       meeting[role]=proposed;
       if(role==='mic'&&comboActive){
         const auxOptions=proposed.filter(personId=>personId&&hasRole(personId,'aux'));
-        if(!auxOptions.length){
+        if(!auxOptions.length&&eligible('aux').length&&proposed.every(Boolean)){
           notifyWarn('Pelo menos uma das duas pessoas do microfone precisa ter permissão de Auxiliar de Palco.');
           Object.assign(meeting,backup);renderScale();return;
         }
-        if(!auxOptions.includes(meeting.aux)){meeting.aux=auxOptions[0];syncRoles.push('aux');}
+        if(!auxOptions.includes(meeting.aux)){meeting.aux=auxOptions[0]||'';syncRoles.push('aux');}
       }
     }else if(role==='aux'){
       if(comboActive&&!(meeting.mic||[]).includes(id)){notifyWarn('O Auxiliar de Palco precisa ser uma das pessoas designadas para os microfones.');renderScale();return;}
@@ -1950,7 +2028,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   }
   $('roleFilter').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;roleFilter=b.dataset.filter;renderPeople();});
   const roleLabels=ROLE_LABELS;
-  let toastTimer=null;
+  let toastTimer=null,toastShownAt=0,noticeShownAt=0;
   // Aviso pequeno na própria tela (substitui as caixas do navegador). Dentro de um diálogo aberto,
   // o aviso passa para dentro dele para não ficar escondido atrás do fundo escurecido.
   function notify(message,kind='ok'){
@@ -1963,9 +2041,18 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     toast.textContent=message;
     void toast.offsetWidth;
     toast.classList.add('visible');
+    toastShownAt=Date.now();
     clearTimeout(toastTimer);
     toastTimer=setTimeout(()=>toast.classList.remove('visible'),Math.min(9000,2600+String(message).length*45));
   }
+  // Clique ou toque, em cima ou fora, fecha o aviso. Fecha um de cada vez, começando pelo de cima.
+  document.addEventListener('click',e=>{
+    if(!e.isTrusted)return;
+    const toast=$('peopleToast');
+    if(toast.classList.contains('visible')){
+      if(Date.now()-toastShownAt>300){toast.classList.remove('visible');clearTimeout(toastTimer);}
+    }else if(!$('loadNotice').classList.contains('hidden')&&Date.now()-noticeShownAt>300){noticeKey=null;renderLoadNotice(null);}
+  },true);
   function notifyWarn(message){notify(message,'warn');}
   function showPeopleToast(message){notify(message,'ok');}
   document.addEventListener('close',e=>{
@@ -2142,7 +2229,10 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     if(data.schedules[pendingKey])$('confirmDialog').showModal();else doGenerate();
   }
   function doGenerate(){
-    try{const year=Number($('yearSelect').value),month=Number($('monthSelect').value);data.schedules[key()]=generate(year,month);weekOpenState[key()]={};noticeKey=key();save();renderScale();}
+    try{const year=Number($('yearSelect').value),month=Number($('monthSelect').value);data.schedules[key()]=generate(year,month);weekOpenState[key()]={};noticeKey=key();save();renderScale();
+      const vacant=data.schedules[key()].weeks.some(w=>w.meetings.some((m,mi)=>ROLE_ORDER.filter(r=>enabledForMeeting(r,mi)).some(r=>[].concat(m[r]).some(id=>!id))));
+      if(vacant)notifyWarn('Algumas vagas ficaram vazias por falta de participantes.');
+    }
     catch(e){notifyWarn(e.message);}
   }
   // Mensagem individual com as datas do mês, para enviar pelo WhatsApp.
@@ -2154,7 +2244,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
           if(!out.has(id))out.set(id,new Map());
           const days=out.get(id),d=new Date(meeting.date+'T12:00:00');
           if(!days.has(meeting.date))days.set(meeting.date,{label:`*${fmt(d)}* (${DAY_NAMES[d.getDay()].split('-')[0].toLocaleLowerCase('pt-BR')})`,roles:[]});
-          days.get(meeting.date).roles.push({ind:'Indicador',mic:'Microfone',av:'Mesa de Som'}[role]||ROLE_LABELS[role]);
+          days.get(meeting.date).roles.push({ind:'Indicador',mic:'Microfone',av:'Áudio e Vídeo'}[role]||ROLE_LABELS[role]);
         });
       });
     }));
@@ -2373,32 +2463,49 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     return pdf;
   }
 
+  // Se o navegador bloquear porque a geração demorou, o próximo toque compartilha o arquivo já pronto.
+  async function shareOrHold(btn,original,payload){
+    try{await navigator.share(payload);}
+    catch(e){
+      if(e.name!=='NotAllowedError')throw e;
+      const normal=btn.onclick,month=key();
+      btn.textContent='TOQUE PARA ENVIAR';
+      const reset=()=>{btn.onclick=normal;btn.textContent=original;clearTimeout(timer);};
+      const timer=setTimeout(reset,15000);
+      btn.onclick=async()=>{
+        reset();
+        if(key()!==month)return normal();
+        try{await navigator.share(payload);}catch(err){if(err.name!=='AbortError')notifyWarn('Não foi possível compartilhar o arquivo.');}
+      };
+      return true;
+    }
+  }
   $('shareImgBtn').onclick=async()=>{
     const s=data.schedules[key()];if(!s){notifyWarn('Gere as designações antes de compartilhar.');return;}
-    const btn=$('shareImgBtn');btn.disabled=true;const original=btn.textContent;btn.textContent='GERANDO IMAGEM…';
+    const btn=$('shareImgBtn');btn.disabled=true;const original=btn.textContent;let held=false;btn.textContent='GERANDO IMAGEM…';
     try{
       const canvases=[];await buildPdf(s,canvases);
       const base=`Designações_${months[s.month]}_${s.year}`;
       const files=await Promise.all(canvases.map((c,i)=>new Promise(res=>c.toBlob(b=>res(new File([b],`${base}_${i+1}.png`,{type:'image/png'})),'image/png'))));
-      if(navigator.share&&navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:titleOf(s)});}
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files})){held=await shareOrHold(btn,original,{files,title:titleOf(s)});}
       else{
         files.forEach((f,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);},i*400));
         notify('As imagens foram geradas e baixadas (uma por folha). Neste navegador, o compartilhamento direto não está disponível.','ok');
       }
     }catch(e){if(e.name!=='AbortError')notifyWarn('Não foi possível gerar as imagens. Verifique sua conexão com a internet e tente novamente.');}
-    finally{btn.disabled=false;btn.textContent=original;}
+    finally{btn.disabled=false;if(!held)btn.textContent=original;}
   };
   $('shareBtn').onclick=async()=>{
     const s=data.schedules[key()];if(!s){notifyWarn('Gere as designações antes de compartilhar.');return;}
-    const btn=$('shareBtn');btn.disabled=true;const original=btn.textContent;btn.textContent='GERANDO PDF…';
+    const btn=$('shareBtn');btn.disabled=true;const original=btn.textContent;let held=false;btn.textContent='GERANDO PDF…';
     try{
       let pdf;
       try{pdf=await buildVectorPdf(s);}catch(err){console.warn('PDF vetorial indisponível, usando versão em imagem.',err);pdf=await buildPdf(s);}
       const blob=pdf.output('blob');const file=new File([blob],pdfName(s),{type:'application/pdf'});
-      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:titleOf(s)});}
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){held=await shareOrHold(btn,original,{files:[file],title:titleOf(s)});}
       else{pdf.save(pdfName(s));notify('O PDF foi gerado e baixado. Neste navegador, o compartilhamento direto de arquivos não está disponível. Você pode anexar o PDF baixado no aplicativo desejado.','ok');}
     }catch(e){if(e.name!=='AbortError')notifyWarn('Não foi possível gerar ou compartilhar o PDF. Verifique sua conexão com a internet e tente novamente.');}
-    finally{btn.disabled=false;btn.textContent=original;}
+    finally{btn.disabled=false;if(!held)btn.textContent=original;}
   };
   $('exportBackupBtn').onclick=exportBackup;
   $('importBackupBtn').onclick=()=>$('backupFileInput').click();
@@ -2424,6 +2531,8 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   $('deleteAllDataBtn').onclick=()=>$('deleteAllDataDialog').showModal();
   $('cancelDeleteAllData').onclick=()=>$('deleteAllDataDialog').close();
   $('confirmDeleteAllData').onclick=()=>{
+    try{Object.keys(localStorage).filter(k=>k.startsWith(DAMAGED_KEY)).forEach(k=>localStorage.removeItem(k));}catch(e){}
+    blockSave=false;
     data={people:[],schedules:{},enabledRoles:{...DEFAULT_ENABLED,pres:false,reader:false,aux:false},meetingDays:{midweek:null,weekend:null},weeklyUnification:false,cardLayout:'padrao',deletedPeople:{},lastBackupAt:null};
     save();
     $('deleteAllDataDialog').close();
@@ -2554,8 +2663,10 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   $('pickNextYear').onclick=()=>{pickerYear++;renderMonthPicker();};
   $('closeMonthDialog').onclick=()=>$('monthDialog').close();
   $('monthGrid').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;setMonth(Number(b.dataset.m),pickerYear);$('monthDialog').close();});
+  document.body.appendChild($('loadNotice')); // fora das abas, para centralizar na tela
   initDates();applyCardLayout();renderCardLayoutOptions();renderComposition();
   ensurePrintFont().then(()=>{nameMeasureCtx=null;if(data.schedules[key()])renderScale();});renderMeetingDayOptions();renderPermissionControls();renderPeople();renderScale();renderSystemInfo();updateGenerateButton();
+  if(loadFailed)notifyWarn('Não foi possível ler os dados salvos. Uma cópia foi preservada: veja em Configurações.');
 })();
 </script>
 <script>
