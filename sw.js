@@ -1,4 +1,4 @@
-const CACHE_NAME = "designa-plus-shell-v3";
+const CACHE_NAME = "designa-plus-shell-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -8,9 +8,18 @@ const APP_SHELL = [
   "./icons/icon-512-maskable.png?v=3",
   "./icons/apple-touch-icon.png?v=3"
 ];
+// Bibliotecas usadas para gerar o PDF e a imagem
+const LIBS = [
+  "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
+  event.waitUntil(caches.open(CACHE_NAME).then(async cache => {
+    await cache.addAll(APP_SHELL);
+    // Se o servidor das bibliotecas falhar, o app é instalado assim mesmo
+    await Promise.allSettled(LIBS.map(lib => cache.add(lib)));
+  }));
   self.skipWaiting();
 });
 
@@ -25,11 +34,14 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin && !LIBS.includes(request.url)) return;
   if (request.mode === "navigate") {
     event.respondWith(fetch(request).then(response => {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
+      // Só guarda página que carregou bem, para um erro do servidor não substituir o app
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
+      }
       return response;
     }).catch(() => caches.match("./index.html")));
     return;
