@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#edf1f6" id="themeColorMeta">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("designaMatrix_theme")==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
-<link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" href="icons/icon-192.png?v=3">
 <meta name="apple-mobile-web-app-title" content="Designa+">
 <title>Designa+ | Designações Mecânicas</title>
 <style>
@@ -239,6 +239,9 @@ dialog h3{margin:0 0 8px}
     letter-spacing:.35px;
     color:#2b343e;
   }
+  .week.blue h2{color:#1f3a5f!important}
+  .week.green h2{color:#24482f!important}
+  .week.peach h2{color:#62351a!important}
   .meetings{display:flex;flex-direction:column;gap:6px}
   .meeting{
     background:transparent;
@@ -524,6 +527,12 @@ dialog h3{margin:0 0 8px}
   /* card da semana */
   #scaleScreen .sw{--sw-bg:var(--k-dbe5ef);--sw-ink:var(--k-2b343e);--sw-line:var(--k-c0cfdd);margin:0 0 14px;border:1px solid var(--sw-line);border-radius:17px;background:var(--sc-card);overflow:hidden;box-shadow:0 4px 14px var(--k-263b550d)}
   html[data-theme="dark"] #scaleScreen .sw{--sw-bg:var(--k-263b52);--sw-ink:var(--k-edf2f7);--sw-line:var(--k-3d5875);box-shadow:none}
+  #scaleScreen .sw:nth-of-type(3n+1){--sw-bg:#cfdbe6;--sw-ink:#1f3a5f;--sw-line:#b3c6d7}
+  html[data-theme="dark"] #scaleScreen .sw:nth-of-type(3n+1){--sw-bg:#263b52;--sw-ink:#cfe0f5;--sw-line:#3d5875}
+  #scaleScreen .sw:nth-of-type(3n+2){--sw-bg:#d2e2d7;--sw-ink:#24482f;--sw-line:#b5cdbd}
+  html[data-theme="dark"] #scaleScreen .sw:nth-of-type(3n+2){--sw-bg:#29443f;--sw-ink:#d0ecd9;--sw-line:#42665d}
+  #scaleScreen .sw:nth-of-type(3n+3){--sw-bg:#e5d3c5;--sw-ink:#62351a;--sw-line:#d3b9a5}
+  html[data-theme="dark"] #scaleScreen .sw:nth-of-type(3n+3){--sw-bg:#4a3940;--sw-ink:#f4d9cc;--sw-line:#70515b}
   #scaleScreen .sw-head{list-style:none;position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 46px;min-height:56px;background:var(--sw-bg);color:var(--sw-ink);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
   #scaleScreen .sw-head::-webkit-details-marker{display:none}
   #scaleScreen .sw-head:focus-visible{outline:3px solid var(--k-9bb4ca);outline-offset:-3px}
@@ -824,6 +833,20 @@ html[data-theme="dark"] #sendList{color-scheme:dark}
 @media screen and (max-width:680px){#sendDatesBtn{line-height:1.25;white-space:normal}}
 /* Telefone com a mesma aparência do campo de nome */
 input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;margin-bottom:10px;border:1px solid #8886;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:16px}
+
+/* Retoques para celular: Configurações mais compacta e topo sem fresta */
+@media screen and (max-width:680px){
+  .tabs::before{content:"";position:absolute;left:-12px;right:-12px;bottom:100%;height:24px;background:#eaeef4}
+  html[data-theme="dark"] .tabs::before{background:#141a22}
+  .back-top{width:36px;height:36px;font-size:17px;right:10px;bottom:10px}
+  #settingsView .cfg-group{margin-bottom:18px}
+  #settingsView .cfg-block{padding:13px 14px}
+  #settingsView .cfg-row{padding:12px 14px;gap:9px}
+  #settingsView .cfg-row>button{min-height:40px}
+  #settingsView .layout-options{gap:8px;margin-top:10px}
+  #settingsView .layout-option{padding:7px;gap:3px}
+  #settingsView .layout-option>:first-child{zoom:.8}
+}
 </style>
 </head>
 <body>
@@ -941,7 +964,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         <div class="cfg-card">
           <div class="cfg-block">
             <h4 class="cfg-title">Composição da tabela</h4>
-            <p class="cfg-desc">Ative as funções que deseja incluir nas tabelas.</p>
+            <p class="cfg-desc">Escolha as funções da tabela.</p>
             <div class="role-list" id="compositionOptions">
               <label class="role-row"><span class="role-text"><span>Presidente da Reunião</span><span class="role-day-note">somente fim de semana</span></span><input type="checkbox" class="switch" data-config-role="pres"></label>
               <label class="role-row"><span class="role-text"><span>Leitor da Sentinela</span><span class="role-day-note">somente fim de semana</span></span><input type="checkbox" class="switch" data-config-role="reader"></label>
@@ -956,7 +979,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
           <div class="cfg-block">
             <div class="unify-box">
               <label class="role-row"><span class="role-text"><span>Unificar designações da semana</span></span><input type="checkbox" class="switch" id="weeklyUnificationToggle"></label>
-              <p class="note">As mesmas pessoas manterão as funções nas reuniões de meio e fim de semana. Presidente e Leitor continuam somente no fim de semana.</p>
+              <p class="note">Mesmas pessoas nas duas reuniões. Presidente e Leitor só no fim de semana.</p>
             </div>
           </div>
         </div>
@@ -964,7 +987,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         <div class="cfg-card">
           <div class="cfg-block">
             <h4 class="cfg-title">Dias das reuniões</h4>
-            <p class="cfg-desc">Defina em quais dias acontecem as reuniões de meio e fim de semana.</p>
+            <p class="cfg-desc">Dias de meio e fim de semana.</p>
             <div class="meeting-day-fields">
               <div class="field"><label for="midweekDaySelect">REUNIÃO DE MEIO DE SEMANA</label><select id="midweekDaySelect"></select></div>
               <div class="field"><label for="weekendDaySelect">REUNIÃO DO FIM DE SEMANA</label><select id="weekendDaySelect"></select></div>
@@ -975,7 +998,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         <div class="cfg-card">
           <div class="cfg-block">
             <h4 class="cfg-title">Formato dos cards</h4>
-            <p class="cfg-desc">Escolha como os cards de cada semana aparecem no PDF, na imagem e na impressão. As cores não mudam; só o formato dos cantos e a largura.</p>
+            <p class="cfg-desc">Cantos e largura no PDF, imagem e impressão.</p>
             <div class="layout-options" id="cardLayoutOptions" role="group" aria-label="Escolher formato dos cards"></div>
           </div>
         </div>
@@ -2040,7 +2063,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     const pdfWeekBg=week.classList.contains('blue')?'#cfdbe6':week.classList.contains('green')?'#d2e2d7':'#e5d3c5';
     const L=CARD_LAYOUTS[validLayout(data.cardLayout)];
     clone.style.cssText='width:'+L.width+'mm;max-width:'+L.width+'mm;padding:10px 12px 11px;margin:0 auto;border:0;border-radius:'+L.radius+'px;background:'+pdfWeekBg+';break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;';
-    clone.querySelector('h2').style.cssText='font-size:'+L.week+'px;font-weight:700;text-align:center;margin:0 0 6px;letter-spacing:.35px;color:#2b343e;text-transform:uppercase;line-height:normal;';
+    clone.querySelector('h2').style.cssText='font-size:'+L.week+'px;font-weight:700;text-align:center;margin:0 0 6px;letter-spacing:.35px;color:'+(week.classList.contains('blue')?'#1f3a5f':week.classList.contains('green')?'#24482f':'#62351a')+';text-transform:uppercase;line-height:normal;';
     clone.querySelectorAll('.meeting').forEach(meeting=>{
       const isWed=meeting.classList.contains('midweek')||meeting.classList.contains('wed');
       const border=isWed?'#3e5161':'#46564f';
@@ -2264,6 +2287,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     const stroke=h=>pdf.setDrawColor(...rgb(h));
     const color=h=>pdf.setTextColor(...rgb(h));
     const BG=['#cfdbe6','#d2e2d7','#e5d3c5'];
+    const TITLE=['#1f3a5f','#24482f','#62351a'];
     function drawText(txt,cx,cy,maxW,sizePx,col){
       let size=sizePx*PT;
       pdf.setFont('helvetica','bold');pdf.setFontSize(size);
@@ -2296,7 +2320,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       const blocks=meetingBlocks(week),h=cardHeight(week);
       fill(BG[weekIndex%3]);
       if(L.radius)pdf.roundedRect(cardX,y,cardW,h,L.radius*PX,L.radius*PX,'F');else pdf.rect(cardX,y,cardW,h,'F');
-      drawText(weekTitleText(week),cardX+cardW/2,y+padTop+h2H/2-1.2*PX,cardW-padX*2,L.week,'#2b343e');
+      drawText(weekTitleText(week),cardX+cardW/2,y+padTop+h2H/2-1.2*PX,cardW-padX*2,L.week,TITLE[weekIndex%3]);
       const x0=cardX+padX,w=cardW-padX*2;
       let cy=y+padTop+h2H;
       blocks.forEach(b=>{
@@ -2500,7 +2524,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     viewIds.forEach(view=>heightObserver.observe($(view)));
   }
   $('backTopBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
-  window.addEventListener('scroll',()=>$('backTopBtn').classList.toggle('visible',window.scrollY>420),{passive:true});
+  window.addEventListener('scroll',()=>$('backTopBtn').classList.toggle('visible',window.scrollY>420&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-160),{passive:true});
   $('monthSelect').onchange=renderScale;$('yearSelect').onchange=renderScale;
   function updateMonthNav(){
     $('monthLabelText').textContent=`${months[Number($('monthSelect').value)]} ${$('yearSelect').value}`;
