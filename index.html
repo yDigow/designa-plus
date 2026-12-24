@@ -390,7 +390,6 @@ dialog h3{margin:0 0 8px}
   .month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
   .month-grid button{min-height:46px;border:1px solid var(--k-cbd6e3);border-radius:10px;background:#fff;color:var(--k-29384a);font-weight:600;cursor:pointer}
   .month-grid button[aria-pressed="true"]{background:var(--k-405875);border-color:var(--k-405875);color:#fff}
-  .month-grid button.has::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#4f8a62;margin-left:6px;vertical-align:middle}
   .load-notice{margin:0 0 14px;padding:11px 14px;border:1px solid #e6d9b4;border-radius:12px;background:#fbf6e6;color:#6f5a22;font-size:13px;line-height:1.45}
   .load-notice-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
   .load-notice ul{margin:6px 0 0;padding-left:18px}
@@ -428,7 +427,6 @@ dialog h3{margin:0 0 8px}
   html[data-theme="dark"] .chip[aria-pressed="true"],html[data-theme="dark"] .month-grid button[aria-pressed="true"]{background:var(--k-91a9c7);border-color:var(--k-91a9c7);color:var(--k-142033)}
   html[data-theme="dark"] .person.paused{background:var(--k-202b39)}
   html[data-theme="dark"] .paused-tag{background:var(--k-354458);border-color:var(--k-4b5d73);color:var(--k-c0cad6)}
-  html[data-theme="dark"] .month-grid button.has::after{background:#7fc397}
   html[data-theme="dark"] .load-notice{background:#3a3322;border-color:#6a5c35;color:#ecdcae}
   html[data-theme="dark"] .role-day-note{color:var(--k-9eafc2)}
 }
@@ -855,6 +853,8 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
 
 /* TEMA ESCURO E DOURADO, com menu inferior. Só na tela; PDF e impressão não mudam. */
 @media screen{
+  :root{--gold-btn:#4b473f}
+  html[data-theme="dark"]{--gold-btn:#655f53}
   :root{--k-71839a:#858585;--k-293b52:#3e3e3e;--k-7b899a:#8a8a8a;--k-1e304622:#32323222;--k-29384a:#3a3a3a;--k-68788b:#7a7a7a;--k-d5deea:#e0e0e0;--k-405875:#5a5a5a;--k-edf1f6:#f2f2f2;--k-d6deea:#e0e0e0;--k-263b5510:#3d3d3d10;--k-f3f6fa:#f6f6f6;--k-b9c8da:#cacaca;--k-dce3ed:#e4e4e4;--k-263b5508:#3d3d3d08;--k-596b80:#6c6c6c;--k-e3eaf2:#eaeaea;--k-d4deea:#dfdfdf;--k-344b67:#4e4e4e;--k-30496530:#4a4a4a30;--k-dbe3ed:#e4e4e4;--k-263b550c:#3d3d3d0c;--k-f8fafd:#fbfbfb;--k-2e425b:#444444;--k-63758a:#767676;--k-cbd6e3:#d7d7d7;--k-2d3d51:#3f3f3f;--k-aebfd2:#c0c0c0;--k-8099b5:#9b9b9b;--k-7895b51f:#9696961f;--k-30496520:#4a4a4a20;--k-3049652b:#4a4a4a2b;--k-edf2f7:#f2f2f2;--k-d7e0ea:#e0e0e0;--k-435a75:#5c5c5c;--k-c5d2e0:#d2d2d2;--k-fbfcfe:#fcfcfc;--k-dce4ee:#e5e5e5;--k-c5d2e1:#d3d3d3;--k-30445e:#474747;--k-263b550b:#3d3d3d0b;--k-d3deea:#dedede;--k-d8e2ed:#e2e2e2;--k-6b7b8e:#7d7d7d;--k-263b5530:#3d3d3d30;--k-1e304655:#32323255;--k-8290a0:#919191;--k-e3e9f0:#eaeaea;--k-d3dce8:#dedede;--k-c3cddb:#cfcfcf;--k-eef2f7:#f2f2f2;--k-f3f5f8:#f5f5f5;--k-eceff3:#f0f0f0;--k-d5dbe3:#dcdcdc;--k-5f6d7c:#6e6e6e;--k-eef3f9:#f3f3f3;--k-40587528:#5a5a5a28;--k-e6ecf3:#ececec;--k-cfdbe6:#dbdbdb;--k-9fb2c6:#b2b2b2;--k-8fa3b8:#a3a3a3;--k-263344:#353535;--k-46566a:#585858;--k-e5eaf0:#ebebeb;--k-2f3f53:#414141;--k-60748d:#767676;--k-33465c:#484848;--k-91a9c7:#acacac;--k-91a9c733:#acacac33;--k-1d2836:#2a2a2a;--k-3a4a5e:#4c4c4c;--k-9eafc2:#b0b0b0;--k-4a5b70:#5d5d5d;--k-142033:#242424;--k-202b39:#2c2c2c;--k-354458:#464646;--k-4b5d73:#5f5f5f;--k-c0cad6:#cbcbcb;--k-151c26:#1e1e1e;--k-91a4bb:#a6a6a6;--k-9cabbc:#acacac;--k-39495d:#4b4b4b;--k-b9c5d3:#c6c6c6;--k-303e52:#414141;--k-7189a6:#8c8c8c;--k-101925:#1a1a1a;--k-aebccc:#bdbdbd;--k-182230:#242424;--k-8999ad:#9b9b9b;--k-8299b5:#9c9c9c;--k-40536b:#565656;--k-263b5525:#3d3d3d25;--k-a9bdd5:#bfbfbf;--k-263b52:#3c3c3c;--k-3d5875:#595959;--k-60748a:#757575;--k-f5f8fc:#f9f9f9;--k-263547:#373737;--k-2d3d50:#3f3f3f;--k-e7edf5:#eeeeee;--k-f0f4f8:#f4f4f4;--k-e1e8f0:#e8e8e8;--k-eef3f8:#f3f3f3;--k-cfd9e5:#dadada;--k-35455a:#484848;--k-2b3a4d:#3c3c3c;--k-6a7f98:#818181;--k-4f6a85:#6a6a6a;--k-dbe5ef:#e5e5e5;--k-2b343e:#343434;--k-c0cfdd:#cecece;--k-263b550d:#3d3d3d0d;--k-9bb4ca:#b2b2b2;--k-b8c8da:#c9c9c9;--k-7895b5:#969696;--k-7895b533:#96969633;--k-edf1f6:#e8e8e8;--k-dce3ed:#d6d6d6;--k-dbe3ed:#d8d8d8;--k-e1e8f0:#dedede;--k-edf2f7:#eeeeee;--k-d7e0ea:#d4d4d4;--k-cbd6e3:#cecece;--k-68788b:#666666;--k-6b7b8e:#666666;--bg:#f2f2f7;--card:#fff;--btn:#ececf0;--sep:#dcdce0;--gold:#8a6d2f;--txt:#111;--muted:#6c6c72}
   html[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--btn:#2c2c2e;--sep:#38383a;--gold:#c0a05a;--txt:#fff;--muted:#98989f;--ink:#fff}
   html[data-theme]:root:root body{background:var(--bg);color:var(--txt);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
@@ -875,13 +875,86 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   html[data-theme]:root:root .panel,html[data-theme]:root:root .cfg-card,html[data-theme]:root:root [class*="empty"]{background:var(--card);border:0;border-radius:18px;box-shadow:none}
   html[data-theme]:root:root .panel div:has(>button.secondary){background:none;border:0;padding-left:0;padding-right:0}
   html[data-theme]:root:root .secondary,html[data-theme]:root:root .nav-arrow,html[data-theme]:root:root .nav-label,html[data-theme]:root:root .chip,html[data-theme]:root:root .month-grid button,html[data-theme]:root:root input[type="search"],html[data-theme]:root:root input[type="text"],html[data-theme]:root:root select{background:var(--btn);border-color:transparent;color:var(--txt)}
-  html[data-theme]:root:root .primary,html[data-theme]:root:root .chip[aria-pressed="true"],html[data-theme]:root:root .month-grid button[aria-pressed="true"]{background:var(--gold);color:#fff;box-shadow:none}
+  html[data-theme]:root:root .primary,html[data-theme]:root:root .chip[aria-pressed="true"],html[data-theme]:root:root .month-grid button[aria-pressed="true"]{background:var(--gold-btn);color:#fff;box-shadow:none}
   html[data-theme]:root:root .primary{border-radius:99px}
-  html[data-theme]:root:root .switch:checked{background:var(--gold)}
+  html[data-theme]:root:root .switch:checked{background:var(--gold-btn)}
   html[data-theme]:root:root .switch:checked::after{background:#fff}
   html[data-theme]:root:root .cfg-head h2,html[data-theme]:root:root [class*="empty"] :is(h2,h3,strong){color:var(--txt)}
   html[data-theme]:root:root .cfg-head p,html[data-theme]:root:root .cfg-card p,html[data-theme]:root:root [class*="empty"] :is(p,svg){color:var(--muted)}
   html[data-theme]:root:root .cfg-group-title{color:var(--txt)}
+}
+/* Barra de ações no formato original, com as cores atuais */
+@media screen and (min-width:700px){
+  html[data-theme]:root:root .controls-panel{border:1px solid var(--sep)!important}
+  html[data-theme]:root:root .controls-panel .nav-arrow,html[data-theme]:root:root .controls-panel .nav-label,html[data-theme]:root:root .controls-panel .share-group .secondary{background:var(--card)!important;border:1px solid var(--sep)!important}
+  html[data-theme]:root:root .controls-panel #generateBtn{border-radius:10px}
+  html[data-theme]:root:root .panel .action-buttons .share-group{background:var(--bg)!important;border:1px solid var(--sep)!important;padding:4px}
+  html[data-theme]:root:root .controls-panel #clearBtn{background:#fbefef;border:1px solid #e8c6ca;color:#99505a}
+  html[data-theme]:root:root[data-theme="dark"] .controls-panel #clearBtn{background:#3a2a31;border-color:#70454e;color:#f0b4ba}
+}
+/* Topo compacto, aba ativa destacada e menu curto no computador */
+@media screen{
+  html[data-theme]:root:root .topbar{min-height:0;align-items:center;padding:20px 22px}
+  html[data-theme]:root:root .tab{border-radius:14px}
+  html[data-theme]:root:root .tab.active{background:#8a6d2f24}
+  html[data-theme]:root:root[data-theme="dark"] .tab.active{background:#c0a05a26}
+}
+@media screen and (min-width:700px){
+  html[data-theme]:root:root .tabs{left:50%;right:auto;bottom:14px;transform:translateX(-50%);box-sizing:border-box;width:min(1008px,calc(100% - 32px));padding:6px;border:1px solid var(--sep);border-radius:20px;box-shadow:0 8px 24px #0003}
+}
+/* Cinza quente como cor principal, título maior e botão de recolher na barra */
+@media screen{
+  html[data-theme]:root:root .tab.active,html[data-theme]:root:root[data-theme="dark"] .tab.active{background:var(--gold-btn);color:#fff}
+  html[data-theme]:root:root .topbar{justify-content:center;padding:22px}
+  html[data-theme]:root:root .brand-lockup{align-items:center;text-align:center;width:100%}
+  html[data-theme]:root:root .topbar h1{font-size:clamp(25px,6.6vw,32px)}
+  body:not(:has(#scaleScreen details.sw)) #toggleAllWeeks{display:none}
+}
+@media screen and (min-width:700px){
+  html[data-theme]:root:root .controls-panel .action-buttons button{padding-left:10px;padding-right:10px}
+  html[data-theme]:root:root .controls-panel #toggleAllWeeks{background:var(--card)!important;border:1px solid var(--sep)!important;margin-left:auto}
+  html[data-theme]:root:root .controls-panel #clearBtn{margin-left:0}
+  html[data-theme]:root:root body:has(#scaleScreen details.sw) .controls-panel .month-nav .nav-label{min-width:0;width:150px}
+}
+@media screen and (min-width:700px){
+  html[data-theme]:root:root body:has(#scaleScreen details.sw) .controls-panel .month-nav{flex:0 0 226px;gap:4px}
+  html[data-theme]:root:root body:has(#scaleScreen details.sw) .controls-panel .month-nav .nav-label{flex:1;min-width:0;font-size:14.5px;white-space:nowrap}
+  html[data-theme]:root:root body:has(#scaleScreen details.sw) .controls-panel .month-nav .nav-arrow{flex:0 0 36px;width:36px;min-width:36px}
+}
+@media screen and (max-width:699px){
+  html[data-theme]:root:root .controls-panel .action-buttons{flex-direction:row;flex-wrap:wrap}
+  html[data-theme]:root:root .controls-panel .action-buttons>*{flex:1 0 100%}
+  html[data-theme]:root:root body:has(#scaleScreen details.sw) .controls-panel #toggleAllWeeks,html[data-theme]:root:root body:has(#scaleScreen details.sw) .controls-panel #clearBtn{flex:1 1 0;width:auto;margin:0}
+}
+/* Tons quentes nos dois temas. Só na tela. */
+@media screen{
+  html[data-theme="light"]:root:root{--bg:#f5f2ec;--sep:#e2ddd2;--btn:#eeeae1}
+  html[data-theme]:root:root #scaleScreen{--sc-mid:#4b473f;--sc-wk:#7d7464;--sc-card:#fffdf9}
+  html[data-theme="dark"]:root:root #scaleScreen{--sc-mid:#655f53;--sc-wk:#857b69;--sc-card:#1d1c1a}
+  html[data-theme]:root:root #scaleScreen .sw.sw.sw{--sw-bg:#e9e3d5;--sw-ink:#3d382f;--sw-line:#d8d0be}
+  html[data-theme="dark"]:root:root #scaleScreen .sw.sw.sw{--sw-bg:#35312a;--sw-ink:#f0eadc;--sw-line:#4a453b}
+  html[data-theme]:root:root #scaleScreen .chip-select:not(.empty){background-color:#f4f1ea;border-color:#ddd7ca;color:#2f2c26}
+  html[data-theme="dark"]:root:root #scaleScreen .chip-select:not(.empty){background-color:#2b2925;border-color:#45413a;color:#f0eadc}
+}
+/* Sem azul, aba ativa menor, largura fixa no recolher e avisos em tons quentes */
+@media screen{
+  html[data-theme]:root:root #scaleScreen{--sc-ink:#3d382f;--sc-muted:#7a7265;--sc-line:#e6e1d6}
+  html[data-theme="dark"]:root:root #scaleScreen{--sc-ink:#f0eadc;--sc-muted:#b3aa9a;--sc-line:#38342d}
+  html[data-theme]:root:root .permission-tag{background:#efeae0;border-color:#ddd5c5;color:#4b4438}
+  html[data-theme="dark"]:root:root .permission-tag{background:#302d28;border-color:#4a453b;color:#e9e2d2}
+  html[data-theme]:root:root .people-toast:not(.warn){background:#f4f1ea;border-color:#d8d0be;color:#3d382f}
+  html[data-theme]:root:root .people-toast:not(.warn)::before{background:#e6dfd0;color:#4b473f}
+  html[data-theme="dark"]:root:root .people-toast:not(.warn){background:#2b2925;border-color:#55503f;color:#f0eadc}
+  html[data-theme="dark"]:root:root .people-toast:not(.warn)::before{background:#454037;color:#f0eadc}
+  .people-toast.visible.quick{pointer-events:none}
+  html[data-theme="dark"]:root:root #scaleScreen .ri{color:#c9bfa9}
+  html[data-theme]:root:root .registration-permissions{background:transparent;border-color:var(--sep)}
+  html[data-theme]:root:root .registration-permissions .role-list>*+*{border-top-color:var(--sep)}
+}
+@media screen and (min-width:700px){
+  html[data-theme]:root:root .tabs{justify-content:space-around}
+  html[data-theme]:root:root .tabs .tab{flex:0 0 auto;min-width:132px;padding:4px 18px}
+  html[data-theme]:root:root .controls-panel #toggleAllWeeks{flex:0 0 122px;width:122px;white-space:nowrap}
 }
 </style>
 </head>
@@ -893,7 +966,6 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       <h1>Designações Mecânicas</h1>
       <p class="brand-subtitle">Organização mensal de designações</p>
     </div>
-    <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
   </header>
 
   <nav class="tabs no-print" role="tablist" aria-label="Seções do Designa+">
@@ -922,6 +994,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
             <button class="secondary" id="shareImgBtn">IMAGEM</button>
             <button class="secondary" id="sendDatesBtn">ENVIAR DESIGNAÇÕES</button>
           </div>
+          <button type="button" class="secondary" id="toggleAllWeeks">Recolher todas</button>
           <button class="danger" id="clearBtn" disabled>Limpar designações</button>
         </div>
       </div>
@@ -1333,7 +1406,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     const b=e.target.closest('[data-layout]');if(!b)return;
     data.cardLayout=validLayout(b.dataset.layout);
     save();applyCardLayout();renderCardLayoutOptions();
-    setSettingsStatus(`Formato dos cards: ${CARD_LAYOUTS[data.cardLayout].label}.`);
+    notify(`Formato dos cards: ${CARD_LAYOUTS[data.cardLayout].label}.`,'quick');
   });
   $('midweekDaySelect').addEventListener('change',e=>changeMeetingDay('midweek',e.target.value));
   $('weekendDaySelect').addEventListener('change',e=>changeMeetingDay('weekend',e.target.value));
@@ -1945,7 +2018,6 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     const state=weekOpenState[k]||(weekOpenState[k]={});
     const isOpen=i=>(i in state)?state[i]:true;
     const allOpen=s.weeks.every((w,i)=>isOpen(i));
-    const summary=`<div class="sc-summary"><button type="button" class="sc-toggleall" id="toggleAllWeeks">${allOpen?'Recolher todas':'Abrir todas'}</button></div>`;
     const weeks=s.weeks.map((week,weekIndex)=>{
       const meetings=week.meetings.map((meeting,mi)=>{
         const roles=ROLE_ORDER.filter(role=>enabledForMeeting(role,mi));
@@ -1959,7 +2031,8 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         <div class="sw-body"><div class="sm-grid${meetings.length===1?' one':''}">${meetings.join('')}</div></div>
       </details>`;
     }).join('');
-    $('scaleScreen').innerHTML=summary+weeks;
+    $('scaleScreen').innerHTML=weeks;
+    $('toggleAllWeeks').textContent=allOpen?'Recolher todas':'Abrir todas';
   }
   $('scaleScreen').addEventListener('change',e=>{if(e.target.matches('select[data-role]'))onAssignmentChange(e);});
   $('scaleScreen').addEventListener('toggle',e=>{
@@ -1969,8 +2042,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     const all=[...$('scaleScreen').querySelectorAll('details.sw')],btn=$('toggleAllWeeks');
     if(btn)btn.textContent=all.every(x=>x.open)?'Recolher todas':'Abrir todas';
   },true);
-  $('scaleScreen').addEventListener('click',e=>{
-    if(!e.target.closest('#toggleAllWeeks'))return;
+  $('toggleAllWeeks').addEventListener('click',()=>{
     const all=[...$('scaleScreen').querySelectorAll('details.sw')],open=!all.every(x=>x.open);
     const k=key(),state=weekOpenState[k]||(weekOpenState[k]={});
     all.forEach(d=>{d.open=open;state[d.dataset.i]=open;});
@@ -2079,17 +2151,18 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     toast.classList.toggle('warn',kind==='warn');
     toast.setAttribute('role',kind==='warn'?'alert':'status');
     toast.textContent=message;
+    toast.classList.toggle('quick',kind==='quick');
     void toast.offsetWidth;
     toast.classList.add('visible');
     toastShownAt=Date.now();
     clearTimeout(toastTimer);
-    toastTimer=setTimeout(()=>toast.classList.remove('visible'),Math.min(9000,2600+String(message).length*45));
+    if(kind!=='warn')toastTimer=setTimeout(()=>toast.classList.remove('visible'),kind==='quick'?2000:Math.min(9000,2600+String(message).length*45));
   }
   // Clique ou toque, em cima ou fora, fecha o aviso. Fecha um de cada vez, começando pelo de cima.
   document.addEventListener('click',e=>{
     if(!e.isTrusted)return;
     const toast=$('peopleToast');
-    if(toast.classList.contains('visible')){
+    if(toast.classList.contains('visible')&&!toast.classList.contains('quick')){
       if(Date.now()-toastShownAt>300){toast.classList.remove('visible');clearTimeout(toastTimer);}
     }else if(!$('loadNotice').classList.contains('hidden')&&Date.now()-noticeShownAt>300){noticeKey=null;renderLoadNotice(null);}
   },true);
@@ -2612,7 +2685,6 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     }
     button.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
     document.querySelector('.tabs').classList.remove('hidden');
-    $('menuBtn').setAttribute('aria-expanded','true');
   }
   tabButtons.forEach(b=>b.addEventListener('click',()=>activateTab(b)));
 
@@ -2656,13 +2728,6 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     else{viewIds.forEach((view,i)=>$(view).classList.toggle('hidden',i!==activeViewIndex));viewsViewport.style.height='';}
   });
   if(window.innerWidth<=680){viewIds.forEach((view,i)=>$(view).classList.toggle('hidden',false));setTrackPosition(0,false);}
-  $('menuBtn').setAttribute('aria-expanded','true');
-  $('menuBtn').onclick=()=>{
-    const tabs=document.querySelector('.tabs');
-    const willHide=!tabs.classList.contains('hidden');
-    tabs.classList.toggle('hidden',willHide);
-    $('menuBtn').setAttribute('aria-expanded',String(!willHide));
-  };
   function syncViewportHeight(){
     if(window.innerWidth>680)return;
     const activeView=$(viewIds[activeViewIndex]);
