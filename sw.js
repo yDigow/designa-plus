@@ -1,4 +1,4 @@
-const CACHE_NAME = "designa-plus-shell-v4";
+const CACHE_NAME = "designa-plus-shell-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -16,7 +16,8 @@ const LIBS = [
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(async cache => {
-    await cache.addAll(APP_SHELL);
+    // "reload" ignora o cache do navegador e baixa os arquivos novos
+    await cache.addAll(APP_SHELL.map(url => new Request(url, { cache: "reload" })));
     // Se o servidor das bibliotecas falhar, o app é instalado assim mesmo
     await Promise.allSettled(LIBS.map(lib => cache.add(lib)));
   }));
@@ -25,7 +26,7 @@ self.addEventListener("install", event => {
 
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+    caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("designa-plus-") && key !== CACHE_NAME).map(key => caches.delete(key))))
   );
   self.clients.claim();
 });
@@ -36,7 +37,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin && !LIBS.includes(request.url)) return;
   if (request.mode === "navigate") {
-    event.respondWith(fetch(request).then(response => {
+    event.respondWith(fetch(request.url, { cache: "no-cache" }).then(response => {
       // Só guarda página que carregou bem, para um erro do servidor não substituir o app
       if (response.ok) {
         const copy = response.clone();

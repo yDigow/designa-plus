@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#edf1f6" id="themeColorMeta">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("designaMatrix_theme")==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("designaMatrix_theme")==="light"?"light":"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=3">
@@ -852,6 +852,37 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
 #loadNotice:not(.hidden){cursor:pointer}
 #loadNotice:not(.hidden){position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 32px));max-height:80vh;overflow:auto;box-sizing:border-box;margin:0;z-index:900;box-shadow:0 14px 44px #00000059}
 .people-toast{top:50%!important;bottom:auto!important;left:50%!important;transform:translate(-50%,-50%)!important;width:max-content!important;max-width:min(460px,calc(100vw - 32px))!important;box-sizing:border-box;z-index:1000;padding:18px 20px!important;font-size:15px!important;line-height:1.4;text-align:center;border-width:2px!important;box-shadow:0 14px 44px #00000059!important}
+
+/* TEMA ESCURO E DOURADO, com menu inferior. Só na tela; PDF e impressão não mudam. */
+@media screen{
+  :root{--k-71839a:#858585;--k-293b52:#3e3e3e;--k-7b899a:#8a8a8a;--k-1e304622:#32323222;--k-29384a:#3a3a3a;--k-68788b:#7a7a7a;--k-d5deea:#e0e0e0;--k-405875:#5a5a5a;--k-edf1f6:#f2f2f2;--k-d6deea:#e0e0e0;--k-263b5510:#3d3d3d10;--k-f3f6fa:#f6f6f6;--k-b9c8da:#cacaca;--k-dce3ed:#e4e4e4;--k-263b5508:#3d3d3d08;--k-596b80:#6c6c6c;--k-e3eaf2:#eaeaea;--k-d4deea:#dfdfdf;--k-344b67:#4e4e4e;--k-30496530:#4a4a4a30;--k-dbe3ed:#e4e4e4;--k-263b550c:#3d3d3d0c;--k-f8fafd:#fbfbfb;--k-2e425b:#444444;--k-63758a:#767676;--k-cbd6e3:#d7d7d7;--k-2d3d51:#3f3f3f;--k-aebfd2:#c0c0c0;--k-8099b5:#9b9b9b;--k-7895b51f:#9696961f;--k-30496520:#4a4a4a20;--k-3049652b:#4a4a4a2b;--k-edf2f7:#f2f2f2;--k-d7e0ea:#e0e0e0;--k-435a75:#5c5c5c;--k-c5d2e0:#d2d2d2;--k-fbfcfe:#fcfcfc;--k-dce4ee:#e5e5e5;--k-c5d2e1:#d3d3d3;--k-30445e:#474747;--k-263b550b:#3d3d3d0b;--k-d3deea:#dedede;--k-d8e2ed:#e2e2e2;--k-6b7b8e:#7d7d7d;--k-263b5530:#3d3d3d30;--k-1e304655:#32323255;--k-8290a0:#919191;--k-e3e9f0:#eaeaea;--k-d3dce8:#dedede;--k-c3cddb:#cfcfcf;--k-eef2f7:#f2f2f2;--k-f3f5f8:#f5f5f5;--k-eceff3:#f0f0f0;--k-d5dbe3:#dcdcdc;--k-5f6d7c:#6e6e6e;--k-eef3f9:#f3f3f3;--k-40587528:#5a5a5a28;--k-e6ecf3:#ececec;--k-cfdbe6:#dbdbdb;--k-9fb2c6:#b2b2b2;--k-8fa3b8:#a3a3a3;--k-263344:#353535;--k-46566a:#585858;--k-e5eaf0:#ebebeb;--k-2f3f53:#414141;--k-60748d:#767676;--k-33465c:#484848;--k-91a9c7:#acacac;--k-91a9c733:#acacac33;--k-1d2836:#2a2a2a;--k-3a4a5e:#4c4c4c;--k-9eafc2:#b0b0b0;--k-4a5b70:#5d5d5d;--k-142033:#242424;--k-202b39:#2c2c2c;--k-354458:#464646;--k-4b5d73:#5f5f5f;--k-c0cad6:#cbcbcb;--k-151c26:#1e1e1e;--k-91a4bb:#a6a6a6;--k-9cabbc:#acacac;--k-39495d:#4b4b4b;--k-b9c5d3:#c6c6c6;--k-303e52:#414141;--k-7189a6:#8c8c8c;--k-101925:#1a1a1a;--k-aebccc:#bdbdbd;--k-182230:#242424;--k-8999ad:#9b9b9b;--k-8299b5:#9c9c9c;--k-40536b:#565656;--k-263b5525:#3d3d3d25;--k-a9bdd5:#bfbfbf;--k-263b52:#3c3c3c;--k-3d5875:#595959;--k-60748a:#757575;--k-f5f8fc:#f9f9f9;--k-263547:#373737;--k-2d3d50:#3f3f3f;--k-e7edf5:#eeeeee;--k-f0f4f8:#f4f4f4;--k-e1e8f0:#e8e8e8;--k-eef3f8:#f3f3f3;--k-cfd9e5:#dadada;--k-35455a:#484848;--k-2b3a4d:#3c3c3c;--k-6a7f98:#818181;--k-4f6a85:#6a6a6a;--k-dbe5ef:#e5e5e5;--k-2b343e:#343434;--k-c0cfdd:#cecece;--k-263b550d:#3d3d3d0d;--k-9bb4ca:#b2b2b2;--k-b8c8da:#c9c9c9;--k-7895b5:#969696;--k-7895b533:#96969633;--k-edf1f6:#e8e8e8;--k-dce3ed:#d6d6d6;--k-dbe3ed:#d8d8d8;--k-e1e8f0:#dedede;--k-edf2f7:#eeeeee;--k-d7e0ea:#d4d4d4;--k-cbd6e3:#cecece;--k-68788b:#666666;--k-6b7b8e:#666666;--bg:#f2f2f7;--card:#fff;--btn:#ececf0;--sep:#dcdce0;--gold:#8a6d2f;--txt:#111;--muted:#6c6c72}
+  html[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--btn:#2c2c2e;--sep:#38383a;--gold:#c0a05a;--txt:#fff;--muted:#98989f;--ink:#fff}
+  html[data-theme]:root:root body{background:var(--bg);color:var(--txt);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  html[data-theme]:root:root .topbar{justify-content:flex-start;align-items:flex-end;min-height:150px;margin:0 0 18px;padding:18px;border-radius:22px;background:radial-gradient(circle at 25% 15%,#57534b,transparent 55%),radial-gradient(circle at 80% 40%,#38352f,transparent 50%),#171614}
+  html[data-theme]:root:root .brand-lockup{align-items:flex-start;text-align:left}
+  html[data-theme]:root:root .topbar h1{color:#fff;font-size:24px}
+  html[data-theme]:root:root .brand-kicker{color:#d2b36c}
+  html[data-theme]:root:root .brand-subtitle{color:#d0d0d4}
+  html[data-theme]:root:root .topbar .menu{top:14px;right:14px;border-radius:50%;background:#ffffff1f;border:0;color:#fff;box-shadow:none}
+  html[data-theme]:root:root .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:20;margin:0;gap:0;flex-wrap:nowrap;border:0;border-top:1px solid var(--sep);border-radius:0;box-shadow:none;background:var(--card);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+  html[data-theme]:root:root .tabs::before{display:none}
+  html[data-theme]:root:root .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:52px;padding:4px;font-size:11px;background:none;border:0;box-shadow:none;color:var(--muted)}
+  html[data-theme]:root:root .tab.active{background:none;color:var(--gold)}
+  .tab::before{content:"";width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+  .tab[data-view="scaleView"]{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%274%27%20y%3D%275%27%20width%3D%2716%27%20height%3D%2715%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M4%2010h16M8%203v4M16%203v4%27/%3E%3C/svg%3E")}
+  .tab[data-view="participantsView"]{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%279%27%20cy%3D%278%27%20r%3D%273%27/%3E%3Cpath%20d%3D%27M3%2020c0-8%2012-8%2012%200M16%205a3%203%200%20010%206M18%2014c2%201%203%203%203%206%27/%3E%3C/svg%3E")}
+  .tab[data-view="settingsView"]{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%207h9M19%207h1M4%2017h1M11%2017h9%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%277%27%20r%3D%272.5%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2717%27%20r%3D%272.5%27/%3E%3C/svg%3E")}
+  html[data-theme]:root:root .panel,html[data-theme]:root:root .cfg-card,html[data-theme]:root:root [class*="empty"]{background:var(--card);border:0;border-radius:18px;box-shadow:none}
+  html[data-theme]:root:root .panel div:has(>button.secondary){background:none;border:0;padding-left:0;padding-right:0}
+  html[data-theme]:root:root .secondary,html[data-theme]:root:root .nav-arrow,html[data-theme]:root:root .nav-label,html[data-theme]:root:root .chip,html[data-theme]:root:root .month-grid button,html[data-theme]:root:root input[type="search"],html[data-theme]:root:root input[type="text"],html[data-theme]:root:root select{background:var(--btn);border-color:transparent;color:var(--txt)}
+  html[data-theme]:root:root .primary,html[data-theme]:root:root .chip[aria-pressed="true"],html[data-theme]:root:root .month-grid button[aria-pressed="true"]{background:var(--gold);color:#fff;box-shadow:none}
+  html[data-theme]:root:root .primary{border-radius:99px}
+  html[data-theme]:root:root .switch:checked{background:var(--gold)}
+  html[data-theme]:root:root .switch:checked::after{background:#fff}
+  html[data-theme]:root:root .cfg-head h2,html[data-theme]:root:root [class*="empty"] :is(h2,h3,strong){color:var(--txt)}
+  html[data-theme]:root:root .cfg-head p,html[data-theme]:root:root .cfg-card p,html[data-theme]:root:root [class*="empty"] :is(p,svg){color:var(--muted)}
+  html[data-theme]:root:root .cfg-group-title{color:var(--txt)}
+}
 </style>
 </head>
 <body>
@@ -1134,7 +1165,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
 <script>
 (() => {
   const KEY='designacoesMecanicas_v2_instalacao_limpa';
-  const APP_VERSION='1.0.12';
+  const APP_VERSION='2.0.0';
   const $=id=>document.getElementById(id);
   const THEME_KEY='designaMatrix_theme';
   const ROLE_ORDER=['pres','reader','ind','av','mic','aux'];
@@ -1199,12 +1230,12 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
           if(meetingDays[type]!==null&&(!Number.isInteger(meetingDays[type])||meetingDays[type]<0||meetingDays[type]>6))meetingDays[type]=null;
         });
         Object.values(d.schedules).forEach(schedule=>(schedule.weeks||[]).forEach(week=>(week.meetings||[]).forEach(meeting=>{
-          meeting.pres=typeof meeting.pres==='string'?meeting.pres:'';
-          meeting.reader=typeof meeting.reader==='string'?meeting.reader:'';
-          meeting.ind=Array.isArray(meeting.ind)?[meeting.ind[0]||'',meeting.ind[1]||'']:['',''];
-          meeting.mic=Array.isArray(meeting.mic)?[meeting.mic[0]||'',meeting.mic[1]||'']:['',''];
-          meeting.av=typeof meeting.av==='string'?meeting.av:'';
-          meeting.aux=typeof meeting.aux==='string'?meeting.aux:'';
+          meeting.pres=cleanId(meeting.pres);
+          meeting.reader=cleanId(meeting.reader);
+          meeting.ind=Array.isArray(meeting.ind)?[cleanId(meeting.ind[0]),cleanId(meeting.ind[1])]:['',''];
+          meeting.mic=Array.isArray(meeting.mic)?[cleanId(meeting.mic[0]),cleanId(meeting.mic[1])]:['',''];
+          meeting.av=cleanId(meeting.av);
+          meeting.aux=cleanId(meeting.aux);
         })));
         const normalized={...d,people,schedules:d.schedules,enabledRoles,meetingDays,weeklyUnification:d.weeklyUnification===true,cardLayout:validLayout(d.cardLayout),deletedPeople:cleanDeleted(d.deletedPeople),lastBackupAt:d.lastBackupAt||null};
         Object.values(normalized.schedules).forEach(schedule=>updateScheduleMeetingDates(schedule,meetingDays));
@@ -1228,18 +1259,26 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   // Números brasileiros sem o código do país (DDD + número) recebem o 55.
   function waNumber(value){const d=cleanPhone(value).replace(/^0+/,'');return d.length===10||d.length===11?'55'+d:d;}
   function fixRoleDeps(roles){return roles.includes('aux')&&!roles.includes('mic')?[...roles,'mic']:roles;}
-  function cleanDeleted(v){const out={};if(v&&typeof v==='object'&&!Array.isArray(v))Object.entries(v).forEach(([k,n])=>{if(typeof n==='string'&&n.trim())out[k]=n;});return out;}
+  function cleanId(v){return typeof v==='string'&&/^[A-Za-z0-9_-]+$/.test(v)?v:'';}
+  function cleanDeleted(v){const out={};if(v&&typeof v==='object'&&!Array.isArray(v))Object.entries(v).forEach(([k,n])=>{if(cleanId(k)&&typeof n==='string'&&n.trim())out[k]=n;});return out;}
   function isEnabled(role){return data.enabledRoles?.[role]!==false;}
   function enabledForMeeting(role,meetingIndex){return isEnabled(role)&&(!WEEKEND_ONLY.includes(role)||meetingIndex===1);}
   function weekdayOffset(day){return (day+6)%7;}
   function meetingDateForWeek(start,day){const date=new Date(start+'T12:00:00');date.setDate(date.getDate()+weekdayOffset(day));return dateKey(date);}
   function updateScheduleMeetingDates(schedule,days=data.meetingDays){
     if(!Number.isInteger(days?.midweek)||!Number.isInteger(days?.weekend))return;
+    const today=dateKey(new Date());
     (schedule.weeks||[]).forEach(week=>{
       if(!Array.isArray(week.meetings))return;
-      if(week.meetings[0])week.meetings[0].date=meetingDateForWeek(week.start,days.midweek);
-      if(week.meetings[1])week.meetings[1].date=meetingDateForWeek(week.start,days.weekend);
+      moveMeeting(week.meetings[0],week.start,days.midweek,today);
+      moveMeeting(week.meetings[1],week.start,days.weekend,today);
     });
+  }
+  // Reuniões que já aconteceram mantêm a data original.
+  function moveMeeting(meeting,start,day,today){
+    if(!meeting)return;
+    const date=meetingDateForWeek(start,day);
+    if(!meeting.date||(meeting.date>=today&&date>=today))meeting.date=date;
   }
   function meetingName(type){return DAY_NAMES[data.meetingDays[type]];}
   function renderMeetingDayOptions(){
@@ -1361,7 +1400,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
     const url=URL.createObjectURL(blob);
     const link=document.createElement('a');
-    const stamp=new Date().toISOString().slice(0,10);
+    const stamp=dateKey(new Date());
     link.href=url;
     link.download=`Designa+_Backup_${stamp}.json`;
     document.body.appendChild(link);
@@ -1396,14 +1435,15 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
           throw new Error('O backup contém uma semana com dados inválidos.');
         }
         for(const meeting of week.meetings){
-          if(!meeting||typeof meeting.date!=='string'||typeof meeting.av!=='string'||
+          if(!meeting||typeof meeting.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(meeting.date)||typeof meeting.av!=='string'||
              !Array.isArray(meeting.mic)||meeting.mic.length!==2||
              !meeting.mic.every(id=>typeof id==='string')||typeof meeting.aux!=='string'){
             throw new Error('O backup contém uma reunião com dados inválidos.');
           }
-          meeting.pres=typeof meeting.pres==='string'?meeting.pres:'';
-          meeting.reader=typeof meeting.reader==='string'?meeting.reader:'';
-          meeting.ind=Array.isArray(meeting.ind)?[meeting.ind[0]||'',meeting.ind[1]||'']:['',''];
+          meeting.pres=cleanId(meeting.pres);
+          meeting.reader=cleanId(meeting.reader);
+          meeting.ind=Array.isArray(meeting.ind)?[cleanId(meeting.ind[0]),cleanId(meeting.ind[1])]:['',''];
+          meeting.av=cleanId(meeting.av);meeting.aux=cleanId(meeting.aux);meeting.mic=meeting.mic.map(cleanId);
         }
       }
     }
@@ -1733,11 +1773,11 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   function optionsFor(role,selected,allowedIds,emptyLabel='—'){
     let list=eligible(role);
     if(allowedIds)list=list.filter(person=>allowedIds.includes(person.id));
-    const options=list.map(person=>`<option value="${person.id}" ${person.id===selected?'selected':''}>${escapeHtml(person.name)}</option>`).join('');
+    const options=list.map(person=>`<option value="${escapeHtml(person.id)}" ${person.id===selected?'selected':''}>${escapeHtml(person.name)}</option>`).join('');
     let current='';
     if(selected&&!list.some(person=>person.id===selected)){
       const info=personInfo(selected);
-      if(info)current=`<option value="${selected}" selected>${escapeHtml(info.name)}${info.deleted?' (excluído)':''}</option>`;
+      if(info)current=`<option value="${escapeHtml(selected)}" selected>${escapeHtml(info.name)}${info.deleted?' (excluído)':''}</option>`;
     }
     // A opção vazia só existe enquanto a vaga está sem ninguém.
     const filled=current||list.some(person=>person.id===selected);
@@ -1855,7 +1895,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         <div class="meetings">${week.meetings.map((meeting,meetingIndex)=>{
           const date=new Date(meeting.date+'T12:00:00');
           const type=meetingIndex===0?'midweek':'weekend';
-          const day=`REUNIÃO DE ${meetingName(type).toLocaleUpperCase('pt-BR')}`;
+          const day=`REUNIÃO DE ${DAY_NAMES[date.getDay()].toLocaleUpperCase('pt-BR')}`;
           const visibleRoles=ROLE_ORDER.filter(role=>enabledForMeeting(role,meetingIndex));
           if(!visibleRoles.length)return '';
           const rows=visibleRoles.map(role=>assignmentRow(role,weekIndex,meetingIndex,meeting)).join('');
@@ -1912,7 +1952,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         if(!roles.length)return '';
         const type=mi===0?'midweek':'weekend';
         const date=new Date(meeting.date+'T12:00:00');
-        return `<section class="sm ${type}"><header class="sm-head"><span class="sm-name">Reunião de ${meetingName(type)} · ${fmt(date)}</span></header><div class="sm-rows">${roles.map(role=>screenRow(role,weekIndex,mi,meeting)).join('')}</div></section>`;
+        return `<section class="sm ${type}"><header class="sm-head"><span class="sm-name">Reunião de ${DAY_NAMES[date.getDay()]} · ${fmt(date)}</span></header><div class="sm-rows">${roles.map(role=>screenRow(role,weekIndex,mi,meeting)).join('')}</div></section>`;
       }).filter(Boolean);
       return `<details class="sw" data-i="${weekIndex}" ${isOpen(weekIndex)?'open':''}>
         <summary class="sw-head"><span class="sw-main"><span class="sw-title">${weekTitleHuman(week)}</span></span>${CHEV_ICON}</summary>
@@ -2419,7 +2459,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         const date=new Date(b.meeting.date+'T12:00:00');
         // título da reunião
         fill(border);pdf.rect(x0,cy,w,titleH+line,'F');
-        drawText(`REUNIÃO DE ${meetingName(type).toLocaleUpperCase('pt-BR')} · ${fmt(date)}`,x0+w/2,cy+(titleH+line)/2,w-4,L.meet,'#ffffff');
+        drawText(`REUNIÃO DE ${DAY_NAMES[date.getDay()].toLocaleUpperCase('pt-BR')} · ${fmt(date)}`,x0+w/2,cy+(titleH+line)/2,w-4,L.meet,'#ffffff');
         let ry=cy+titleH+line;
         const roleW=w*0.39;
         b.roles.forEach((role,i)=>{
@@ -2671,7 +2711,9 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
 </script>
 <script>
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js");
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+    .then((reg) => reg.update())
+    .catch(() => {});
 }
 </script>
 </body>
