@@ -1008,6 +1008,15 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   html[data-theme="dark"]:root:root .meeting-day-fields select{background-color:#2f2d29!important;border-color:#4a453b!important}
   html[data-theme]:root:root .meeting-day-fields select:focus-visible{outline:3px solid #bcb6a9;outline-offset:2px}
 }
+/* Toque no celular */
+@media screen and (hover:none){
+  html[data-theme]:root:root :is(#monthLabelBtn,.month-grid button,.theme-choice,.layout-option,#backTopBtn,[data-edit],[data-delete]){transition:transform .15s ease}
+  html[data-theme]:root:root :is(#monthLabelBtn,.month-grid button,.theme-choice,.layout-option,#backTopBtn,[data-edit],[data-delete]):active:not(:disabled),html[data-theme]:root:root .tocado.tocado.tocado{transform:scale(.93);filter:brightness(.9);transition:transform .12s ease}
+}
+@media screen and (hover:none) and (prefers-reduced-motion:no-preference){
+  html[data-theme]:root:root .tabs .tab.active::before{animation:saltinho .35s ease}
+}
+@keyframes saltinho{45%{transform:translateY(-5px)}}
 </style>
 </head>
 <body>
@@ -2203,12 +2212,12 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     toast.classList.toggle('warn',kind==='warn');
     toast.setAttribute('role',kind==='warn'?'alert':'status');
     toast.textContent=message;
-    toast.classList.toggle('quick',kind==='quick');
+    toast.classList.toggle('quick',kind==='quick'||kind==='busy');
     void toast.offsetWidth;
     toast.classList.add('visible');
     toastShownAt=Date.now();
     clearTimeout(toastTimer);
-    if(kind!=='warn')toastTimer=setTimeout(()=>toast.classList.remove('visible'),kind==='quick'?1000:Math.min(9000,2600+String(message).length*45));
+    if(kind!=='warn'&&kind!=='busy')toastTimer=setTimeout(()=>toast.classList.remove('visible'),kind==='quick'?1000:Math.min(9000,2600+String(message).length*45));
   }
   // Clique ou toque, em cima ou fora, fecha o aviso. Fecha um de cada vez, começando pelo de cima.
   document.addEventListener('click',e=>{
@@ -2219,6 +2228,14 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     }else if(!$('loadNotice').classList.contains('hidden')&&Date.now()-noticeShownAt>300){noticeKey=null;renderLoadNotice(null);}
   },true);
   function notifyWarn(message){notify(message,'warn');}
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('#sendDatesBtn,#clearBtn,#deleteAllDataBtn,#monthLabelBtn,[data-edit],[data-delete]');
+    if(!b||!e.isTrusted||!matchMedia('(hover:none)').matches)return;
+    e.stopImmediatePropagation();e.preventDefault();
+    if(b.classList.contains('tocado'))return;
+    b.classList.add('tocado');
+    setTimeout(()=>{b.classList.remove('tocado');b.click();},170);
+  },true);
   function showPeopleToast(message){notify(message,'ok');}
   document.addEventListener('close',e=>{
     const toast=$('peopleToast');
@@ -2507,7 +2524,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         box.style.height=boxPx+'px';
         if(box.scrollHeight>boxPx+1)box.style.height='auto';
         const rect=wrapper.getBoundingClientRect();
-        const canvas=await html2canvas(wrapper,{onclone:doc=>{doc.getElementById('temaTela')?.remove();doc.body.style.color=doc.documentElement.dataset.theme==='dark'?'#d6dde6':'#29384a';},scale:2,backgroundColor:'#ffffff',useCORS:true,width:rect.width,height:rect.height,windowWidth:rect.width,scrollX:0,scrollY:0});
+        const canvas=await html2canvas(wrapper,{ignoreElements:el=>el.parentElement===document.body&&el!==wrapper&&!/^(STYLE|LINK)$/.test(el.tagName),onclone:doc=>{doc.getElementById('temaTela')?.remove();doc.body.style.color=doc.documentElement.dataset.theme==='dark'?'#d6dde6':'#29384a';},scale:2,backgroundColor:'#ffffff',useCORS:true,width:rect.width,height:rect.height,windowWidth:rect.width,scrollX:0,scrollY:0});
         if(collect)collect.push(canvas);
         const imageHeight=canvas.height*contentWidth/canvas.width;
         const img=canvas.toDataURL('image/jpeg',0.94);
@@ -2648,7 +2665,9 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   $('shareImgBtn').onclick=async()=>{
     const s=data.schedules[key()];if(!s){notifyWarn('Gere as designações antes de compartilhar.');return;}
     const btn=$('shareImgBtn');btn.disabled=true;const original=btn.textContent;let held=false;btn.textContent='GERANDO IMAGEM…';
+    notify('Gerando imagem…','busy');
     try{
+      await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
       const canvases=[];await buildPdf(s,canvases);
       const base=`Designações_${months[s.month]}_${s.year}`;
       const files=await Promise.all(canvases.map((c,i)=>new Promise(res=>c.toBlob(b=>res(new File([b],`${base}_${i+1}.png`,{type:'image/png'})),'image/png'))));
@@ -2658,7 +2677,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         notify('As imagens foram geradas e baixadas (uma por folha). Neste navegador, o compartilhamento direto não está disponível.','ok');
       }
     }catch(e){if(e.name!=='AbortError')notifyWarn('Não foi possível gerar as imagens. Verifique sua conexão com a internet e tente novamente.');}
-    finally{btn.disabled=false;if(!held)btn.textContent=original;}
+    finally{btn.disabled=false;if(!held)btn.textContent=original;const t=$('peopleToast');if(t.textContent==='Gerando imagem…')t.classList.remove('visible');}
   };
   $('shareBtn').onclick=async()=>{
     const s=data.schedules[key()];if(!s){notifyWarn('Gere as designações antes de compartilhar.');return;}
