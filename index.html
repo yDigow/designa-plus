@@ -1017,6 +1017,64 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   html[data-theme]:root:root .tabs .tab.active::before{animation:saltinho .35s ease}
 }
 @keyframes saltinho{45%{transform:translateY(-5px)}}
+/* TESTE: contornos e relevo; mesmas medidas no claro e no escuro, só mudam as cores */
+@media screen{
+  html[data-theme="light"]{--c-forte:#2f2b22;--c-borda:#b0a590;--c-base:#cfc6b4;--c-card:#cfc6b3;--c-perigo:#cf9298;--c-perigo-base:#e5c3c6}
+  html[data-theme="dark"]{--c-forte:#a89f8b;--c-borda:#5a5447;--c-base:#0a0a09;--c-card:#38342d;--c-perigo:#70454e;--c-perigo-base:#120a0c}
+  html[data-theme]:root:root:root button.primary{border:1.5px solid var(--c-forte);box-shadow:inset 0 1px 0 #ffffff40,0 2px 0 var(--c-base),0 3px 6px #0003}
+  html[data-theme]:root:root:root :is(button.secondary,.controls-panel .nav-arrow,.controls-panel .nav-label,.controls-panel #toggleAllWeeks){border:1px solid var(--c-borda)!important;box-shadow:0 2px 0 var(--c-base)}
+  html[data-theme]:root:root:root button.danger{border:1px solid var(--c-perigo);box-shadow:0 2px 0 var(--c-perigo-base)}
+  html[data-theme]:root:root:root .chip:not([aria-pressed="true"]){border:1px solid var(--c-borda)!important;box-shadow:0 1px 0 var(--c-base)}
+  html[data-theme]:root:root:root .chip[aria-pressed="true"],html[data-theme]:root:root:root .tabs .tab.active{border:1.5px solid var(--c-forte);box-shadow:inset 0 1px 0 #ffffff38}
+  html[data-theme]:root:root:root .tabs .tab:not(.active){border:1.5px solid transparent}
+  html[data-theme]:root:root:root .theme-choice{border:1.5px solid transparent}
+  html[data-theme]:root:root:root .theme-choice[aria-pressed="true"]{border-color:var(--c-forte)}
+  html[data-theme]:root:root:root :is(.panel,.cfg-card){border:1px solid var(--c-card)!important}
+  html[data-theme]:root:root:root :is(input[type="search"],input[type="text"],input[type="tel"],select:not(.empty)){border:1px solid var(--c-borda)!important}
+}
+</style>
+<style>
+/* Chaves: desligada vazada e apagada, ligada cheia */
+@media screen{
+  html[data-theme]:root:root:root:root .switch:not(:checked){background:transparent;box-shadow:inset 0 0 0 2px #9c9484}
+  html[data-theme]:root:root:root:root .switch:not(:checked)::after{background:#9c9484;box-shadow:none}
+  html[data-theme="dark"]:root:root:root:root .switch:not(:checked){box-shadow:inset 0 0 0 2px #6a655a}
+  html[data-theme="dark"]:root:root:root:root .switch:not(:checked)::after{background:#6a655a}
+  html[data-theme="dark"]:root:root:root:root .switch:checked{background:#b3a47f}
+}
+@media screen and (max-width:600px){
+  /* Topo mais baixo */
+  html body .topbar.topbar{padding:14px 12px!important;min-height:0!important;margin-bottom:10px!important}
+  html body .topbar.topbar h1{font-size:22px!important;margin:2px 0!important}
+  html body .topbar.topbar .brand-subtitle{display:none}
+  html body .controls-panel.controls-panel{padding:12px!important}
+  html body .controls-panel .controls{gap:8px!important}
+  html body .controls-panel .share-group{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+  html body .controls-panel .share-group .share-label{display:none!important}
+  html body .controls-panel .share-group button{min-width:0;width:100%}
+  html body .controls-panel .share-group button:last-of-type{grid-column:1/-1!important}
+  /* Aviso embaixo, acima das abas */
+  html body .people-toast.people-toast{top:auto!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%)!important;width:calc(100vw - 28px)!important;padding:12px 14px!important;font-size:14px!important}
+  /* Filtros numa linha só */
+  html body #roleFilter#roleFilter{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto}
+  html body #roleFilter#roleFilter .chip{flex:1 0 auto;padding-left:6px!important;padding-right:6px!important;font-size:11.5px!important;white-space:nowrap}
+}
+</style>
+<style>
+/* Cabeçalho com relevo suave */
+@media screen{
+  html body .topbar.topbar{background:linear-gradient(180deg,#6d675a,#575246)!important;box-shadow:inset 0 2px 0 #ffffff30,inset 0 -3px 0 #0003,0 4px 0 #353128,0 8px 14px #0002!important}
+  html[data-theme="dark"] body .topbar.topbar{background:linear-gradient(180deg,#3b372f,#2a2822)!important;box-shadow:inset 0 2px 0 #ffffff1c,inset 0 -3px 0 #0004,0 4px 0 #161511,0 8px 14px #0006!important}
+}
+</style>
+<style>
+/* Barra do computador: folga igual dos dois lados */
+@media screen and (min-width:1025px){
+  html body .controls-panel .controls{gap:8px!important}
+  html body .controls-panel .action-buttons{gap:8px!important}
+  html body .controls-panel .share-group{gap:5px!important}
+  html body .controls-panel .action-buttons button{padding-left:8px!important;padding-right:8px!important;min-width:0!important}
+}
 </style>
 </head>
 <body>
