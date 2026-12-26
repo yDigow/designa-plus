@@ -1121,6 +1121,38 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   html body .controls-panel .action-buttons{flex:0 0 auto!important;margin-left:8px!important}
 }
 </style>
+<style>
+@media screen{
+  #roleSelectBox{display:none}
+  html body #peopleList .person{cursor:pointer}
+  html[data-theme]:root:root:root:root body #peopleList .person [data-edit]{font-size:0!important;background:none!important;border:0!important;box-shadow:none!important;min-width:44px;min-height:44px;padding:0!important;margin-left:auto!important;justify-self:end!important}
+  @media (max-width:600px){html body #peopleList .person{position:relative}html body #peopleList .person [data-edit]{position:absolute;top:12px;right:8px}}
+  html body #peopleList .person [data-edit]::after{content:"\203A";font-size:28px;line-height:1;opacity:.5}
+}
+@media screen and (max-width:600px){
+  #participantsView .teste-sub{display:none!important}
+  html body #roleFilter#roleFilter{display:none!important}
+  #roleSelectBox{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:700;font-size:14px}
+  #roleSelectBox select{flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:12px;font:inherit;background:transparent;color:inherit}
+  html[data-theme="dark"] #roleSelectBox select option{background:#222;color:#fff}
+}
+</style>
+<style>
+@media screen{
+  #addSpecialBtn{width:100%;margin-top:12px}
+  @media (min-width:681px){#addSpecialBtn{display:flex;width:fit-content;margin:12px auto 0}}
+  .special-row{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 2px;background:none;border:0;border-bottom:1px solid #8883;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .special-row small{display:block;font-weight:400;opacity:.7;margin-top:2px}
+  .special-row i{font-style:normal;font-size:24px;opacity:.5}
+  .sw-tag{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;background:#5d594e;color:#fff}
+  .sw-main{display:flex;flex-direction:column;align-items:center}
+  .sw-event{text-align:center;font-weight:700;margin:0 0 12px}
+  .sw-off{text-align:center;padding:18px 12px;margin:0;opacity:.7}
+  html body #specialDialog{outline:none}
+  #specialDialog .field input,#specialDialog .field select{width:100%;min-height:46px;box-sizing:border-box}
+  #specialDialog .edit-delete{margin-top:12px;text-align:center}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1259,6 +1291,15 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
 
         <div class="cfg-card">
           <div class="cfg-block">
+            <h4 class="cfg-title">Semanas especiais</h4>
+            <p class="cfg-desc">Assembleia, congresso e visita do superintendente.</p>
+            <div id="specialList"></div>
+            <button type="button" class="primary" id="addSpecialBtn">+ Adicionar semana especial</button>
+          </div>
+        </div>
+
+        <div class="cfg-card">
+          <div class="cfg-block">
             <h4 class="cfg-title">Dias das reuniões</h4>
             <p class="cfg-desc">Dias de meio e fim de semana.</p>
             <div class="meeting-day-fields">
@@ -1391,6 +1432,15 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   </div>
   <div class="edit-delete"><button class="danger" id="deleteFromEdit" type="button">Excluir participante</button></div>
 </dialog>
+<dialog id="specialDialog" tabindex="-1" autofocus>
+  <h3 id="specialTitle">Adicionar semana especial</h3>
+  <div class="field"><label for="specialType">TIPO</label><select id="specialType"><option value="visit">Visita do superintendente</option><option value="assembly">Assembleia</option><option value="congress">Congresso</option></select></div>
+  <div class="field"><label for="specialDate" id="specialDateLabel">DATA</label><input type="date" id="specialDate"></div>
+  <div class="field hidden" id="specialEndField"><label for="specialEnd">ATÉ</label><input type="date" id="specialEnd"></div>
+  <p class="cfg-desc" id="specialHint"></p>
+  <div class="dialog-actions"><button type="button" class="secondary" id="specialCancel">Cancelar</button><button type="button" class="primary" id="specialSave">Salvar</button></div>
+  <div class="edit-delete"><button type="button" class="danger hidden" id="specialRemove">Remover</button></div>
+</dialog>
 <dialog id="deleteParticipantDialog">
   <h3>Excluir participante?</h3>
   <p id="deleteParticipantText">Deseja realmente excluir este participante?</p>
@@ -1476,7 +1526,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
           meeting.aux=cleanId(meeting.aux);
         })));
         const normalized={...d,people,schedules:d.schedules,enabledRoles,meetingDays,weeklyUnification:d.weeklyUnification===true,cardLayout:validLayout(d.cardLayout),deletedPeople:cleanDeleted(d.deletedPeople),lastBackupAt:d.lastBackupAt||null};
-        Object.values(normalized.schedules).forEach(schedule=>updateScheduleMeetingDates(schedule,meetingDays));
+        Object.values(normalized.schedules).forEach(schedule=>updateScheduleMeetingDates(schedule,meetingDays,d.specialWeeks||[]));
         return normalized;
       }
     }catch(e){}
@@ -1503,12 +1553,12 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   function enabledForMeeting(role,meetingIndex){return isEnabled(role)&&(!WEEKEND_ONLY.includes(role)||meetingIndex===1);}
   function weekdayOffset(day){return (day+6)%7;}
   function meetingDateForWeek(start,day){const date=new Date(start+'T12:00:00');date.setDate(date.getDate()+weekdayOffset(day));return dateKey(date);}
-  function updateScheduleMeetingDates(schedule,days=data.meetingDays){
+  function updateScheduleMeetingDates(schedule,days=data.meetingDays,list){
     if(!Number.isInteger(days?.midweek)||!Number.isInteger(days?.weekend))return;
     const today=dateKey(new Date());
     (schedule.weeks||[]).forEach(week=>{
       if(!Array.isArray(week.meetings))return;
-      moveMeeting(week.meetings[0],week.start,days.midweek,today);
+      moveMeeting(week.meetings[0],week.start,midweekDayFor(week.start,days,list),today);
       moveMeeting(week.meetings[1],week.start,days.weekend,today);
     });
   }
@@ -1632,6 +1682,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         weeklyUnification:data.weeklyUnification===true,
         cardLayout:validLayout(data.cardLayout),
         deletedPeople:data.deletedPeople||{},
+        specialWeeks:cleanSpecial(data.specialWeeks),
         lastBackupAt:data.lastBackupAt
       }
     };
@@ -1696,7 +1747,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       if(meetingDays[type]!==null&&(!Number.isInteger(meetingDays[type])||meetingDays[type]<0||meetingDays[type]>6))meetingDays[type]=null;
     });
     const schedules=value.data.schedules;
-    Object.values(schedules).forEach(schedule=>updateScheduleMeetingDates(schedule,meetingDays));
+    Object.values(schedules).forEach(schedule=>updateScheduleMeetingDates(schedule,meetingDays,value.data.specialWeeks||[]));
     return {
       people:value.data.people.map(p=>({id:p.id,name:p.name,phone:cleanPhone(p.phone),active:p.active!==false,roles:fixRoleDeps([...new Set(p.roles)])})),
       schedules,
@@ -1705,6 +1756,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       weeklyUnification:value.data.weeklyUnification===true,
       cardLayout:validLayout(value.data.cardLayout),
       deletedPeople:cleanDeleted(value.data.deletedPeople),
+      specialWeeks:cleanSpecial(value.data.specialWeeks),
       lastBackupAt:value.exportedAt||value.data.lastBackupAt||null
     };
   }
@@ -1741,9 +1793,9 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       for(let i=0;i<7;i++){const d=new Date(start);d.setDate(d.getDate()+i);if(d.getMonth()===month&&d.getFullYear()===year)daysInMonth++;}
       if(daysInMonth<4)continue;
       const s=new Date(start), e=new Date(start);e.setDate(e.getDate()+6);
-      const midweek=new Date(s);midweek.setDate(midweek.getDate()+weekdayOffset(data.meetingDays.midweek));
+      const midweek=new Date(s);midweek.setDate(midweek.getDate()+weekdayOffset(midweekDayFor(dateKey(s),data.meetingDays)));
       const weekend=new Date(s);weekend.setDate(weekend.getDate()+weekdayOffset(data.meetingDays.weekend));
-      weeks.push({start:s,end:e,meetings:[{day:meetingName('midweek').toLocaleUpperCase('pt-BR'),date:midweek,code:'midweek'},{day:meetingName('weekend').toLocaleUpperCase('pt-BR'),date:weekend,code:'weekend'}]});
+      weeks.push({start:s,end:e,meetings:[{day:DAY_NAMES[midweekDayFor(dateKey(s),data.meetingDays)].toLocaleUpperCase('pt-BR'),date:midweek,code:'midweek'},{day:meetingName('weekend').toLocaleUpperCase('pt-BR'),date:weekend,code:'weekend'}]});
     }
     return weeks;
   }
@@ -1767,6 +1819,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     const result={year,month,weeks:[]};
 
     for(const week of weeks){
+      if(isOffWeek(dateKey(week.start))){result.weeks.push(blankWeek(week));continue;}
       const sharedRoles=ROLE_ORDER.filter(role=>enabledForMeeting(role,0)&&!WEEKEND_ONLY.includes(role));
       const weekendOnlyRoles=ROLE_ORDER.filter(role=>enabledForMeeting(role,1)&&WEEKEND_ONLY.includes(role));
       const combo=sharedRoles.includes('mic')&&sharedRoles.includes('aux');
@@ -1906,6 +1959,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     let previous=Object.fromEntries(ROLE_ORDER.map(role=>[role,[]]));
     const result={year,month,weeks:[]};
     for(const week of weeks){
+      if(isOffWeek(dateKey(week.start))){result.weeks.push(blankWeek(week));continue;}
       const used=Object.fromEntries(ROLE_ORDER.map(role=>[role,[]]));
       const outWeek={start:dateKey(week.start),end:dateKey(week.end),meetings:[]};
       for(const meeting of week.meetings){
@@ -2192,8 +2246,8 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         return `<section class="sm ${type}"><header class="sm-head"><span class="sm-name">Reunião de ${DAY_NAMES[date.getDay()]} · ${fmt(date)}</span></header><div class="sm-rows">${roles.map(role=>screenRow(role,weekIndex,mi,meeting)).join('')}</div></section>`;
       }).filter(Boolean);
       return `<details class="sw" data-i="${weekIndex}" ${isOpen(weekIndex)?'open':''}>
-        <summary class="sw-head"><span class="sw-main"><span class="sw-title">${weekTitleHuman(week)}</span></span>${CHEV_ICON}</summary>
-        <div class="sw-body"><div class="sm-grid${meetings.length===1?' one':''}">${meetings.join('')}</div></div>
+        <summary class="sw-head"><span class="sw-main"><span class="sw-title">${weekTitleHuman(week)}</span>${specialType(week.start)?`<span class="sw-tag">${SPECIAL_TAG[specialType(week.start)]}</span>`:''}</span>${CHEV_ICON}</summary>
+        <div class="sw-body">${specialType(week.start)?`<p class="sw-event">${specialDetail(week.start)}</p>`:''}${isOffWeek(week.start)?'<p class="sw-off">Sem reuniões nesta semana.</p>':`<div class="sm-grid${meetings.length===1?' one':''}">${meetings.join('')}</div>`}</div>
       </details>`;
     }).join('');
     $('scaleScreen').innerHTML=weeks;
@@ -2522,7 +2576,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   }
   function doGenerate(){
     try{const year=Number($('yearSelect').value),month=Number($('monthSelect').value);data.schedules[key()]=generate(year,month);weekOpenState[key()]={};noticeKey=key();save();renderScale();
-      const vacant=data.schedules[key()].weeks.some(w=>w.meetings.some((m,mi)=>ROLE_ORDER.filter(r=>enabledForMeeting(r,mi)).some(r=>[].concat(m[r]).some(id=>!id))));
+      const vacant=data.schedules[key()].weeks.filter(w=>!isOffWeek(w.start)).some(w=>w.meetings.some((m,mi)=>ROLE_ORDER.filter(r=>enabledForMeeting(r,mi)).some(r=>[].concat(m[r]).some(id=>!id))));
       if(vacant)notifyWarn('Algumas vagas ficaram vazias por falta de participantes.');
     }
     catch(e){notifyWarn(e.message);}
@@ -2557,6 +2611,93 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   };
   $('sendList').addEventListener('click',e=>{const a=e.target.closest('.send-link');if(a){a.textContent='Enviar de novo';a.classList.add('sent');}});
   $('closeSendDialog').onclick=()=>$('sendDialog').close();
+  // ===== Semanas especiais =====
+  const SPECIAL_TAG={visit:'Visita do Superintendente',assembly:'Assembleia',congress:'Congresso'};
+  const SPECIAL_NAME={visit:'Visita do superintendente',assembly:'Assembleia',congress:'Congresso'};
+  function cleanSpecial(v){return (Array.isArray(v)?v:[]).filter(x=>x&&['visit','assembly','congress'].includes(x.type)&&/^\d{4}-\d{2}-\d{2}$/.test(x.start)).map(x=>{const o={start:x.start,type:x.type};['from','to'].forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(x[k]))o[k]=x[k];});return o;});}
+  function specialType(start){return cleanSpecial(data?.specialWeeks).find(x=>x.start===start)?.type||'';}
+  function isOffWeek(start){const t=specialType(start);return t==='assembly'||t==='congress';}
+  function midweekDayFor(start,days,list){return cleanSpecial(list===undefined?data.specialWeeks:list).some(x=>x.start===start&&x.type==='visit')?2:days.midweek;}
+  function blankWeek(week){return {start:dateKey(week.start),end:dateKey(week.end),meetings:week.meetings.map(m=>({date:dateKey(m.date),pres:'',reader:'',ind:['',''],av:'',mic:['',''],aux:''}))};}
+  function dayMonth(k){const d=new Date(k+'T12:00:00');return `${d.getDate()} de ${months[d.getMonth()].toLocaleLowerCase('pt-BR')}`;}
+  function specialLabel(start){
+    const x=cleanSpecial(data.specialWeeks).find(i=>i.start===start);
+    if(!x)return '';
+    if(x.type==='assembly'&&x.from)return `Assembleia · ${new Date(x.from+'T12:00:00').getDay()===6?'sábado':'domingo'}, ${dayMonth(x.from)}`;
+    if(x.type==='congress'&&x.from&&x.to){const a=new Date(x.from+'T12:00:00'),b=new Date(x.to+'T12:00:00');return `Congresso · ${a.getMonth()===b.getMonth()?a.getDate():dayMonth(x.from)} a ${dayMonth(x.to)}`;}
+    return SPECIAL_TAG[x.type];
+  }
+  function specialRange(x){
+    if(x.type!=='visit'&&x.from){const y=x.from.slice(0,4);return `${specialLabel(x.start).split(' · ')[1]} de ${y}`;}
+    const day=n=>{const d=new Date(x.start+'T12:00:00');d.setDate(d.getDate()+n);return d;};
+    const a=day(x.type==='visit'?1:0),b=day(6),mn=d=>months[d.getMonth()].toLocaleLowerCase('pt-BR');
+    return a.getMonth()===b.getMonth()?`${a.getDate()} a ${b.getDate()} de ${mn(b)} de ${b.getFullYear()}`:`${a.getDate()} de ${mn(a)} a ${b.getDate()} de ${mn(b)} de ${b.getFullYear()}`;
+  }
+  // Nome do evento com as datas, mostrado dentro do card da semana.
+  function specialDetail(start){
+    const x=cleanSpecial(data.specialWeeks).find(i=>i.start===start);
+    if(!x)return '';
+    return x.type==='visit'?`${SPECIAL_TAG.visit} · ${specialRange(x).replace(/ de \d{4}$/,'')}`:specialLabel(start);
+  }
+  let specialEditing='';
+  function renderSpecialList(){
+    const list=cleanSpecial(data.specialWeeks).sort((a,b)=>a.start.localeCompare(b.start));
+    $('specialList').innerHTML=list.map(x=>`<button type="button" class="special-row" data-special="${x.start}"><span><b>${SPECIAL_NAME[x.type]}</b><small>${specialRange(x)}</small></span><i>&#8250;</i></button>`).join('');
+  }
+  function specialHint(){
+    const t=$('specialType').value;
+    $('specialDateLabel').textContent=t==='congress'?'DE':'DATA';
+    $('specialEndField').classList.toggle('hidden',t!=='congress');
+    $('specialHint').textContent=t==='visit'?'Informe a data de início da visita.':t==='assembly'?'Informe o dia da assembleia (sábado ou domingo).':'Informe a sexta-feira e o domingo do congresso.';
+  }
+  function fillCongressEnd(){
+    const v=$('specialDate').value;
+    if($('specialType').value!=='congress'||!v)return;
+    const d=new Date(v+'T12:00:00');if(d.getDay()!==5)return;
+    d.setDate(d.getDate()+2);$('specialEnd').value=dateKey(d);
+  }
+  function openSpecial(start){
+    specialEditing=start||'';
+    const x=cleanSpecial(data.specialWeeks).find(i=>i.start===start);
+    $('specialTitle').textContent=x?'Editar semana especial':'Adicionar semana especial';
+    $('specialType').value=x?x.type:'visit';
+    $('specialDate').value=x?.from||'';$('specialEnd').value=x?.to||'';
+    if(x&&x.type==='visit'){const d=new Date(x.start+'T12:00:00');d.setDate(d.getDate()+1);$('specialDate').value=dateKey(d);}
+    $('specialRemove').classList.toggle('hidden',!x);
+    specialHint();$('specialDialog').showModal();$('specialDialog').focus();
+  }
+  function hasNames(week){return week.meetings.some(m=>Object.values(m).some(v=>Array.isArray(v)?v.some(Boolean):(v&&!/^\d{4}-/.test(v))));}
+  function applySpecial(list){
+    data.specialWeeks=list;
+    Object.values(data.schedules).forEach(schedule=>{
+      schedule.weeks.forEach(week=>{if(isOffWeek(week.start))week.meetings.forEach(m=>Object.assign(m,{pres:'',reader:'',ind:['',''],av:'',mic:['',''],aux:''}));});
+      updateScheduleMeetingDates(schedule);
+    });
+    save();renderSpecialList();renderScale();
+  }
+  $('addSpecialBtn').onclick=()=>openSpecial('');
+  $('specialList').addEventListener('click',e=>{const b=e.target.closest('[data-special]');if(b)openSpecial(b.dataset.special);});
+  $('specialType').onchange=()=>{specialHint();fillCongressEnd();};
+  $('specialDate').onchange=fillCongressEnd;
+  $('specialCancel').onclick=()=>$('specialDialog').close();
+  $('specialRemove').onclick=()=>{$('specialDialog').close();applySpecial(cleanSpecial(data.specialWeeks).filter(x=>x.start!==specialEditing));};
+  $('specialSave').onclick=()=>{
+    const value=$('specialDate').value,type=$('specialType').value;
+    if(!value){notifyWarn('Informe a data.');return;}
+    const weekday=new Date(value+'T12:00:00').getDay(),end=$('specialEnd').value;
+    if(type==='assembly'&&weekday!==6&&weekday!==0){notifyWarn('A assembleia precisa ser num sábado ou domingo.');return;}
+    if(type==='congress'){
+      const span=end?Math.round((new Date(end+'T12:00:00')-new Date(value+'T12:00:00'))/864e5):-1;
+      if(weekday!==5||span!==2){notifyWarn('O congresso vai de sexta-feira a domingo. Confira as duas datas.');return;}
+    }
+    const start=dateKey(monday(new Date(value+'T12:00:00')));
+    if(start!==specialEditing&&specialType(start)){notifyWarn('Essa semana já está marcada.');return;}
+    const off=type!=='visit';
+    if(off&&Object.values(data.schedules).some(s=>s.weeks.some(w=>w.start===start&&hasNames(w)))&&!window.confirm('Essa semana já tem designações. Elas serão apagadas. Continuar?'))return;
+    $('specialDialog').close();
+    applySpecial([...cleanSpecial(data.specialWeeks).filter(x=>x.start!==specialEditing&&x.start!==start),type==='visit'?{start,type}:type==='assembly'?{start,type,from:value}:{start,type,from:value,to:end}]);
+  };
+  renderSpecialList();
   $('generateBtn').onclick=requestGenerate;
   $('confirmGenerate').onclick=()=>{$('confirmDialog').close();doGenerate();};
   $('cancelGenerate').onclick=()=>$('confirmDialog').close();
@@ -2962,6 +3103,26 @@ if ("serviceWorker" in navigator) {
     .then((reg) => reg.update())
     .catch(() => {});
 }
+</script>
+<script>
+(()=>{
+  const sub=[...document.querySelectorAll('#participantsView p')].find(p=>p.textContent.includes('Cadastre cada pessoa'));
+  if(sub)sub.classList.add('teste-sub');
+  const chips=document.getElementById('roleFilter');
+  const box=document.createElement('label');box.id='roleSelectBox';box.textContent='Mostrar:';
+  const sel=document.createElement('select');box.appendChild(sel);chips.after(box);
+  const list=()=>[...chips.querySelectorAll('.chip')];
+  function sync(){
+    const visible=list().filter(c=>!c.hidden&&!c.classList.contains('hidden')&&c.style.display!=='none');
+    sel.replaceChildren(...visible.map(c=>{const o=new Option(c.textContent.trim(),list().indexOf(c));o.selected=c.classList.contains('active')||c.getAttribute('aria-pressed')==='true';return o;}));
+  }
+  sel.onchange=()=>list()[sel.value].click();
+  new MutationObserver(sync).observe(chips,{subtree:true,childList:true,attributes:true});sync();
+  document.getElementById('peopleList').addEventListener('click',e=>{
+    if(e.target.closest('button,a,input,select,label'))return;
+    e.target.closest('.person')?.querySelector('[data-edit]')?.click();
+  });
+})();
 </script>
 </body>
 </html>
