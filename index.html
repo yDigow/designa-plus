@@ -1076,6 +1076,43 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   html body .controls-panel .action-buttons button{padding-left:8px!important;padding-right:8px!important;min-width:0!important}
 }
 </style>
+<style>
+@media screen{
+  /* Faixa do dia com relevo */
+  html body #scaleScreen .sm-head{background-image:linear-gradient(180deg,#ffffff1f,#00000021);box-shadow:inset 0 2px 0 #ffffff30,inset 0 -3px 0 #0003,0 3px 6px #0002}
+  /* Iniciais */
+  html body .person .person-name{display:flex;align-items:center;gap:10px;min-width:0}
+  html body .person-name>span:last-child{min-width:0;overflow-wrap:anywhere}
+  html body .person-avatar{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#e6dfd0;color:#4b473f}
+  html[data-theme="dark"] body .person-avatar{background:#454037;color:#f0eadc}
+  /* Telas vazias */
+  html body .empty-action{margin:14px auto 0;display:inline-block;padding:10px 18px}
+  html body .people-empty .empty-icon{display:block;width:40px;height:40px;margin:0 auto 8px;opacity:.6}
+  html body .people-empty p{margin:0}
+}
+</style>
+<style>
+@media screen{
+  html body #editDialog{outline:none}
+  html body #editDialog .edit-delete{margin-top:14px;padding-top:14px;border-top:1px solid #8884;text-align:center}
+  /* Aviso embaixo, acima das abas */
+  html body .people-toast.people-toast{top:auto!important;bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%)!important}
+}
+@media screen and (max-width:600px){
+  html body .people-toast.people-toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+  html body .controls-panel .share-group{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .controls-panel .share-group button:last-of-type{grid-column:auto!important}
+  html body #roleFilter#roleFilter{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+  html body #roleFilter#roleFilter .chip{width:100%;min-width:0;min-height:40px;border-radius:12px!important;white-space:normal;line-height:1.2}
+}
+@media screen and (min-width:1180px){
+  html body .app{max-width:1160px}
+  html body .controls-panel .action-buttons button{min-height:48px!important;font-size:13.5px!important;padding-left:12px!important;padding-right:12px!important}
+  html body .controls-panel #generateBtn{font-size:15px!important;padding-left:24px!important;padding-right:24px!important}
+  html body .controls-panel .month-nav button{min-height:50px!important}
+  html body .controls-panel .nav-label{font-size:16px!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1105,13 +1142,13 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         </div>
         <div class="hidden"><select id="monthSelect"></select><select id="yearSelect"></select></div>
         <div class="action-buttons">
-          <button class="primary" id="generateBtn">DESIGNAR</button>
+          <button class="primary" id="generateBtn">Designar</button>
           <div class="share-group" role="group" aria-label="Exportar a tabela">
             <span class="share-label">Exportar</span>
-            <button class="secondary" id="printBtn">IMPRIMIR</button>
+            <button class="secondary" id="printBtn">Imprimir</button>
             <button class="secondary" id="shareBtn">PDF</button>
-            <button class="secondary" id="shareImgBtn">IMAGEM</button>
-            <button class="secondary" id="sendDatesBtn">ENVIAR DESIGNAÇÕES</button>
+            <button class="secondary" id="shareImgBtn">Imagem</button>
+            <button class="secondary" id="sendDatesBtn">Enviar designações</button>
           </div>
           <button type="button" class="secondary" id="toggleAllWeeks">Recolher todas</button>
           <button class="danger" id="clearBtn" disabled>Limpar designações</button>
@@ -1138,7 +1175,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
                 <input id="peopleSearch" type="text" placeholder="Buscar pelo nome..." autocomplete="off" aria-label="Buscar participante pelo nome">
                 <button class="clear-search" id="clearPeopleSearch" type="button" aria-label="Limpar busca" title="Limpar busca">×</button>
               </div>
-              <button class="primary pp-add" id="toggleAddPersonBtn" type="button" aria-expanded="false" aria-controls="addPersonForm">+ ADICIONAR PARTICIPANTE</button>
+              <button class="primary pp-add" id="toggleAddPersonBtn" type="button" aria-expanded="false" aria-controls="addPersonForm">+ Adicionar participante</button>
             </div>
             <div class="role-filter" id="roleFilter" role="group" aria-label="Filtrar por função"></div>
           </div>
@@ -1251,11 +1288,11 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         <div class="cfg-card">
           <div class="cfg-row">
             <div class="cfg-text"><h4 class="cfg-title">Fazer backup</h4><p class="cfg-desc">Cópia de segurança com participantes, permissões, configurações e tabelas, para levar a outro aparelho.</p></div>
-            <button class="primary" id="exportBackupBtn">FAZER BACKUP</button>
+            <button class="primary" id="exportBackupBtn">Fazer backup</button>
           </div>
           <div class="cfg-row">
             <div class="cfg-text"><h4 class="cfg-title">Importar backup</h4><p class="cfg-desc">Recupera os dados de um backup. Os dados atuais serão substituídos pelo conteúdo do arquivo.</p></div>
-            <button class="secondary" id="importBackupBtn">IMPORTAR BACKUP</button>
+            <button class="secondary" id="importBackupBtn">Importar backup</button>
             <input id="backupFileInput" type="file" accept=".json,application/json" class="hidden">
           </div>
           <div class="cfg-stats">
@@ -1266,7 +1303,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         <div class="cfg-card is-danger">
           <div class="cfg-row">
             <div class="cfg-text"><h4 class="cfg-title">Apagar todos os dados</h4><p class="cfg-desc">Apaga participantes, permissões e tabelas salvas neste dispositivo. Não pode ser desfeito sem um backup.</p></div>
-            <button class="danger" id="deleteAllDataBtn">APAGAR TODOS OS DADOS</button>
+            <button class="danger" id="deleteAllDataBtn">Apagar todos os dados</button>
           </div>
         </div>
       </section>
@@ -1320,7 +1357,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     <button class="danger" id="confirmDeleteAllData">Apagar tudo</button>
   </div>
 </dialog>
-<dialog id="editDialog">
+<dialog id="editDialog" tabindex="-1" autofocus>
   <h3>Editar participante</h3>
   <div class="field">
     <label for="editName">NOME</label>
@@ -1344,6 +1381,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     <button class="secondary" id="cancelEdit">Cancelar</button>
     <button class="primary" id="saveEdit">Salvar</button>
   </div>
+  <div class="edit-delete"><button class="danger" id="deleteFromEdit" type="button">Excluir participante</button></div>
 </dialog>
 <dialog id="deleteParticipantDialog">
   <h3>Excluir participante?</h3>
@@ -2068,12 +2106,12 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     updateGenerateButton();
     if(!s){
       renderLoadNotice(null);$('scaleOutput').innerHTML='';
-      $('scaleScreen').innerHTML=`<div class="sc-empty">${CAL_ICON}<h3>Nenhuma tabela em ${months[Number($('monthSelect').value)]} de ${$('yearSelect').value}</h3><p>Toque em <b>Designar</b> para montar a designação deste mês.</p></div>`;
+      $('scaleScreen').innerHTML=`<div class="sc-empty">${CAL_ICON}<h3>Nenhuma tabela em ${months[Number($('monthSelect').value)]} de ${$('yearSelect').value}</h3><p>Toque em <b>Designar</b> para montar a designação deste mês.</p>${Number.isInteger(data.meetingDays.midweek)&&Number.isInteger(data.meetingDays.weekend)?'<button type="button" class="primary empty-action" data-empty="generate">Designar</button>':'<button type="button" class="primary empty-action" data-empty="config">Escolher os dias</button>'}</div>`;
       return;
     }
     if(!Number.isInteger(data.meetingDays.midweek)||!Number.isInteger(data.meetingDays.weekend)){
       $('scaleOutput').innerHTML='';
-      $('scaleScreen').innerHTML=`<div class="sc-empty">${CAL_ICON}<h3>Falta definir os dias das reuniões</h3><p>Escolha os dias do meio e do fim de semana em <b>Configurações</b> para ver e gerar a tabela.</p></div>`;
+      $('scaleScreen').innerHTML=`<div class="sc-empty">${CAL_ICON}<h3>Falta definir os dias das reuniões</h3><p>Escolha os dias do meio e do fim de semana em <b>Configurações</b> para ver e gerar a tabela.</p><button type="button" class="primary empty-action" data-empty="config">Abrir configurações</button></div>`;
       return;
     }
     updateScheduleMeetingDates(s);
@@ -2318,13 +2356,18 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     document.querySelectorAll('input[name="newRole"]').forEach(input=>input.checked=false);
     syncNewAuxMic();
   }
+  function initials(n){const w=String(n).trim().split(/\s+/).filter(x=>!/^(d[aeo]s?|e)$/i.test(x));const a=w[0]||"",b=w.length>1?w[w.length-1]:"";return (Array.from(a)[0]||"").concat(Array.from(b)[0]||"").toLocaleUpperCase("pt-BR");}
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-empty]');if(!b)return;const a=b.dataset.empty;
+    if(a==='generate')$('generateBtn').click();
+    else if(a==='config')document.querySelectorAll('.tabs .tab')[2].click();
+    else{const t=$('toggleAddPersonBtn');if(t.getAttribute('aria-expanded')!=='true')t.click();t.scrollIntoView({block:'center'});}});
   function renderPeople(){
     renderRoleFilter();
     const filteredPeople=data.people.filter(p=>p.name.toLocaleLowerCase('pt-BR').includes(peopleSearch.toLocaleLowerCase('pt-BR'))&&(roleFilter==='all'||p.roles.includes(roleFilter)));
     const count=data.people.length;
     $('peopleCount').innerHTML=(peopleSearch||roleFilter!=='all')&&count?`<strong>${filteredPeople.length}</strong> de <strong>${count}</strong> participantes`:`<strong>${count}</strong> ${count===1?'participante cadastrado':'participantes cadastrados'}`;
     if(!count){
-      $('peopleList').innerHTML='<div class="people-empty">Nenhum participante cadastrado ainda. Toque em <b>Adicionar participante</b> para começar.</div>';
+      $('peopleList').innerHTML='<div class="people-empty"><svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M19 8v6M16 11h6"/></svg><p>Nenhum participante cadastrado ainda.</p><button type="button" class="primary empty-action" data-empty="person">Adicionar participante</button></div>';
       return;
     }
     if(!filteredPeople.length){
@@ -2335,11 +2378,10 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       const tags=p.roles.filter(isEnabled).map(role=>`<span class="permission-tag ${role}">${roleIcon(role)}<span>${roleLabels[role]}</span></span>`).join('');
       const paused=p.active===false;
       return `<div class="person${paused?' paused':''}">
-        <div class="person-name">${escapeHtml(p.name)}</div>
+        <div class="person-name"><span class="person-avatar" aria-hidden="true">${escapeHtml(initials(p.name))}</span><span>${escapeHtml(p.name)}</span></div>
         <div class="permissions">${(paused?'<span class="permission-tag paused-tag">Pausado</span>':'')+(tags||'<span class="permission-none">Sem Permissões</span>')}</div>
         <div class="person-actions">
           <button class="secondary small" data-edit="${p.id}" type="button">Editar</button>
-          <button class="danger small" data-delete="${p.id}" type="button">Excluir</button>
         </div>
       </div>`;
     }).join('');
@@ -2355,6 +2397,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     syncEditAuxMic();
     renderPermissionControls();
     $('editDialog').showModal();
+    $('editDialog').focus();$('editDialog').scrollTop=0;
   }
   $('saveEdit').onclick=()=>{
     const p=data.people.find(x=>x.id===editId),v=$('editName').value.trim();
@@ -2369,6 +2412,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     save();$('editDialog').close();renderPeople();renderScale();showPeopleToast('Participante atualizado com sucesso.');
   };
   $('cancelEdit').onclick=()=>$('editDialog').close();
+  $('deleteFromEdit').onclick=()=>{const id=editId;$('editDialog').close();requestDeleteParticipant(id);};
   function requestDeleteParticipant(id){
     const p=data.people.find(x=>x.id===id);if(!p)return;
     pendingDeleteId=id;
@@ -2709,7 +2753,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     catch(e){
       if(e.name!=='NotAllowedError')throw e;
       const normal=btn.onclick,month=key();
-      btn.textContent='TOQUE PARA ENVIAR';
+      btn.textContent='Toque para enviar';
       const reset=()=>{btn.onclick=normal;btn.textContent=original;clearTimeout(timer);};
       const timer=setTimeout(reset,15000);
       btn.onclick=async()=>{
@@ -2722,7 +2766,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   }
   $('shareImgBtn').onclick=async()=>{
     const s=data.schedules[key()];if(!s){notifyWarn('Gere as designações antes de compartilhar.');return;}
-    const btn=$('shareImgBtn');btn.disabled=true;const original=btn.textContent;let held=false;btn.textContent='GERANDO IMAGEM…';
+    const btn=$('shareImgBtn');btn.disabled=true;const original=btn.textContent;let held=false;btn.textContent='Gerando imagem…';
     notify('Gerando imagem…','busy');
     try{
       await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
@@ -2739,7 +2783,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   };
   $('shareBtn').onclick=async()=>{
     const s=data.schedules[key()];if(!s){notifyWarn('Gere as designações antes de compartilhar.');return;}
-    const btn=$('shareBtn');btn.disabled=true;const original=btn.textContent;let held=false;btn.textContent='GERANDO PDF…';
+    const btn=$('shareBtn');btn.disabled=true;const original=btn.textContent;let held=false;btn.textContent='Gerando PDF…';
     try{
       let pdf;
       try{pdf=await buildVectorPdf(s);}catch(err){console.warn('PDF vetorial indisponível, usando versão em imagem.',err);pdf=await buildPdf(s);}
