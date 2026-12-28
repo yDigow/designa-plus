@@ -1162,7 +1162,9 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   .sw-tag{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;background:#5d594e;color:#fff}
   .sw-main{display:flex;flex-direction:column;align-items:center}
   .sw-event{text-align:center;font-weight:700;margin:0 0 12px}
-  .sw-off{text-align:center;padding:18px 12px;margin:0;opacity:.7}
+  #scaleScreen .sw-static>.sw-head{cursor:default}
+  #scaleScreen .sw-static>.sw-head:active{filter:none;transform:none}
+  .sw-when{margin-top:-2px;font-size:12.5px;font-weight:600;opacity:.75}
   html body #specialDialog{outline:none}
   #specialDialog .field input,#specialDialog .field select{width:100%;min-height:46px;box-sizing:border-box}
   #specialDialog .edit-delete{margin-top:12px;text-align:center}
@@ -2304,7 +2306,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     const k=key();
     const state=weekOpenState[k]||(weekOpenState[k]={});
     const isOpen=i=>(i in state)?state[i]:true;
-    const allOpen=s.weeks.every((w,i)=>isOpen(i));
+    const allOpen=s.weeks.every((w,i)=>isOffWeek(w.start)||isOpen(i));
     const weeks=s.weeks.map((week,weekIndex)=>{
       const meetings=week.meetings.map((meeting,mi)=>{
         const roles=ROLE_ORDER.filter(role=>enabledForMeeting(role,mi,week.start));
@@ -2313,24 +2315,29 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         const date=new Date(meeting.date+'T12:00:00');
         return `<section class="sm ${type}"><header class="sm-head"><span class="sm-name">Reunião de ${DAY_NAMES[date.getDay()]} · ${fmt(date)}</span></header><div class="sm-rows">${roles.map(role=>screenRow(role,weekIndex,mi,meeting)).join('')}</div></section>`;
       }).filter(Boolean);
-      return `<details class="sw" data-i="${weekIndex}" ${isOpen(weekIndex)?'open':''}>
+      // Congresso e assembleia não têm o que abrir: as informações ficam no card fechado.
+      if(isOffWeek(week.start))return `<details class="sw sw-static sw-special" data-i="${weekIndex}">
+        <summary class="sw-head" tabindex="-1"><span class="sw-main"><span class="sw-title">${weekTitleHuman(week)}</span><span class="sw-tag">${SPECIAL_TAG[specialType(week.start)]}</span>${specialType(week.start)==='assembly'?'':`<span class="sw-when">${specialDetail(week.start).split(' · ')[1]||''}</span>`}</span></summary>
+      </details>`;
+      return `<details class="sw${specialType(week.start)?' sw-special':''}" data-i="${weekIndex}" ${isOpen(weekIndex)?'open':''}>
         <summary class="sw-head"><span class="sw-main"><span class="sw-title">${weekTitleHuman(week)}</span>${specialType(week.start)?`<span class="sw-tag">${SPECIAL_TAG[specialType(week.start)]}</span>`:''}</span>${CHEV_ICON}</summary>
-        <div class="sw-body">${specialType(week.start)?`<p class="sw-event">${specialDetail(week.start)}</p>`:''}${isOffWeek(week.start)?'<p class="sw-off">Sem reuniões nesta semana.</p>':`<div class="sm-grid${meetings.length===1?' one':''}">${meetings.join('')}</div>`}</div>
+        <div class="sw-body">${specialType(week.start)?`<p class="sw-event">${specialDetail(week.start)}</p>`:''}<div class="sm-grid${meetings.length===1?' one':''}">${meetings.join('')}</div></div>
       </details>`;
     }).join('');
     $('scaleScreen').innerHTML=weeks;
     $('toggleAllWeeks').textContent=allOpen?'Recolher todas':'Abrir todas';
   }
   $('scaleScreen').addEventListener('change',e=>{if(e.target.matches('select[data-role]'))onAssignmentChange(e);});
+  $('scaleScreen').addEventListener('click',e=>{if(e.target.closest('.sw-static>summary'))e.preventDefault();});
   $('scaleScreen').addEventListener('toggle',e=>{
     const d=e.target;
     if(!d.matches||!d.matches('details.sw'))return;
     const k=key();(weekOpenState[k]||(weekOpenState[k]={}))[d.dataset.i]=d.open;
-    const all=[...$('scaleScreen').querySelectorAll('details.sw')],btn=$('toggleAllWeeks');
+    const all=[...$('scaleScreen').querySelectorAll('details.sw:not(.sw-static)')],btn=$('toggleAllWeeks');
     if(btn)btn.textContent=all.every(x=>x.open)?'Recolher todas':'Abrir todas';
   },true);
   $('toggleAllWeeks').addEventListener('click',()=>{
-    const all=[...$('scaleScreen').querySelectorAll('details.sw')],open=!all.every(x=>x.open);
+    const all=[...$('scaleScreen').querySelectorAll('details.sw:not(.sw-static)')],open=!all.every(x=>x.open);
     const k=key(),state=weekOpenState[k]||(weekOpenState[k]={});
     all.forEach(d=>{d.open=open;state[d.dataset.i]=open;});
     $('toggleAllWeeks').textContent=open?'Recolher todas':'Abrir todas';
@@ -2699,7 +2706,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   function specialLabel(start){
     const x=cleanSpecial(data.specialWeeks).find(i=>i.start===start);
     if(!x)return '';
-    if(x.type==='assembly'&&x.from)return `Assembleia · ${new Date(x.from+'T12:00:00').getDay()===6?'sábado':'domingo'}, ${dayMonth(x.from)}`;
+    if(x.type==='assembly'&&x.from)return `Assembleia · ${dayMonth(x.from)}`;
     if(x.type==='congress'&&x.from&&x.to){const a=new Date(x.from+'T12:00:00'),b=new Date(x.to+'T12:00:00');return `Congresso · ${a.getMonth()===b.getMonth()?a.getDate():dayMonth(x.from)} a ${dayMonth(x.to)}`;}
     return SPECIAL_NAME[x.type];
   }
@@ -3233,6 +3240,15 @@ if ("serviceWorker" in navigator) {
     .catch(() => {});
 }
 </script>
+<style>
+  /* semana especial: etiqueta mais junta */
+  #scaleScreen .sw-special>.sw-head{padding-top:8px;padding-bottom:8px}
+  #scaleScreen .sw-special .sw-main{gap:3px}
+  #scaleScreen .sw-special .sw-tag{margin-top:0;padding:1px 10px}
+  #scaleScreen .sw-special .sw-when{margin-top:0}
+  #scaleScreen .sw>.sw-head{min-height:64px}
+  @media screen and (min-width:601px){#participantsView .teste-sub{display:none!important}}
+</style>
 <script>
 (()=>{
   const sub=[...document.querySelectorAll('#participantsView p')].find(p=>p.textContent.includes('Cadastre cada pessoa'));
