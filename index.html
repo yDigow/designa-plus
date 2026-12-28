@@ -1006,6 +1006,13 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
 @media screen and (max-width:699px){
   html[data-theme]:root:root body .controls-panel #toggleAllWeeks,html[data-theme]:root:root body .controls-panel #clearBtn{flex:1 1 0;width:auto;margin:0}
 }
+/* Celular: exportar numa caixa, separado dos outros botões */
+@media screen and (max-width:699px){
+  html[data-theme]:root:root:root body .controls-panel .action-buttons .share-group{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:10px!important;background:var(--bg)!important;border:1px solid var(--c-borda,var(--sep))!important;border-radius:16px}
+  html[data-theme]:root:root:root body .controls-panel .action-buttons .share-group button{width:100%;margin:0}
+  html[data-theme]:root:root:root body .controls-panel .action-buttons .share-group .share-label{display:block!important;grid-column:1/-1;position:static!important;width:auto!important;height:auto!important;margin:0!important;clip:auto!important;clip-path:none!important;text-align:center;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6f675a}
+  html[data-theme="dark"]:root:root:root body .controls-panel .action-buttons .share-group .share-label{color:#b3aa9a}
+}
 /* Dias das reuniões */
 @media screen{
   html[data-theme]:root:root .meeting-day-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
@@ -2156,16 +2163,18 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     if(!s.weeks.some(w=>specialType(w.start)))return null;
     const m=printMetrics(),L=CARD_LAYOUTS[validLayout(data.cardLayout)];
     const extraWeek=(L.week-13)*1.15*0.2646,extraMeet=(L.meet-11.5)*1.15*0.2646;
+    // Folga medida entre a conta e o card desenhado (nos dois tamanhos de card), para não sobrar espaço à toa.
+    const wide=L.width>=165,less=wide?{off:2.1,visit:3.4,full:1.7}:{off:.6,visit:1,full:0};
     const formula=(week,r)=>{
-      if(isOffWeek(week.start))return (L.week*1.15+L.meet+32)*0.2646+0.5;
+      if(isOffWeek(week.start))return (L.week*1.15+L.meet+32)*0.2646+0.5-less.off;
       const counts=week.meetings.map((x,mi)=>ROLE_ORDER.filter(role=>enabledForMeeting(role,mi,week.start)).length).filter(Boolean);
       const event=specialType(week.start)?(L.meet+9)*0.2646:0;
-      return 11.6+extraWeek+event+counts.length*(6.6+extraMeet)+(counts.length>1?1.6:0)+counts.reduce((a,b)=>a+b,0)*(r+0.27);
+      return -(event?less.visit:less.full)+11.6+extraWeek+event+counts.length*(6.6+extraMeet)+(counts.length>1?1.6:0)+counts.reduce((a,b)=>a+b,0)*(r+0.27);
     };
     const height=formula,room=m.firstH;
     const usual=Math.max(3,(room-m.n*height({start:'',meetings:[{},{}]},m.rowMm))/(m.n+1));
     // Entre os cards nunca fica menos que isto.
-    const least=Math.min(usual,4);
+    const least=Math.min(usual,2.6);
     const total=(list,r,gap)=>list.reduce((a,i)=>a+height(s.weeks[i],r),0)+(list.length+1)*gap;
     const split=(r,gap)=>{
       const pages=[];let page=[],full=0;
@@ -2176,16 +2185,15 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       });
       pages.push(page);return pages;
     };
-    let rowMm=m.rowMm,count=split(rowMm,least).length;
-    // As linhas só apertam um pouco (até 7%) quando isso poupa uma folha.
-    for(let r=m.rowMm-0.1;r>=m.rowMm*0.93;r-=0.1){const c=split(r,least).length;if(c<count){count=c;rowMm=r;}}
-    // Com o número de folhas definido, abre o maior espaço possível, igual em todas.
-    let open=least;
-    while(open+0.1<=usual&&split(rowMm,open+0.1).length===count)open+=0.1;
-    const pages=split(rowMm,open);
+    // Cada folha recebe o máximo de semanas que couber, para a sobra ficar só na última.
+    // As tabelas ficam sempre no tamanho padrão: o que se ajusta é só o espaço entre os cards.
+    const rowMm=m.rowMm,pages=split(rowMm,least);
     const real=own?own.height:formula,free=own?own.room:room;
-    const gap=Math.min(usual,...pages.map(list=>(free-list.reduce((a,i)=>a+real(s.weeks[i],rowMm),0))/(list.length+1)));
-    return {rowMm,pages:pages.map(list=>({list,gaps:Array(list.length+1).fill(gap),used:list.reduce((a,i)=>a+real(s.weeks[i],rowMm),(list.length+1)*gap)}))};
+    // Dentro da folha o espaço é igual; folha com folga usa o mesmo espaço de um mês comum.
+    return {rowMm,pages:pages.map(list=>{
+      const sum=list.reduce((a,i)=>a+real(s.weeks[i],rowMm),0),gap=Math.min(usual,(free-sum)/(list.length+1));
+      return {list,gaps:Array(list.length+1).fill(gap),used:sum+(list.length+1)*gap};
+    })};
   }
   function computeLoadNotes(sch){
     const notes=[];
@@ -2680,7 +2688,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   $('sendList').addEventListener('click',e=>{const a=e.target.closest('.send-link');if(a){a.textContent='Enviar de novo';a.classList.add('sent');}});
   $('closeSendDialog').onclick=()=>$('sendDialog').close();
   // ===== Semanas especiais =====
-  const SPECIAL_TAG={visit:'Visita do Superintendente',assembly:'Assembleia',congress:'Congresso'};
+  const SPECIAL_TAG={visit:'Semana da Visita do Superintendente',assembly:'Semana da Assembleia',congress:'Semana do Congresso'};
   const SPECIAL_NAME={visit:'Visita do superintendente',assembly:'Assembleia',congress:'Congresso'};
   function cleanSpecial(v){return (Array.isArray(v)?v:[]).filter(x=>x&&['visit','assembly','congress'].includes(x.type)&&/^\d{4}-\d{2}-\d{2}$/.test(x.start)).map(x=>{const o={start:x.start,type:x.type};['from','to'].forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(x[k]))o[k]=x[k];});return o;});}
   function specialType(start){return cleanSpecial(data?.specialWeeks).find(x=>x.start===start)?.type||'';}
@@ -2693,7 +2701,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     if(!x)return '';
     if(x.type==='assembly'&&x.from)return `Assembleia · ${new Date(x.from+'T12:00:00').getDay()===6?'sábado':'domingo'}, ${dayMonth(x.from)}`;
     if(x.type==='congress'&&x.from&&x.to){const a=new Date(x.from+'T12:00:00'),b=new Date(x.to+'T12:00:00');return `Congresso · ${a.getMonth()===b.getMonth()?a.getDate():dayMonth(x.from)} a ${dayMonth(x.to)}`;}
-    return SPECIAL_TAG[x.type];
+    return SPECIAL_NAME[x.type];
   }
   function specialRange(x){
     if(x.type!=='visit'&&x.from){const y=x.from.slice(0,4);return `${specialLabel(x.start).split(' · ')[1]} de ${y}`;}
@@ -2708,7 +2716,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     return x.type==='visit'?`${SPECIAL_TAG.visit} · ${specialRange(x).replace(/ de \d{4}$/,'')}`:specialLabel(start);
   }
   // No papel vai só o nome do evento, sem datas.
-  function printEvent(start){return {visit:'Semana da Visita do Superintendente',assembly:'Semana da Assembleia',congress:'Semana do Congresso'}[specialType(start)]||'';}
+  function printEvent(start){return SPECIAL_TAG[specialType(start)]||'';}
   let specialEditing='';
   function renderSpecialList(){
     const list=cleanSpecial(data.specialWeeks).sort((a,b)=>a.start.localeCompare(b.start));
@@ -2763,6 +2771,12 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     const start=dateKey(monday(new Date(value+'T12:00:00')));
     if(start!==specialEditing&&specialType(start)){notifyWarn('Essa semana já está marcada.');return;}
     const off=type!=='visit';
+    // Congresso e assembleia nunca caem no mesmo mês (o mês da semana é o da quinta-feira, como na tabela).
+    const monthOf=k=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+3);return dateKey(d).slice(0,7);};
+    const other={congress:'assembly',assembly:'congress'}[type];
+    if(other&&cleanSpecial(data.specialWeeks).some(x=>x.type===other&&x.start!==specialEditing&&monthOf(x.start)===monthOf(start))){
+      notifyWarn(`Esse mês já tem ${SPECIAL_NAME[other].toLocaleLowerCase('pt-BR')} marcad${other==='congress'?'o':'a'}. Congresso e assembleia não acontecem no mesmo mês.`);return;
+    }
     const commit=()=>{
       $('specialDialog').close();
       applySpecial([...cleanSpecial(data.specialWeeks).filter(x=>x.start!==specialEditing&&x.start!==start),type==='visit'?{start,type}:type==='assembly'?{start,type,from:value}:{start,type,from:value,to:end}]);
