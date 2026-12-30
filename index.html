@@ -1105,7 +1105,15 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   html body #peopleList .person{cursor:pointer}
   html[data-theme]:root:root:root:root body #peopleList .person [data-edit]{font-size:0!important;background:none!important;border:0!important;box-shadow:none!important;min-width:44px;min-height:44px;padding:0!important;margin-left:auto!important;justify-self:end!important}
   @media (max-width:600px){html body #peopleList .person{position:relative}html body #peopleList .person [data-edit]{position:absolute;top:12px;right:8px}}
-  html body #peopleList .person [data-edit]::after{content:"\203A";font-size:28px;line-height:1;opacity:.5}
+  html body #peopleList .person [data-edit]{width:44px;height:44px}
+  @media (min-width:601px){html body #peopleList .person [data-edit]{position:relative}}
+  @media (max-width:600px){html body #peopleList .person [data-edit]{top:calc(50% - 22px);right:8px}}
+  html body #peopleList .person [data-edit]::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#8881;border:1px solid #8884}
+  html body #peopleList .person [data-edit]::after{content:"";position:absolute;left:14px;top:14px;width:16px;height:16px;background:#77716a;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3'/%3E%3C/svg%3E") center/contain no-repeat}
+  html[data-theme="dark"] body #peopleList .person [data-edit]::after{background:#c9c4ba}
+  html body #editDialog .edit-foot .dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  html body #editDialog .edit-foot .edit-delete{margin-top:10px;padding-top:0;border-top:0}
+  html body #editDialog .edit-foot button{width:100%;min-width:0;min-height:46px;margin:0;border-radius:12px!important}
 }
 @media screen and (max-width:600px){
   #participantsView .teste-sub{display:none!important}
@@ -1312,16 +1320,16 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       </section>
 
       <section class="cfg-group" aria-labelledby="cfgDados">
-        <h3 class="cfg-group-title" id="cfgDados">Dados</h3>
+        <h3 class="cfg-group-title" id="cfgDados">Backup</h3>
         <div class="cfg-notice hidden" id="backupReminder" role="status"></div>
         <div class="cfg-card">
           <div class="cfg-row">
             <div class="cfg-text"><h4 class="cfg-title">Fazer backup</h4><p class="cfg-desc">Cópia de segurança com participantes, permissões, configurações e tabelas, para levar a outro aparelho.</p></div>
-            <button class="primary" id="exportBackupBtn">Fazer backup</button>
+            <button class="primary" id="exportBackupBtn">Exportar Dados</button>
           </div>
           <div class="cfg-row">
             <div class="cfg-text"><h4 class="cfg-title">Importar backup</h4><p class="cfg-desc">Recupera os dados de um backup. Os dados atuais serão substituídos pelo conteúdo do arquivo.</p></div>
-            <button class="secondary" id="importBackupBtn">Importar backup</button>
+            <button class="secondary" id="importBackupBtn">Importar Dados</button>
             <input id="backupFileInput" type="file" accept=".json,application/json" class="hidden">
           </div>
           <div class="cfg-stats">
@@ -1406,17 +1414,19 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       <label class="role-row" data-permission-role="aux"><span class="role-text"><span>Auxiliar de Palco</span></span><input type="checkbox" class="switch" id="editRoleAux"></label>
     </div>
   </fieldset>
+  <div class="edit-foot">
   <div class="dialog-actions">
     <button class="secondary" id="cancelEdit">Cancelar</button>
     <button class="primary" id="saveEdit">Salvar</button>
   </div>
   <div class="edit-delete"><button class="danger" id="deleteFromEdit" type="button">Excluir participante</button></div>
+  </div>
 </dialog>
 <dialog id="specialDialog" tabindex="-1" autofocus>
   <h3 id="specialTitle">Adicionar semana especial</h3>
   <div class="field"><label for="specialType">TIPO</label><select id="specialType"><option value="visit">Visita do superintendente</option><option value="assembly">Assembleia</option><option value="congress">Congresso</option></select></div>
-  <div class="field"><label for="specialDate" id="specialDateLabel">DATA</label><input type="date" id="specialDate"></div>
-  <div class="field hidden" id="specialEndField"><label for="specialEnd">ATÉ</label><input type="date" id="specialEnd"></div>
+  <div class="field"><label for="specialDate">SEMANA</label><select id="specialDate"></select></div>
+  <div class="field hidden" id="specialDayField"><label for="specialDay">DIA</label><select id="specialDay"><option value="5">Sábado</option><option value="6">Domingo</option></select></div>
   <p class="cfg-desc" id="specialHint"></p>
   <div class="dialog-actions"><button type="button" class="secondary" id="specialCancel">Cancelar</button><button type="button" class="primary" id="specialSave">Salvar</button></div>
   <div class="edit-delete"><button type="button" class="danger hidden" id="specialRemove">Remover</button></div>
@@ -1441,7 +1451,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
 <script>
 (() => {
   const KEY='designacoesMecanicas_v2_instalacao_limpa';
-  const APP_VERSION='2.0.0';
+  const APP_VERSION='2.0.1';
   const $=id=>document.getElementById(id);
   const THEME_KEY='designaMatrix_theme';
   const ROLE_ORDER=['pres','reader','ind','av','mic','aux'];
@@ -2478,7 +2488,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       const tags=p.roles.filter(isEnabled).map(role=>`<span class="permission-tag ${role}">${roleIcon(role)}<span>${roleLabels[role]}</span></span>`).join('');
       const paused=p.active===false;
       return `<div class="person${paused?' paused':''}">
-        <div class="person-name"><span class="person-avatar" aria-hidden="true">${escapeHtml(initials(p.name))}</span><span>${escapeHtml(p.name)}</span></div>
+        <div class="person-name"><span>${escapeHtml(p.name)}</span></div>
         <div class="permissions">${(paused?'<span class="permission-tag paused-tag">Pausado</span>':'')+(tags||'<span class="permission-none">Sem Permissões</span>')}</div>
         <div class="person-actions">
           <button class="secondary small" data-edit="${p.id}" type="button">Editar</button>
@@ -2693,23 +2703,28 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   }
   function specialHint(){
     const t=$('specialType').value;
-    $('specialDateLabel').textContent=t==='congress'?'DE':'DATA';
-    $('specialEndField').classList.toggle('hidden',t!=='congress');
-    $('specialHint').textContent=t==='visit'?'Informe a data de início da visita.':t==='assembly'?'Informe o dia da assembleia (sábado ou domingo).':'Informe a sexta-feira e o domingo do congresso.';
+    $('specialDayField').classList.toggle('hidden',t!=='assembly');
+    $('specialHint').textContent=t==='visit'?'Escolha a semana da visita.':t==='assembly'?'Escolha a semana e o dia da assembleia.':'Escolha a semana do congresso (sexta a domingo).';
   }
-  function fillCongressEnd(){
-    const v=$('specialDate').value;
-    if($('specialType').value!=='congress'||!v)return;
-    const d=new Date(v+'T12:00:00');if(d.getDay()!==5)return;
-    d.setDate(d.getDate()+2);$('specialEnd').value=dateKey(d);
+  function addDays(key,n){const d=new Date(key+'T12:00:00');d.setDate(d.getDate()+n);return dateKey(d);}
+  function weekLabel(key){
+    const a=new Date(key+'T12:00:00'),b=new Date(addDays(key,6)+'T12:00:00'),mn=d=>months[d.getMonth()].toLocaleLowerCase('pt-BR');
+    return a.getMonth()===b.getMonth()?`${a.getDate()} a ${b.getDate()} de ${mn(b)} de ${b.getFullYear()}`:`${a.getDate()} de ${mn(a)} a ${b.getDate()} de ${mn(b)} de ${b.getFullYear()}`;
+  }
+  function fillWeeks(selected){
+    const first=addDays(dateKey(monday(new Date())),-28),keys=[];
+    for(let i=0;i<83;i++)keys.push(addDays(first,i*7));
+    if(selected&&!keys.includes(selected)){keys.push(selected);keys.sort();}
+    $('specialDate').innerHTML='<option value="">Escolha a semana</option>'+keys.map(k=>`<option value="${k}">${weekLabel(k)}</option>`).join('');
+    $('specialDate').value=selected||'';
   }
   function openSpecial(start){
     specialEditing=start||'';
     const x=cleanSpecial(data.specialWeeks).find(i=>i.start===start);
     $('specialTitle').textContent=x?'Editar semana especial':'Adicionar semana especial';
     $('specialType').value=x?x.type:'visit';
-    $('specialDate').value=x?.from||'';$('specialEnd').value=x?.to||'';
-    if(x&&x.type==='visit'){const d=new Date(x.start+'T12:00:00');d.setDate(d.getDate()+1);$('specialDate').value=dateKey(d);}
+    fillWeeks(x?x.start:'');
+    $('specialDay').value=x&&x.type==='assembly'&&x.from&&new Date(x.from+'T12:00:00').getDay()===0?'6':'5';
     $('specialRemove').classList.toggle('hidden',!x);
     specialHint();$('specialDialog').showModal();$('specialDialog').focus();
   }
@@ -2724,20 +2739,13 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   }
   $('addSpecialBtn').onclick=()=>openSpecial('');
   $('specialList').addEventListener('click',e=>{const b=e.target.closest('[data-special]');if(b)openSpecial(b.dataset.special);});
-  $('specialType').onchange=()=>{specialHint();fillCongressEnd();};
-  $('specialDate').onchange=fillCongressEnd;
+  $('specialType').onchange=specialHint;
   $('specialCancel').onclick=()=>$('specialDialog').close();
   $('specialRemove').onclick=()=>{$('specialDialog').close();applySpecial(cleanSpecial(data.specialWeeks).filter(x=>x.start!==specialEditing));};
   $('specialSave').onclick=()=>{
-    const value=$('specialDate').value,type=$('specialType').value;
-    if(!value){notifyWarn('Informe a data.');return;}
-    const weekday=new Date(value+'T12:00:00').getDay(),end=$('specialEnd').value;
-    if(type==='assembly'&&weekday!==6&&weekday!==0){notifyWarn('A assembleia precisa ser num sábado ou domingo.');return;}
-    if(type==='congress'){
-      const span=end?Math.round((new Date(end+'T12:00:00')-new Date(value+'T12:00:00'))/864e5):-1;
-      if(weekday!==5||span!==2){notifyWarn('O congresso vai de sexta-feira a domingo. Confira as duas datas.');return;}
-    }
-    const start=dateKey(monday(new Date(value+'T12:00:00')));
+    const start=$('specialDate').value,type=$('specialType').value;
+    if(!start){notifyWarn('Escolha a semana.');return;}
+    const value=type==='assembly'?addDays(start,Number($('specialDay').value)):addDays(start,4),end=addDays(start,6);
     if(start!==specialEditing&&specialType(start)){notifyWarn('Essa semana já está marcada.');return;}
     const off=type!=='visit';
     // Congresso e assembleia nunca caem no mesmo mês (o mês da semana é o da quinta-feira, como na tabela).
