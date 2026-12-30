@@ -288,6 +288,9 @@ dialog h3{margin:0 0 8px}
     -moz-text-align-last:center;
   }
   .names select+select{border-left:1px solid var(--line)!important}
+  /* centraliza o texto na altura da linha */
+  td.role{padding-top:.5mm}
+  .names select{padding-top:.25mm}
 }
 
 :root{--k-71839a:#8e887d;--k-293b52:#464035;--k-7b899a:#918d84;--k-1e304622:#3a352b22;--k-29384a:#403c33;--k-68788b:#807c72;--k-d5deea:#e4e1db;--k-405875:#655e50;--k-edf1f6:#f3f2f0;--k-d6deea:#e4e1dc;--k-263b5510:#47413410;--k-f3f6fa:#f3f6fa;--k-b9c8da:#d0ccc3;--k-dce3ed:#e8e6e1;--k-263b5508:#47413408;--k-596b80:#746f65;--k-e3eaf2:#eeebe7;--k-d4deea:#e3e0db;--k-344b67:#585143;--k-30496530:#554e4030;--k-dbe3ed:#e8e5e0;--k-263b550c:#4741340c;--k-f8fafd:#f8fafd;--k-2e425b:#4e483b;--k-63758a:#7e796f;--k-cbd6e3:#dcd9d2;--k-2d3d51:#464138;--k-aebfd2:#c7c2b9;--k-8099b5:#a59e90;--k-7895b51f:#a39b8a1f;--k-30496520:#554e4020;--k-3049652b:#554e402b;--k-edf2f7:#f4f3f0;--k-d7e0ea:#e4e2dd;--k-435a75:#665f52;--k-c5d2e0:#d8d4cd;--k-fbfcfe:#fbfcfe;--k-dce4ee:#e9e6e1;--k-c5d2e1:#d9d5cd;--k-30445e:#504a3e;--k-263b550b:#4741340b;--k-d3deea:#e3e0da;--k-d8e2ed:#e7e4de;--k-6b7b8e:#847f76;--k-263b5530:#47413430;--k-1e304655:#3a352b55;--k-8290a0:#97938b;--k-e3e9f0:#eceae7;--k-d3dce8:#e2dfd9;--k-c3cddb:#d4d1ca;--k-eef2f7:#f4f3f1;--k-f3f5f8:#f3f5f8;--k-eceff3:#eceff3;--k-d5dbe3:#dfddd9;--k-5f6d7c:#736f68;--k-eef3f9:#f5f4f2;--k-40587528:#655e5028;--k-e6ecf3:#efedea;--k-cfdbe6:#dfdcd6;--k-9fb2c6:#bab5ab;--k-8fa3b8:#aca69b;--k-263344:#3b372f;--k-46566a:#5f5a51;--k-e5eaf0:#edebe8;--k-2f3f53:#48433a;--k-60748d:#807a6e;--k-33465c:#504a3f;--k-91a9c7:#b7b0a1;--k-91a9c733:#b7b0a133;--k-1d2836:#2e2b25;--k-3a4a5e:#534e45;--k-9eafc2:#b7b2a9;--k-4a5b70:#656055;--k-142033:#29251e;--k-202b39:#322e27;--k-354458:#4e4940;--k-4b5d73:#676257;--k-c0cad6:#cfccc7;--k-151c26:#211f1a;--k-91a4bb:#aea99e;--k-9cabbc:#b2aea6;--k-39495d:#524d44;--k-b9c5d3:#cbc8c1;--k-303e52:#48433a;--k-7189a6:#968f81;--k-101925:#1e1c17;--k-aebccc:#c3bfb7;--k-182230:#29261f;--k-8999ad:#a29d94;--k-8299b5:#a69f91;--k-40536b:#5e584d;--k-263b5525:#47413425;--k-a9bdd5:#c8c2b6;--k-263b52:#453f33;--k-3d5875:#645d4e;--k-60748a:#7d786d;--k-f5f8fc:#f5f8fc;--k-263547:#3d3930;--k-2d3d50:#464138;--k-e7edf5:#f1efeb;--k-f0f4f8:#f0f4f8;--k-e1e8f0:#eceae5;--k-eef3f8:#f5f4f1;--k-cfd9e5:#dedbd6;--k-35455a:#4f4a40;--k-2b3a4d:#433e35;--k-6a7f98:#8a8478;--k-4f6a85:#756e5f;--k-dbe5ef:#e9e6e1;--k-2b343e:#383631;--k-c0cfdd:#d4d0c9;--k-263b550d:#4741340d;--k-9bb4ca:#bcb6a9;--k-b8c8da:#d0cbc2;--k-7895b5:#a39b8a;--k-7895b533:#a39b8a33;}
@@ -2090,7 +2093,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     const mid=ROLE_ORDER.filter(r=>enabledForMeeting(r,0)).length,wk=ROLE_ORDER.filter(r=>enabledForMeeting(r,1)).length;
     // Medidas em mm. firstH: área útil da primeira folha (já descontado o título do mês); otherH: demais folhas.
     // space: espaço desejado entre os cards, igual em cima, entre os cards e embaixo (a folha é dividida por igual).
-    const meetings=(mid?1:0)+(wk?1:0),rows=mid+wk,firstH=268,otherH=268,space=9,spaceMin=8.8,minRow=5.5,rowBorder=.27;
+    const meetings=(mid?1:0)+(wk?1:0),rows=mid+wk,firstH=268,otherH=268,space=9,spaceMin=8.8,minRow=5.5,maxRow=9,rowBorder=.27;
     // altura fixa de um card (faixa de cor, título da semana, títulos das reuniões), em mm
     const L=CARD_LAYOUTS[validLayout(data.cardLayout)];
     const extraWeek=(L.week-13)*1.15*0.2646,extraMeet=(L.meet-11.5)*1.15*0.2646;
@@ -2101,10 +2104,14 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       n=Math.floor((firstH-spaceMin)/(fixed+rows*(minRow+rowBorder)+spaceMin));
       n=Math.max(2,Math.min(6,n));
     }
-    // altura de linha única para qualquer quantidade de funções e formato de card
-    const rowMm=6.6;
+    // as linhas ocupam só o que sobra depois de reservar o espaço entre os cards
+    let rowMm=minRow;
+    if(rows)rowMm=Math.max(minRow,Math.min(maxRow,Math.floor((((firstH-(n+1)*space)/n-fixed)/rows-rowBorder)*10)/10));
+    // linha mínima de 6,6 mm; a original fica guardada para nunca mudar a divisão das folhas
+    const baseRowMm=rowMm;
+    rowMm=Math.max(rowMm,6.6);
     const cardMm=fixed+rows*(rowMm+rowBorder);
-    return {n,rowMm,firstH,otherH,cardMm};
+    return {n,rowMm,baseRowMm,firstH,otherH,cardMm};
   }
   // Altura da folha com k cards, mantendo o mesmo espaço entre eles de uma folha cheia (a última folha não fica mais apertada).
   function sheetHeightMm(m,k,fullH){
@@ -2127,9 +2134,8 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       return -(event?less.visit:less.full)+11.6+extraWeek+event+counts.length*(6.6+extraMeet)+(counts.length>1?1.6:0)+counts.reduce((a,b)=>a+b,0)*(r+0.27);
     };
     const height=formula,room=m.firstH;
-    const usual=Math.max(3,(room-m.n*height({start:'',meetings:[{},{}]},m.rowMm))/(m.n+1));
+    const usualFor=r=>Math.max(3,(room-m.n*height({start:'',meetings:[{},{}]},r))/(m.n+1));
     // Entre os cards nunca fica menos que isto.
-    const least=Math.min(usual,2.6);
     const total=(list,r,gap)=>list.reduce((a,i)=>a+height(s.weeks[i],r),0)+(list.length+1)*gap;
     const split=(r,gap)=>{
       const pages=[];let page=[],full=0;
@@ -2142,11 +2148,15 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     };
     // Cada folha recebe o máximo de semanas que couber, para a sobra ficar só na última.
     // As tabelas ficam sempre no tamanho padrão: o que se ajusta é só o espaço entre os cards.
-    const rowMm=m.rowMm,pages=split(rowMm,least);
+    // A linha mais alta só vale se as folhas ficarem divididas exatamente como antes.
+    const divide=r=>split(r,Math.min(usualFor(r),2.6));
+    const basePages=divide(m.baseRowMm);
+    const rowMm=JSON.stringify(divide(m.rowMm))===JSON.stringify(basePages)?m.rowMm:m.baseRowMm;
+    const pages=basePages,usual=usualFor(rowMm);
     const real=own?own.height:formula,free=own?own.room:room;
-    // Dentro da folha o espaço é igual; folha com folga usa o mesmo espaço de um mês comum.
-    return {rowMm,pages:pages.map(list=>{
-      const sum=list.reduce((a,i)=>a+real(s.weeks[i],rowMm),0),gap=Math.min(usual,(free-sum)/(list.length+1));
+    // Dentro da folha o espaço é igual; só a última folha com folga fica com o espaço de um mês comum; as outras distribuem a sobra por igual.
+    return {rowMm,pages:pages.map((list,p)=>{
+      const sum=list.reduce((a,i)=>a+real(s.weeks[i],rowMm),0),last=p===pages.length-1,even=(free-sum-(last?0:2))/(list.length+1),gap=last?Math.min(usual,even):even;
       return {list,gaps:Array(list.length+1).fill(gap),used:sum+(list.length+1)*gap};
     })};
   }
@@ -2934,7 +2944,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
         const roleW=w*0.39;
         b.roles.forEach((role,i)=>{
           fill(i%2?'#f0f3f6':'#ffffff');pdf.rect(x0,ry,w,rowH,'F');
-          drawText(roleLabel(role).toLocaleUpperCase('pt-BR'),x0+roleW/2,ry+rowH/2,roleW-3,L.body,'#2b343e');
+          drawText(roleLabel(role).toLocaleUpperCase('pt-BR'),x0+roleW/2,ry+rowH/2+.1,roleW-3,L.body,'#2b343e');
           const multi=role==='mic'||role==='ind';
           const ids=multi?(b.meeting[role]||['','']):[b.meeting[role]||''];
           const nw=w-roleW;
