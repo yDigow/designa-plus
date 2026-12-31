@@ -1102,7 +1102,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
 <style>
 @media screen{
   #roleSelectBox{display:none}
-  html body #peopleList .person{cursor:pointer}
+  html body #peopleList .person{cursor:default}
   html[data-theme]:root:root:root:root body #peopleList .person [data-edit]{font-size:0!important;background:none!important;border:0!important;box-shadow:none!important;min-width:44px;min-height:44px;padding:0!important;margin-left:auto!important;justify-self:end!important}
   @media (max-width:600px){html body #peopleList .person{position:relative}html body #peopleList .person [data-edit]{position:absolute;top:12px;right:8px}}
   html body #peopleList .person [data-edit]{width:44px;height:44px}
@@ -1140,6 +1140,38 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   #specialDialog .field input,#specialDialog .field select{width:100%;min-height:46px;box-sizing:border-box}
   #specialDialog .edit-delete{margin-top:12px;text-align:center}
 }
+</style>
+<style>
+#undoBar{display:none}
+@media screen{
+  #undoBar{display:flex;position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);z-index:60;align-items:center;justify-content:space-between;gap:14px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:14px;border:1px solid #b0a590;background:#f4f1ea;color:#3d382f;font-size:13.5px;box-shadow:0 8px 24px #0003;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+  #undoBar.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  #undoBar button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #9c9380;background:#e6dfd0;color:#2f2b22;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+  html[data-theme="dark"] #undoBar{background:#2b2925;border-color:#55503f;color:#f0eadc}
+  html[data-theme="dark"] #undoBar button{background:#454037;border-color:#a89f8b;color:#f0eadc}
+  html body.has-undo .people-toast.people-toast{bottom:calc(164px + env(safe-area-inset-bottom,0px))!important}
+  html body.has-undo #loadNotice{margin-bottom:72px}
+  html body .person-name .name-paused{display:none}
+  html body .permissions .tag-slot{display:none}
+  html[data-theme]:root:root:root body #peopleList .person:hover{background:transparent}
+}
+@media screen and (max-width:680px){
+  #undoBar{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  html body.has-undo .people-toast.people-toast{bottom:calc(168px + env(safe-area-inset-bottom,0px))!important}
+}
+@media screen and (min-width:900px){
+  html body #peopleList .person.person{grid-template-columns:190px minmax(0,1fr) 44px}
+  html body #peopleList .person .permissions{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,190px));justify-content:start;align-items:center;gap:8px}
+  html body #peopleList .permissions .tag-slot{display:block}
+  html body #peopleList .permissions .permission-tag{justify-content:center;min-width:0;text-align:center}
+  html body #peopleList .permissions .paused-tag{display:none}
+  html body #peopleList .permissions .permission-none{grid-column:1/-1}
+  html body #peopleList .person-name .name-paused{display:inline-flex}
+}
+@media screen and (min-width:681px) and (prefers-reduced-motion:no-preference){
+  .views-track>main:not(.hidden){animation:entrarAba .26s ease-out}
+}
+@keyframes entrarAba{from{opacity:0}}
 </style>
 </head>
 <body>
@@ -1448,10 +1480,11 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   </div>
 </dialog>
 
+<div id="undoBar" role="status"><span id="undoText"></span><button type="button" id="undoBtn">Desfazer última ação</button></div>
 <script>
 (() => {
   const KEY='designacoesMecanicas_v2_instalacao_limpa';
-  const APP_VERSION='2.0.1';
+  const APP_VERSION='2.0.2';
   const $=id=>document.getElementById(id);
   const THEME_KEY='designaMatrix_theme';
   const ROLE_ORDER=['pres','reader','ind','av','mic','aux'];
@@ -2203,6 +2236,7 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
   function renderScale(){
     updateMonthNav();
     const k=key(),s=data.schedules[k];
+    if(undoState&&undoState.k!==k)hideUndo();
     $('clearBtn').disabled=!s;
     updateGenerateButton();
     if(!s){
@@ -2485,11 +2519,13 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
       return;
     }
     $('peopleList').innerHTML=filteredPeople.map(p=>{
-      const tags=p.roles.filter(isEnabled).map(role=>`<span class="permission-tag ${role}">${roleIcon(role)}<span>${roleLabels[role]}</span></span>`).join('');
+      const cols=ROLE_ORDER.filter(isEnabled);
+      const has=cols.filter(role=>p.roles.includes(role));
+      const tags=has.length?cols.map(role=>has.includes(role)?`<span class="permission-tag ${role}">${roleIcon(role)}<span>${roleLabels[role]}</span></span>`:'<span class="tag-slot" aria-hidden="true"></span>').join(''):'';
       const paused=p.active===false;
       return `<div class="person${paused?' paused':''}">
-        <div class="person-name"><span>${escapeHtml(p.name)}</span></div>
-        <div class="permissions">${(paused?'<span class="permission-tag paused-tag">Pausado</span>':'')+(tags||'<span class="permission-none">Sem Permissões</span>')}</div>
+        <div class="person-name"><span>${escapeHtml(p.name)}</span>${paused?'<span class="permission-tag paused-tag name-paused">Pausado</span>':''}</div>
+        <div class="permissions" style="--cols:${cols.length||1}">${(paused?'<span class="permission-tag paused-tag">Pausado</span>':'')+(tags||'<span class="permission-none">Sem Permissões</span>')}</div>
         <div class="person-actions">
           <button class="secondary small" data-edit="${p.id}" type="button">Editar</button>
         </div>
@@ -2629,8 +2665,38 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     pendingKey=key();
     if(data.schedules[pendingKey])$('confirmDialog').showModal();else doGenerate();
   }
+  let undoState=null,undoTimer=null;
+  function hideUndo(){
+    undoState=null;clearTimeout(undoTimer);
+    $('undoBar').classList.remove('visible');document.body.classList.remove('has-undo');
+  }
+  function offerUndo(k,previous,message){
+    hideUndo();
+    undoState={k,previous};
+    $('undoText').textContent=message;
+    $('undoBar').classList.add('visible');document.body.classList.add('has-undo');
+    undoTimer=setTimeout(hideUndo,8000);
+  }
+  $('undoBtn').onclick=()=>{
+    if(!undoState)return;
+    const {k,previous}=undoState;
+    hideUndo();
+    data.schedules[k]=JSON.parse(previous);
+    noticeKey=null;save();renderScale();
+    notify('Última ação desfeita.','ok');
+  };
+  // Depois de uma troca à mão ou de ir para outra aba, o desfazer deixa de valer.
+  $('scaleScreen').addEventListener('change',hideUndo);
+  document.querySelectorAll('.tabs .tab').forEach(t=>t.addEventListener('click',hideUndo));
+  function revealNames(){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    $('scaleScreen').querySelectorAll('select').forEach((el,i)=>{
+      (el.closest('.chip-select')||el).animate([{opacity:0},{opacity:1}],{duration:320,delay:Math.min(i*22,600),easing:'ease-out',fill:'backwards'});
+    });
+  }
   function doGenerate(){
-    try{const year=Number($('yearSelect').value),month=Number($('monthSelect').value);data.schedules[key()]=generate(year,month);weekOpenState[key()]={};noticeKey=key();save();renderScale();
+    try{const year=Number($('yearSelect').value),month=Number($('monthSelect').value);const previous=data.schedules[key()]?JSON.stringify(data.schedules[key()]):null;data.schedules[key()]=generate(year,month);weekOpenState[key()]={};noticeKey=key();save();renderScale();revealNames();
+      if(previous)offerUndo(key(),previous,'Designações refeitas');else hideUndo();
       const vacant=data.schedules[key()].weeks.filter(w=>!isOffWeek(w.start)).some(w=>w.meetings.some((m,mi)=>ROLE_ORDER.filter(r=>enabledForMeeting(r,mi,w.start)).some(r=>[].concat(m[r]).some(id=>!id))));
       if(vacant)notifyWarn('Algumas vagas ficaram vazias por falta de participantes.');
     }
@@ -2778,10 +2844,12 @@ input#newPhone,input#editPhone{box-sizing:border-box;width:100%;min-height:44px;
     $('clearDialog').showModal();
   };
   $('confirmClear').onclick=()=>{
-    delete data.schedules[key()];
+    const k=key(),previous=JSON.stringify(data.schedules[k]);
+    delete data.schedules[k];
     save();
     $('clearDialog').close();
     renderScale();
+    offerUndo(k,previous,'Designações limpas');
   };
   $('cancelClear').onclick=()=>$('clearDialog').close();
   function titleParts(s){return {a:'DESIGNAÇÕES',b:` · ${months[s.month].toLocaleUpperCase('pt-BR')} DE ${s.year}`};}
@@ -3233,10 +3301,6 @@ if ("serviceWorker" in navigator) {
   }
   sel.onchange=()=>list()[sel.value].click();
   new MutationObserver(sync).observe(chips,{subtree:true,childList:true,attributes:true});sync();
-  document.getElementById('peopleList').addEventListener('click',e=>{
-    if(e.target.closest('button,a,input,select,label'))return;
-    e.target.closest('.person')?.querySelector('[data-edit]')?.click();
-  });
 })();
 </script>
 </body>
